@@ -10,7 +10,7 @@ import { clientCopy } from "../../src/content/clientCopy";
 import { faqSections } from "../../src/content/faq";
 import { DAYSPA_BOOKING_URL, daySpaCopy, spaCategories, spaPackages } from "../../src/content/dayspa";
 import { getDictionary } from "../../src/content/dictionary";
-import { booking, hotel } from "../../src/content/hotel";
+import { booking, hotel, maps } from "../../src/content/hotel";
 import { getPages } from "../../src/content/pages";
 import { rooms } from "../../src/content/rooms";
 import { accordion, box, button, gallery, heading, image, lines, list, map, page, paras, resetIds, shortcode, text, type El } from "./el.mts";
@@ -81,14 +81,15 @@ add({
       // The booking bar replaces the two buttons (as on the Next.js site); the tagline sits at the foot of the hero.
       box("hc-hero hc-hero--home", [box("hc-hero__inner", [heading(d.heroLabel, "p", "hc-eyebrow"), heading(d.heroTitle.join(" <br>"), "h1", "hc-hero__title"), shortcode("[hc_booking_bar]", "hc-bb-wrap")]), text(`<p>${d.heroTagline}</p><p class="hc-small">${d.heroNote}</p>`, "hc-hero__foot")], { bg: "images/home/facade-warm.jpg" }), // CH-023: the bright, warm façade
       box("hc-intro", [
-        box("hc-intro__head", [heading(d.hotel.metaRightSub, "p", "hc-eyebrow"), heading(lines(d.hotel.title), "h2", "hc-display hc-display--xl")]),
+        box("hc-intro__head", [heading(d.hotel.metaRight, "p", "hc-eyebrow"), heading(d.hotel.metaRightSub, "p", "hc-eyebrow hc-eyebrow--sub"), heading(lines(d.hotel.title), "h2", "hc-display hc-display--xl")]),
         box("hc-intro__photos", [image("images/hc26-lobby-windows.jpg"), image("images/hc26-facade-entrance.jpg"), image("images/hc26-cafe-corner.jpg")], { row: true }),
         box("hc-intro__foot", [text(`<p>${d.hotel.body}</p>`, "hc-body"), btn(d.hotel.cta, page("about"))], { row: true }),
       ]),
       box("hc-roomgrid", [
         box("hc-section-head", [heading(d.rooms.metaCenter.replace(/[()]/g, ""), "p", "hc-eyebrow"), heading(u.rooms, "h2", "hc-display"), text(`<p>${d.rooms.body}</p>`, "hc-body")]),
-        box("hc-cards", rooms.map((r) => box("hc-card", [image(img(r.images[0].src), "hc-card__img"), heading(r.name[lang], "h3", "hc-card__title"), text(`<p>${r.sizeLabel[lang]}</p>`, "hc-card__meta"), button(u.view, page(`room-${r.slug}`), "hc-link")])), { row: true }),
+        box("hc-cards", rooms.map((r) => box("hc-card", [image(img(r.images[0].src), "hc-card__img"), heading(r.name[lang], "h3", "hc-card__title"), text(`<p>${r.sizeLabel[lang]}</p>`, "hc-card__meta"), text(`<p>${r.feature[lang]}</p>`, "hc-card__feature"), list(r.highlights[lang].map((t) => ({ text: t })), "hc-card__list"), button(getDictionary(lang).common.checkAvailability, booking.roomUrl(r.roomTypeId), "hc-link"), button(getDictionary(lang).common.viewRoom, page(`room-${r.slug}`), "hc-link")])), { row: true }),
       ]),
+      box("hc-spaintro", [heading(d.spa.metaLeft, "p", "hc-eyebrow"), heading(d.spa.metaRight, "p", "hc-eyebrow hc-eyebrow--sub"), heading(lines(d.spa.title), "h2", "hc-display"), text(`<p>${d.spa.body}</p>`, "hc-body"), list(d.spa.facts.map((t) => ({ text: t })), "hc-list hc-list--cols"), btn(d.spa.cta, page("club"))]),
       box("hc-brands", [
         box("hc-section-head", [heading(b.eyebrow, "p", "hc-eyebrow"), heading(lines(b.title), "h2", "hc-display"), text(`<p>${b.body}</p>`, "hc-body")]),
         box("hc-doors", [
@@ -97,11 +98,11 @@ add({
         ], { row: true }),
       ]),
       // CH-022: Central Café (no restaurant), with catering on request.
-      split({ label: d.restaurant.metaLeft, title: d.restaurant.title, body: [d.restaurant.body, d.restaurant.body2], images: ["images/hc26-cafe-corner.jpg", "images/dorucak6.jpg"], ctas: [btn(d.restaurant.cta, page("cafe"))] }),
+      split({ label: d.restaurant.metaLeft, title: d.restaurant.title, body: [d.restaurant.body, d.restaurant.body2], images: ["images/hc26-cafe-corner.jpg", "images/dorucak6.jpg"], extra: [text(`<p>${d.restaurant.metaRight}</p>`, "hc-small")], ctas: [btn(d.restaurant.cta, page("cafe"))] }),
       // CH-005: meetings & events before location.
-      split({ label: d.events.metaLeft, title: d.events.title, body: [d.events.body], images: ["images/hc26-conference.jpg", "images/hc26-conference-foyer.jpg"], tone: "sage", reverse: true, ctas: [btn(d.events.cta, page("conference"))] }),
+      split({ label: d.events.metaLeft, title: d.events.title, body: [d.events.body], images: ["images/hc26-conference.jpg", "images/hc26-conference-foyer.jpg"], tone: "sage", reverse: true, extra: [text(`<p>${d.events.metaRight}</p>`, "hc-small")], ctas: [btn(d.events.cta, page("conference"))] }),
       box("hc-location", [
-        box("hc-location__text", [heading(d.location.metaLeft, "p", "hc-eyebrow"), heading(lines(d.location.title), "h2", "hc-display"), text(`<p>${d.location.body}</p>`, "hc-body"), facts(x.locationFacts[lang]), btn(d.location.cta, page("location"))]),
+        box("hc-location__text", [heading(d.location.metaLeft, "p", "hc-eyebrow"), heading(d.location.metaRight, "p", "hc-eyebrow hc-eyebrow--sub"), heading(lines(d.location.title), "h2", "hc-display"), text(`<p>${d.location.body}</p>`, "hc-body"), facts(d.location.facts), box("hc-btns", [btn(d.location.cta, page("location")), btn(getDictionary(lang).common.directions, maps.directions, "hc-btn--light")], { row: true })]),
         map(hotel.street + ", " + hotel.postalCode + " " + hotel.city, "hc-location__map"),
       ], { row: true }),
       finalBooking(lang),
@@ -119,11 +120,12 @@ add({
     return [
       hero("images/hc26-facade-sky.jpg", a.hero.eyebrow, a.hero.title, a.hero.intro),
       split({ label: a.story.label.replace(/^\(\d+\)\s*/, ""), title: a.story.title, body: a.story.body, images: ["images/hc26-facade-entrance.jpg", "images/hc26-lobby.jpg"], extra: [facts(a.facts)] }),
-      split({ label: a.rooms.label.replace(/^\(\d+\)\s*/, ""), title: r.title, body: r.body, images: ["images/hc26-bed.jpg", "images/hc26-room-door.jpg"], tone: "sage", reverse: true, ctas: [btn(a.rooms.cta, page("rooms"))] }),
+      split({ label: a.rooms.label.replace(/^\(\d+\)\s*/, ""), title: r.title, body: a.rooms.body, images: ["images/hc26-bed.jpg", "images/hc26-room-door.jpg"], tone: "sage", reverse: true, ctas: [btn(a.rooms.cta, page("rooms"))] }),
       split({ label: a.wellness.label.replace(/^\(\d+\)\s*/, ""), title: a.wellness.title, body: a.wellness.body, images: ["images/hc26-pool-lanes.jpg", "images/hc26-dayspa-relax.jpg"], tone: "olive", ctas: [btn("Central Fitness Club", page("club"), "hc-btn--light"), btn("Central Day Spa", page("dayspa"), "hc-btn--light")] }),
       // CH-029: "Good to know" is the FAQ itself, opened in place (no café teaser).
       box("hc-faq hc-faq--about", [heading("FAQ", "p", "hc-eyebrow"), heading(lang === "en" ? "Good to know" : "Dobro je znati", "h2", "hc-display"), accordion(parseFaq(lang).flatMap((sec) => sec.items), "hc-accordion")], { anchor: "faq" }),
       box("hc-gallery", [gallery(["images/hc26-lounge-window.jpg", "images/hc26-lobby-entrance.jpg", "images/hc26-stairs.jpg", "images/hc26-corridor.jpg", "images/p05.jpg", "images/hc26-keycard.jpg", "images/hc26-room-desk.jpg", "images/hc26-doormat.jpg"])]),
+      box("hc-statement", [text(`<p>${a.statement}</p>`, "hc-display")]),
       finalBooking(lang, "images/hc26-lobby.jpg"),
     ];
   },
@@ -136,10 +138,14 @@ add({
   build: (lang) => {
     const c = x.cafe[lang];
     const k = getPages(lang).cafe.catering;
+    const cp = getPages(lang).cafe;
     return [
       heroNatural("images/hc26-cafe-corner.jpg", "Hotel Central · Ćumurija 8", ["Central", "Café"], "is-cafe"),
+      split({ label: cp.cafe.label.replace(/^\(\d+\)\s*/, ""), title: cp.cafe.title, body: cp.cafe.body, images: ["images/hc26-cafe-window.jpg"], tone: "sage" }),
       split({ label: c.title, title: [c.offerTitle], body: c.body, images: ["images/hc26-cafe-guest.jpg"], extra: [list(c.offer.map((t) => ({ text: t })), "hc-list"), heading(c.hoursTitle, "h3", "hc-subhead"), shortcode('[hc_hours place="cafe"]', "hc-hours")] }),
       split({ label: k.label.replace(/^\(\d+\)\s*/, ""), title: k.title, body: k.body, images: ["images/dorucak4.jpg", "images/dorucak6.jpg"], tone: "olive", reverse: true, ctas: [btn(k.cta, `mailto:${hotel.email}?subject=${encodeURIComponent(k.cta)}`, "hc-btn--light"), btn(k.events, page("conference"), "hc-btn--light")] }),
+      box("hc-statement", [text(`<p>${cp.statement}</p>`, "hc-display")]),
+      split({ label: cp.lounge.label.replace(/^\(\d+\)\s*/, ""), title: cp.lounge.title, body: cp.lounge.body, images: ["images/hc26-lobby-lounge.jpg", "images/hc26-lobby.jpg"] }),
       box("hc-gallery", [gallery(["images/hc26-cafe-window.jpg", "images/hc26-lobby-lounge.jpg", "images/hc26-lobby-windows.jpg", "images/hc26-lobby.jpg"])]),
       finalBooking(lang, "images/hc26-lobby-windows.jpg"),
     ];
@@ -152,7 +158,7 @@ add({
   description: L("Answers about Hotel Central Sarajevo: check-in, breakfast, parking, Central Fitness Club, Central Day Spa and the café.", "Odgovori o Hotelu Central Sarajevo: prijava, doručak, parking, Central Fitness Club, Central Day Spa i kafić."),
   build: (lang) => [
     hero("images/hc26-reception.jpg", x.faq[lang].eyebrow, [x.faq[lang].title]),
-    box("hc-faq", parseFaq(lang).map((s) => box("hc-faq__group", [heading(s.title, "h2", "hc-subhead"), accordion(s.items, "hc-accordion")]))),
+    box("hc-faq", [...parseFaq(lang).map((s) => box("hc-faq__group", [heading(s.title, "h2", "hc-subhead"), accordion(s.items, "hc-accordion")])), box("hc-faq__more", [text(`<p>${lang === "en" ? "Another question?" : "Imate drugo pitanje?"}</p>`, "hc-body"), btn(lang === "en" ? "Contact us" : "Kontaktirajte nas", page("contact"))], { row: true })]),
   ],
 });
 
@@ -166,8 +172,9 @@ add({
     return [
       hero("images/hc26-bed.jpg", r.hero.eyebrow, r.hero.title, x.roomsIntro[lang], [btn(u.book, booking.bookingUrl, "hc-btn--solid")]),
       box("hc-roomlist", rooms.map((room, i) =>
-        split({ label: room.sizeLabel[lang], title: [room.name[lang]], body: [room.summary[lang]], images: [img(room.images[0].src), img((room.images[1] ?? room.images[0]).src)], tone: i % 2 ? "sage" : "ivory", reverse: i % 2 === 1, ctas: [btn(u.view, page(`room-${room.slug}`)), btn(u.bookRoom, booking.roomUrl(room.roomTypeId), "hc-btn--solid")] }),
+        split({ label: room.sizeLabel[lang], title: [room.name[lang]], body: [room.summary[lang]], images: [img(room.images[0].src), img((room.images[1] ?? room.images[0]).src)], tone: i % 2 ? "sage" : "ivory", reverse: i % 2 === 1, ctas: [btn(getDictionary(lang).common.viewRoom, page(`room-${room.slug}`)), btn(getDictionary(lang).common.checkAvailability, booking.roomUrl(room.roomTypeId), "hc-btn--solid")] }),
       )),
+      finalBooking(lang),
     ];
   },
 });
@@ -179,14 +186,16 @@ for (const room of rooms) {
     build: (lang) => {
       const u = x.ui[lang];
       const others = rooms.filter((o) => o.slug !== room.slug);
+      const dict = getDictionary(lang);
+      const nextRoom = rooms[(rooms.findIndex((o) => o.slug === room.slug) + 1) % rooms.length];
       return [
-        hero(img(room.images[0].src), room.sizeLabel[lang], [room.name[lang]], room.feature[lang], [btn(u.bookRoom, booking.roomUrl(room.roomTypeId), "hc-btn--solid")]),
+        hero(img(room.images[0].src), room.sizeLabel[lang], [room.name[lang]], room.feature[lang], [btn(dict.common.checkAvailability, booking.roomUrl(room.roomTypeId), "hc-btn--solid"), btn(dict.common.allRooms, page("rooms"), "hc-btn--light")]),
         box("hc-room", [
           box("hc-room__text", [paras(room.description[lang], "hc-body hc-body--lg")]),
           box("hc-room__amenities", [heading(u.amenities, "h2", "hc-subhead"), list(room.amenities[lang].map((t) => ({ text: t })), "hc-list hc-list--cols")]),
         ], { row: true }),
         box("hc-gallery", [gallery(room.images.map((i) => img(i.src)), "", 3)]),
-        box("hc-roomgrid hc-roomgrid--small", [heading(u.other, "h2", "hc-subhead"), box("hc-cards", others.map((o) => box("hc-card", [image(img(o.images[0].src), "hc-card__img"), heading(o.name[lang], "h3", "hc-card__title"), button(u.view, page(`room-${o.slug}`), "hc-link")])), { row: true })]),
+        box("hc-roomgrid hc-roomgrid--small", [heading(u.other, "h2", "hc-subhead"), box("hc-cards", others.map((o) => box("hc-card", [image(img(o.images[0].src), "hc-card__img"), heading(o.name[lang], "h3", "hc-card__title"), text(`<p>${o.sizeLabel[lang]}</p>`, "hc-card__meta"), button(dict.common.viewRoom, page(`room-${o.slug}`), "hc-link")])), { row: true }), btn(`${dict.common.next}: ${nextRoom.name[lang]}`, page(`room-${nextRoom.slug}`), "hc-btn--light")]),
         finalBooking(lang),
       ];
     },
@@ -207,12 +216,14 @@ add({
       hero("images/hc26-conference.jpg", e.hero.eyebrow, e.hero.title, e.hero.intro, [btn(c.ctaMail, mail, "hc-btn--solid"), btn(`${c.ctaCall} ${hotel.phoneDisplay}`, hotel.phoneHref, "hc-btn--light")]),
       split({ label: e.room.label.replace(/^\(\d+\)\s*/, ""), title: e.room.title, body: e.room.body, images: ["images/hc26-conference-u.jpg", "images/hc26-conference-foyer.jpg"], extra: [facts(e.facts)] }),
       box("hc-offer", [heading(c.offerTitle, "h2", "hc-display"), box("hc-offer__cards", c.offer.map((o) => box("hc-offer__card", [heading(o.t, "h3", "hc-card__title"), text(`<p>${o.d}</p>`, "hc-body")])), { row: true }), text(`<p>${c.offerNote}</p>`, "hc-small")]),
+      split({ label: e.business.label.replace(/^\(\d+\)\s*/, ""), title: e.business.title, body: e.business.body, images: ["images/hc26-conference-foyer.jpg"], tone: "sage", reverse: true, extra: [text(`<p>${getDictionary(lang).home.events.metaRight}</p>`, "hc-small")], ctas: [btn(e.business.cta, `mailto:${hotel.email}?subject=${encodeURIComponent(e.business.cta)}`)] }),
       // Enquiry form (same fields as the Next.js site), delivered by the plugin's REST route.
       box("hc-enquiry", [
         box("hc-enquiry__head", [heading(x.eventForm[lang].title.join(" "), "h2", "hc-display"), text(`<p>${x.eventForm[lang].intro}</p>`, "hc-body")]),
         shortcode("[hc_event_form]", "hc-enquiry__form"),
       ], { row: true, anchor: "enquiry" }),
       box("hc-cta-band", [heading(lines([c.ctaTitle]), "h2", "hc-display"), text(`<p>${c.ctaBody}</p>`, "hc-body"), box("hc-btns", [btn(c.ctaMail, mail, "hc-btn--solid"), btn(`${c.ctaCall} ${hotel.phoneDisplay}`, hotel.phoneHref, "hc-btn--light")], { row: true })], { bg: "images/hc26-conference.jpg" }),
+      finalBooking(lang),
     ];
   },
 });
@@ -226,8 +237,9 @@ add({
     return [
       hero("images/hc26-street-view.jpg", l.hero.eyebrow, l.hero.title, l.hero.intro),
       box("hc-transport", [heading(l.arrive, "h2", "hc-display"), box("hc-transport__grid", x.transport[lang].map((t) => box("hc-transport__item", [heading(t.title, "h3", "hc-card__title"), text(`<p>${t.body}</p>`, "hc-body")])), { row: true })]),
-      split({ label: l.walk.label.replace(/^\(\d+\)\s*/, ""), title: l.walk.title, body: [lang === "en" ? "Sarajevo suits the walker. We're in the city centre and almost all sights are within walking distance." : "Sarajevo je grad za šetnju. Nalazimo se u centru i skoro sve znamenitosti su na pješačkoj udaljenosti.", l.walk.body[1]], images: ["images/hc26-facade-sky.jpg", "images/hc26-cafe-window.jpg"], tone: "sage", extra: [heading(l.nearby, "h3", "hc-subhead"), list(l.landmarks.slice(0, 3).map((t) => ({ text: t })), "hc-list")] }),
-      box("hc-mapband", [map(`${hotel.name}, ${hotel.street}, ${hotel.postalCode} ${hotel.city}`, "hc-map")]),
+      split({ label: l.walk.label.replace(/^\(\d+\)\s*/, ""), title: l.walk.title, body: l.walk.body, images: ["images/hc26-facade-sky.jpg", "images/hc26-cafe-window.jpg"], tone: "sage", extra: [heading(l.nearby, "h3", "hc-subhead"), list(l.landmarks.map((t) => ({ text: t })), "hc-list")] }),
+      box("hc-mapband", [map(`${hotel.name}, ${hotel.street}, ${hotel.postalCode} ${hotel.city}`, "hc-map"), btn(getDictionary(lang).common.directions, maps.directions, "hc-btn--solid")]),
+      finalBooking(lang),
     ];
   },
 });
@@ -239,9 +251,11 @@ add({
   build: (lang) => {
     const c = x.contact[lang];
     const u = x.ui[lang];
+    const cp = getPages(lang).contact;
     const card = (title: string, body: string, rows: El[]) => box("hc-contact__card", [heading(title, "h3", "hc-card__title"), text(`<p>${body}</p>`, "hc-body"), ...rows]);
     return [
       hero("images/hc26-reception.jpg", lang === "en" ? "Contact" : "Kontakt", c.title, c.intro, [btn(`${u.call} ${hotel.phoneDisplay}`, hotel.phoneHref, "hc-btn--solid"), btn(hotel.email, `mailto:${hotel.email}`, "hc-btn--light")]),
+      box("hc-contact-head", [heading(lang === "en" ? "Call or write to us" : "Pozovite ili pišite", "h2", "hc-display")]),
       box("hc-contact", [
         card(c.reception, c.receptionBody, [shortcode("[hc_contact what=phone]", "hc-contact__line"), shortcode("[hc_contact what=email]", "hc-contact__line"), btn(u.book, booking.bookingUrl, "hc-btn--solid")]),
         card(c.events, c.eventsBody, [shortcode("[hc_contact what=email]", "hc-contact__line"), btn(lang === "en" ? "Meetings & events" : "Sastanci i događaji", page("conference"))]),
@@ -249,7 +263,13 @@ add({
         card(c.club, c.clubBody, [shortcode("[hc_contact what=club_phone]", "hc-contact__line"), btn("Central Fitness Club", page("club"))]),
         card(c.social, "", [shortcode("[hc_social]", "hc-contact__line")]),
       ], { row: true }),
-      box("hc-mapband", [map(`${hotel.name}, ${hotel.street}, ${hotel.postalCode} ${hotel.city}`, "hc-map")]),
+      box("hc-contact hc-contact--offices", [
+        card(cp.office, cp.officeBody, [shortcode("[hc_contact what=phone]", "hc-contact__line")]),
+        card(cp.reservations, cp.reservationsBody, [btn(u.book, booking.bookingUrl, "hc-btn--solid")]),
+        card(cp.write, "", [shortcode("[hc_contact what=email]", "hc-contact__line")]),
+        card(cp.social, cp.socialBody, [shortcode("[hc_social]", "hc-contact__line")]),
+      ], { row: true }),
+      box("hc-mapband", [map(`${hotel.name}, ${hotel.street}, ${hotel.postalCode} ${hotel.city}`, "hc-map"), btn(getDictionary(lang).common.directions, maps.directions, "hc-btn--solid")]),
     ];
   },
 });
@@ -284,6 +304,7 @@ add({
       box("ds-services", spaCategories.map((cat) => box("ds-service", [image(img(cat.image), "ds-service__img"), heading(`${c.services.from} ${min(cat.items)} KM`, "p", "ds-price-tag"), heading(cat.name[lang], "h3", "ds-service__title"), text(`<p>${cat.summary[lang]}</p>`, "ds-muted"), dsBtn(c.services.view, "#prices")])), { row: true }),
       box("ds-prices", [
         box("ds-prices__head", [box("ds-prices__intro", [heading(c.prices.label, "p", "ds-eyebrow"), heading(c.prices.title, "h2", "ds-title")]), text(`<p>${c.prices.intro}</p>`, "ds-muted")], { row: true }),
+        heading(`${c.prices.duration} · ${c.prices.price}`, "p", "ds-pricehead"),
         text(`<nav class="ds-pricenav" aria-label="${c.prices.label}">${spaCategories.map((cat, i) => `<a href="#prices-${cat.id}"><span>${String(i + 1).padStart(2, "0")}</span>${cat.name[lang]}</a>`).join("")}</nav>`, "ds-pricenav-wrap"),
         ...spaCategories.map((cat) => box("ds-pricecat", [heading(cat.name[lang], "h3", "ds-pricecat__title"), text(`<p>${cat.summary[lang]}</p>`, "ds-pricecat__summary"), ...cat.items.map((t) => box("ds-row", [heading(t.name[lang] + (t.note ? `<small>${t.note[lang]}</small>` : ""), "p", "ds-row__name"), heading(t.duration ?? "", "p", "ds-row__dur"), heading(`${t.price} KM`, "p", "ds-row__price")], { row: true }))], { anchor: `prices-${cat.id}` })),
       ], { anchor: "prices" }),
@@ -351,7 +372,7 @@ add({
         image("images/club/kettlebells-rooftops.jpg", "cfc-fill cfc-fill--bleed"),
       ], { row: true, anchor: "classes" }),
       box("cfc-gallery", [gallery(["images/club/running.jpg", "images/club/strength-floor.jpg", "images/club/kettlebells.jpg", "images/club/pool-bench.jpg", "images/club/stairs.jpg", "images/club/dumbbells.jpg", "images/club/foam-roller.jpg", "images/club/feel-your-power.jpg"], "", 4)]),
-      box("cfc-join", [box("cfc-join__text", [heading(c.join.eyebrow, "p", "cfc-eyebrow cfc-eyebrow--sun"), heading(c.join.title, "h2", "cfc-title"), text(`<p>${c.join.body}</p>`, "cfc-on-green"), box("cfc-btns", [cfcBtn(c.join.cta, page("club-membership"), "cfc-btn--volt"), shortcode("[hc_contact what=club_phone style=button]", "cfc-join__phone")], { row: true })]), image("images/club/bottles.jpg", "cfc-fill cfc-fill--bleed")], { row: true }),
+      box("cfc-join", [box("cfc-join__text", [heading(c.join.eyebrow, "p", "cfc-eyebrow cfc-eyebrow--sun"), heading(c.join.title, "h2", "cfc-title"), text(`<p>${c.join.body}</p>`, "cfc-on-green"), box("cfc-btns", [cfcBtn(c.join.cta, page("club-membership"), "cfc-btn--volt"), shortcode(`[hc_contact what=club_phone style=button label="${c.join.call}"]`, "cfc-join__phone")], { row: true })]), image("images/club/bottles.jpg", "cfc-fill cfc-fill--bleed")], { row: true }),
     ];
   },
 });
@@ -365,8 +386,8 @@ add({
     const mail = `mailto:${hotel.email}?subject=${encodeURIComponent("Central Fitness Club")}`;
     return [
       box("cfc-hero cfc-hero--page", [heading(m.eyebrow, "p", "cfc-eyebrow"), heading(m.title, "h1", "cfc-hero__title"), text(`<p>${m.body}</p>`, "cfc-hero__body")], { bg: "images/club/member-tshirt.jpg" }),
-      box("cfc-green", [heading(m.plansTitle, "h2", "cfc-title"), box("cfc-plans", m.defaultPlans.map((p) => box(`cfc-plan${p.highlight ? " is-featured" : ""}`, [heading(p.name, "h3", "cfc-plan__name"), heading(p.price ? `${p.price} KM` : m.onRequest, "p", "cfc-plan__price"), list(p.features.map((t) => ({ text: t })), "cfc-dashes"), box("cfc-btns", [shortcode("[hc_contact what=club_phone style=button]", ""), cfcBtn(m.ask, mail, "cfc-btn--line")], { row: true })])), { row: true }), editorNote(lang === "en" ? "Add each plan and its price here in Elementor: duplicate the yellow card, change the name, price and what it includes." : "Svaku članarinu i cijenu dodajte ovdje u Elementoru: duplicirajte žutu karticu i promijenite naziv, cijenu i šta uključuje.")]),
-      box("cfc-benefits", [box("cfc-benefits__text", [heading(m.benefitsTitle, "h2", "cfc-title"), list(c.benefits.items.map((t) => ({ text: t })), "cfc-numbered"), cfcBtn(ig[lang].members.title, page("dayspa", "#members"), "cfc-btn--line")]), box("cfc-tour", [heading(m.tourTitle, "h3", "cfc-title"), text(`<p>${m.tourBody}</p>`, "cfc-on-green"), shortcode("[hc_contact what=club_phone style=button]", "")], { bg: "images/club/spin-window.jpg" })], { row: true }),
+      box("cfc-green", [heading(m.plansTitle, "h2", "cfc-title"), box("cfc-plans", m.defaultPlans.map((p) => box(`cfc-plan${p.highlight ? " is-featured" : ""}`, [heading(p.name, "h3", "cfc-plan__name"), heading(p.price ? `${p.price} KM` : m.onRequest, "p", "cfc-plan__price"), list(p.features.map((t) => ({ text: t })), "cfc-dashes"), box("cfc-btns", [shortcode(`[hc_contact what=club_phone style=button label="${c.join.call}"]`, ""), cfcBtn(m.ask, mail, "cfc-btn--line")], { row: true })])), { row: true }), editorNote(lang === "en" ? "Add each plan and its price here in Elementor: duplicate the yellow card, change the name, price and what it includes." : "Svaku članarinu i cijenu dodajte ovdje u Elementoru: duplicirajte žutu karticu i promijenite naziv, cijenu i šta uključuje.")]),
+      box("cfc-benefits", [box("cfc-benefits__text", [heading(m.benefitsTitle, "h2", "cfc-title"), list(c.benefits.items.map((t) => ({ text: t })), "cfc-numbered"), cfcBtn(ig[lang].members.title, page("dayspa", "#members"), "cfc-btn--line")]), box("cfc-tour", [heading(m.tourTitle, "h3", "cfc-title"), text(`<p>${m.tourBody}</p>`, "cfc-on-green"), shortcode(`[hc_contact what=club_phone style=button label="${c.join.call}"]`, "")], { bg: "images/club/spin-window.jpg" })], { row: true }),
     ];
   },
 });

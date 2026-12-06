@@ -855,3 +855,18 @@ body.logged-in .hc-editor-note p { margin: 0; }
 .hc-ef__submit:disabled { opacity: 0.5; cursor: default; }
 .hc-ef__status { margin-top: 18px; max-width: 52ch; font-size: 15px; line-height: 1.6; }
 .hc-ef__status.is-bad { color: #8a3b2a; }
+
+/* Sections added to match the Next.js site: spa teaser, statements, "another question", contact offices, card amenities */
+.hc-site .hc-eyebrow--sub .elementor-heading-title { opacity: 0.7; }
+.hc-site .e-con.hc-spaintro { background: var(--hc-paper); align-items: center; text-align: center; gap: 16px; padding: clamp(56px, 8vw, 120px) var(--gutter); }
+.hc-site .hc-spaintro .hc-list { max-width: 760px; }
+.hc-site .e-con.hc-statement { align-items: center; text-align: center; padding: clamp(48px, 7vw, 100px) var(--gutter); background: var(--hc-paper); }
+.hc-site .hc-statement .hc-display p { margin: 0; max-width: 22ch; font: 400 clamp(30px, 4vw, 56px)/1.05 var(--hc-display); text-transform: uppercase; text-wrap: balance; }
+.hc-site .e-con.hc-faq__more { align-items: center; gap: 16px; padding-top: 24px; }
+.hc-site .e-con.hc-contact--offices { padding-top: 0; }
+.hc-site .hc-card__feature { font-size: 15px; font-weight: 500; }
+.hc-site .hc-card__list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; opacity: 0.85; }
+.hc-site .hc-card__list .elementor-icon-list-icon { display: none; }
+.hc-site .e-con.hc-mapband { gap: 16px; align-items: center; padding-bottom: 28px; }
+.hc-site .ds-pricehead .elementor-heading-title { font: 500 12px/1 var(--hc-sans); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; margin: 8px 0; }
+.hc-site .e-con.hc-contact-head { background: var(--hc-paper); padding: clamp(48px, 6vw, 88px) var(--gutter) 0; }

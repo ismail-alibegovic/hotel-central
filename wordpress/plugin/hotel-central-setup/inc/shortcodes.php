@@ -17,7 +17,7 @@ function hc_t( string $en, string $bs ): string {
 add_shortcode(
 	'hc_contact',
 	function ( $atts ) {
-		$a     = shortcode_atts( array( 'what' => 'phone', 'style' => '' ), $atts );
+		$a     = shortcode_atts( array( 'what' => 'phone', 'style' => '', 'label' => '' ), $atts );
 		$value = hc_setting( $a['what'] );
 		if ( '' === $value && 'club_phone' === $a['what'] ) {
 			$value = hc_setting( 'phone' );
@@ -31,6 +31,9 @@ add_shortcode(
 		$is_mail = in_array( $a['what'], array( 'email', 'spa_email' ), true );
 		$href    = $is_mail ? 'mailto:' . antispambot( $value ) : hc_tel( $value );
 		$label   = $is_mail ? antispambot( $value ) : $value;
+		if ( '' !== $a['label'] ) {
+			$label = $a['label'] . ' · ' . $label;
+		}
 		if ( 'button' === $a['style'] ) {
 			return sprintf( '<a class="hc-contact-button" href="%s">%s %s</a>', esc_attr( $href ), $is_mail ? '✉' : '✆', esc_html( $label ) );
 		}
