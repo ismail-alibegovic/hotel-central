@@ -26,7 +26,7 @@
      "description": "A four-star boutique hotel at Ćumurija 8, steps from Baščaršija and the Sacred Heart Cathedral. 32 rooms and suites, a 25 m heated pool, a day spa and Central Café.",
      "elementor": [
       {
-       "id": "0100008",
+       "id": "0100006",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -44,7 +44,7 @@
        },
        "elements": [
         {
-         "id": "0100007",
+         "id": "0100004",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -69,7 +69,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Hotel<br>Central",
+            "title": "Hotel <br>Central",
             "header_size": "h1",
             "_css_classes": "hc-hero__title"
            },
@@ -78,61 +78,29 @@
           {
            "id": "0100003",
            "elType": "widget",
-           "widgetType": "text-editor",
+           "widgetType": "shortcode",
            "settings": {
-            "editor": "<p>A distinctive stay in the heart of Sarajevo.</p><p class=\"hc-small\">Traditional Irish hospitality and Bosnian charm, steps from Baščaršija and the Sacred Heart Cathedral.</p>",
-            "_css_classes": "hc-hero__intro"
+            "shortcode": "[hc_booking_bar]",
+            "_css_classes": "hc-bb-wrap"
            },
            "elements": []
-          },
-          {
-           "id": "0100006",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "content_width": "full",
-            "flex_direction": "row",
-            "css_classes": "hc-btns"
-           },
-           "elements": [
-            {
-             "id": "0100004",
-             "elType": "widget",
-             "widgetType": "button",
-             "settings": {
-              "text": "Book your stay",
-              "link": {
-               "url": "https://letsbook.me/booking/hotelcentralsarajevo",
-               "is_external": "on",
-               "nofollow": ""
-              },
-              "_css_classes": "hc-btn hc-btn--solid"
-             },
-             "elements": []
-            },
-            {
-             "id": "0100005",
-             "elType": "widget",
-             "widgetType": "button",
-             "settings": {
-              "text": "Rooms & suites",
-              "link": {
-               "url": "hc-page://rooms",
-               "is_external": "",
-               "nofollow": ""
-              },
-              "_css_classes": "hc-btn hc-btn--light"
-             },
-             "elements": []
-            }
-           ]
           }
          ]
+        },
+        {
+         "id": "0100005",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "<p>A distinctive stay in the heart of Sarajevo.</p><p class=\"hc-small\">Traditional Irish hospitality and Bosnian charm, steps from Baščaršija and the Sacred Heart Cathedral.</p>",
+          "_css_classes": "hc-hero__foot"
+         },
+         "elements": []
         }
        ]
       },
       {
-       "id": "0100013",
+       "id": "0100011",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -142,7 +110,7 @@
        },
        "elements": [
         {
-         "id": "010000b",
+         "id": "0100009",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -152,7 +120,7 @@
          },
          "elements": [
           {
-           "id": "0100009",
+           "id": "0100007",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -163,7 +131,7 @@
            "elements": []
           },
           {
-           "id": "010000a",
+           "id": "0100008",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -176,7 +144,7 @@
          ]
         },
         {
-         "id": "010000f",
+         "id": "010000d",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -186,7 +154,7 @@
          },
          "elements": [
           {
-           "id": "010000c",
+           "id": "010000a",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -199,7 +167,7 @@
            "elements": []
           },
           {
-           "id": "010000d",
+           "id": "010000b",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -212,7 +180,7 @@
            "elements": []
           },
           {
-           "id": "010000e",
+           "id": "010000c",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -227,7 +195,7 @@
          ]
         },
         {
-         "id": "0100012",
+         "id": "0100010",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -237,7 +205,7 @@
          },
          "elements": [
           {
-           "id": "0100010",
+           "id": "010000e",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -247,7 +215,7 @@
            "elements": []
           },
           {
-           "id": "0100011",
+           "id": "010000f",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -266,7 +234,7 @@
        ]
       },
       {
-       "id": "0100037",
+       "id": "0100035",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -276,7 +244,7 @@
        },
        "elements": [
         {
-         "id": "0100017",
+         "id": "0100015",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -286,7 +254,7 @@
          },
          "elements": [
           {
-           "id": "0100014",
+           "id": "0100012",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -297,7 +265,7 @@
            "elements": []
           },
           {
-           "id": "0100015",
+           "id": "0100013",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -308,7 +276,7 @@
            "elements": []
           },
           {
-           "id": "0100016",
+           "id": "0100014",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -320,7 +288,7 @@
          ]
         },
         {
-         "id": "0100036",
+         "id": "0100034",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -330,7 +298,7 @@
          },
          "elements": [
           {
-           "id": "010001c",
+           "id": "010001a",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -340,7 +308,7 @@
            },
            "elements": [
             {
-             "id": "0100018",
+             "id": "0100016",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -354,7 +322,7 @@
              "elements": []
             },
             {
-             "id": "0100019",
+             "id": "0100017",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -365,7 +333,7 @@
              "elements": []
             },
             {
-             "id": "010001a",
+             "id": "0100018",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -375,7 +343,7 @@
              "elements": []
             },
             {
-             "id": "010001b",
+             "id": "0100019",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -392,7 +360,7 @@
            ]
           },
           {
-           "id": "0100021",
+           "id": "010001f",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -402,7 +370,7 @@
            },
            "elements": [
             {
-             "id": "010001d",
+             "id": "010001b",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -416,7 +384,7 @@
              "elements": []
             },
             {
-             "id": "010001e",
+             "id": "010001c",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -427,7 +395,7 @@
              "elements": []
             },
             {
-             "id": "010001f",
+             "id": "010001d",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -437,7 +405,7 @@
              "elements": []
             },
             {
-             "id": "0100020",
+             "id": "010001e",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -454,7 +422,7 @@
            ]
           },
           {
-           "id": "0100026",
+           "id": "0100024",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -464,7 +432,7 @@
            },
            "elements": [
             {
-             "id": "0100022",
+             "id": "0100020",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -478,7 +446,7 @@
              "elements": []
             },
             {
-             "id": "0100023",
+             "id": "0100021",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -489,7 +457,7 @@
              "elements": []
             },
             {
-             "id": "0100024",
+             "id": "0100022",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -499,7 +467,7 @@
              "elements": []
             },
             {
-             "id": "0100025",
+             "id": "0100023",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -516,7 +484,7 @@
            ]
           },
           {
-           "id": "010002b",
+           "id": "0100029",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -526,7 +494,7 @@
            },
            "elements": [
             {
-             "id": "0100027",
+             "id": "0100025",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -540,7 +508,7 @@
              "elements": []
             },
             {
-             "id": "0100028",
+             "id": "0100026",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -551,7 +519,7 @@
              "elements": []
             },
             {
-             "id": "0100029",
+             "id": "0100027",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -561,7 +529,7 @@
              "elements": []
             },
             {
-             "id": "010002a",
+             "id": "0100028",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -578,7 +546,7 @@
            ]
           },
           {
-           "id": "0100030",
+           "id": "010002e",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -588,7 +556,7 @@
            },
            "elements": [
             {
-             "id": "010002c",
+             "id": "010002a",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -602,7 +570,7 @@
              "elements": []
             },
             {
-             "id": "010002d",
+             "id": "010002b",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -613,7 +581,7 @@
              "elements": []
             },
             {
-             "id": "010002e",
+             "id": "010002c",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -623,7 +591,7 @@
              "elements": []
             },
             {
-             "id": "010002f",
+             "id": "010002d",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -640,7 +608,7 @@
            ]
           },
           {
-           "id": "0100035",
+           "id": "0100033",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -650,7 +618,7 @@
            },
            "elements": [
             {
-             "id": "0100031",
+             "id": "010002f",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -664,7 +632,7 @@
              "elements": []
             },
             {
-             "id": "0100032",
+             "id": "0100030",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -675,7 +643,7 @@
              "elements": []
             },
             {
-             "id": "0100033",
+             "id": "0100031",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -685,7 +653,7 @@
              "elements": []
             },
             {
-             "id": "0100034",
+             "id": "0100032",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -706,7 +674,7 @@
        ]
       },
       {
-       "id": "0100047",
+       "id": "0100045",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -716,7 +684,7 @@
        },
        "elements": [
         {
-         "id": "010003b",
+         "id": "0100039",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -726,7 +694,7 @@
          },
          "elements": [
           {
-           "id": "0100038",
+           "id": "0100036",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -737,7 +705,7 @@
            "elements": []
           },
           {
-           "id": "0100039",
+           "id": "0100037",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -748,7 +716,7 @@
            "elements": []
           },
           {
-           "id": "010003a",
+           "id": "0100038",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -760,7 +728,7 @@
          ]
         },
         {
-         "id": "0100046",
+         "id": "0100044",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -770,7 +738,7 @@
          },
          "elements": [
           {
-           "id": "0100040",
+           "id": "010003e",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -788,7 +756,7 @@
            },
            "elements": [
             {
-             "id": "010003c",
+             "id": "010003a",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -802,7 +770,7 @@
              "elements": []
             },
             {
-             "id": "010003d",
+             "id": "010003b",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -813,7 +781,7 @@
              "elements": []
             },
             {
-             "id": "010003e",
+             "id": "010003c",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -823,7 +791,7 @@
              "elements": []
             },
             {
-             "id": "010003f",
+             "id": "010003d",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -840,7 +808,7 @@
            ]
           },
           {
-           "id": "0100045",
+           "id": "0100043",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -858,7 +826,7 @@
            },
            "elements": [
             {
-             "id": "0100041",
+             "id": "010003f",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -872,7 +840,7 @@
              "elements": []
             },
             {
-             "id": "0100042",
+             "id": "0100040",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -883,7 +851,7 @@
              "elements": []
             },
             {
-             "id": "0100043",
+             "id": "0100041",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -893,7 +861,7 @@
              "elements": []
             },
             {
-             "id": "0100044",
+             "id": "0100042",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -914,7 +882,7 @@
        ]
       },
       {
-       "id": "0100051",
+       "id": "010004f",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -924,7 +892,7 @@
        },
        "elements": [
         {
-         "id": "010004b",
+         "id": "0100049",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -934,7 +902,7 @@
          },
          "elements": [
           {
-           "id": "0100049",
+           "id": "0100047",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -948,7 +916,7 @@
            "elements": []
           },
           {
-           "id": "010004a",
+           "id": "0100048",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -964,7 +932,7 @@
          ]
         },
         {
-         "id": "0100050",
+         "id": "010004e",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -974,7 +942,7 @@
          },
          "elements": [
           {
-           "id": "010004c",
+           "id": "010004a",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -985,7 +953,7 @@
            "elements": []
           },
           {
-           "id": "010004d",
+           "id": "010004b",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -996,7 +964,7 @@
            "elements": []
           },
           {
-           "id": "010004e",
+           "id": "010004c",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -1006,7 +974,7 @@
            "elements": []
           },
           {
-           "id": "010004f",
+           "id": "010004d",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1016,7 +984,7 @@
            },
            "elements": [
             {
-             "id": "0100048",
+             "id": "0100046",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -1037,7 +1005,7 @@
        ]
       },
       {
-       "id": "010005b",
+       "id": "0100059",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -1047,7 +1015,7 @@
        },
        "elements": [
         {
-         "id": "0100055",
+         "id": "0100053",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1057,7 +1025,7 @@
          },
          "elements": [
           {
-           "id": "0100053",
+           "id": "0100051",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1071,7 +1039,7 @@
            "elements": []
           },
           {
-           "id": "0100054",
+           "id": "0100052",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1087,7 +1055,7 @@
          ]
         },
         {
-         "id": "010005a",
+         "id": "0100058",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1097,7 +1065,7 @@
          },
          "elements": [
           {
-           "id": "0100056",
+           "id": "0100054",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1108,7 +1076,7 @@
            "elements": []
           },
           {
-           "id": "0100057",
+           "id": "0100055",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1119,7 +1087,7 @@
            "elements": []
           },
           {
-           "id": "0100058",
+           "id": "0100056",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -1129,7 +1097,7 @@
            "elements": []
           },
           {
-           "id": "0100059",
+           "id": "0100057",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1139,7 +1107,7 @@
            },
            "elements": [
             {
-             "id": "0100052",
+             "id": "0100050",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -1160,7 +1128,7 @@
        ]
       },
       {
-       "id": "0100063",
+       "id": "0100061",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -1170,7 +1138,7 @@
        },
        "elements": [
         {
-         "id": "0100061",
+         "id": "010005f",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1180,7 +1148,7 @@
          },
          "elements": [
           {
-           "id": "010005c",
+           "id": "010005a",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1191,7 +1159,7 @@
            "elements": []
           },
           {
-           "id": "010005d",
+           "id": "010005b",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1202,7 +1170,7 @@
            "elements": []
           },
           {
-           "id": "010005e",
+           "id": "010005c",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -1212,7 +1180,7 @@
            "elements": []
           },
           {
-           "id": "010005f",
+           "id": "010005d",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -1221,7 +1189,7 @@
            "elements": []
           },
           {
-           "id": "0100060",
+           "id": "010005e",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -1238,7 +1206,7 @@
          ]
         },
         {
-         "id": "0100062",
+         "id": "0100060",
          "elType": "widget",
          "widgetType": "google_maps",
          "settings": {
@@ -1260,7 +1228,7 @@
        ]
       },
       {
-       "id": "0100069",
+       "id": "0100067",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -1278,7 +1246,7 @@
        },
        "elements": [
         {
-         "id": "0100068",
+         "id": "0100066",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1288,7 +1256,7 @@
          },
          "elements": [
           {
-           "id": "0100064",
+           "id": "0100062",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1299,7 +1267,7 @@
            "elements": []
           },
           {
-           "id": "0100065",
+           "id": "0100063",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1310,7 +1278,7 @@
            "elements": []
           },
           {
-           "id": "0100066",
+           "id": "0100064",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -1320,7 +1288,7 @@
            "elements": []
           },
           {
-           "id": "0100067",
+           "id": "0100065",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -1346,7 +1314,7 @@
      "description": "Hotel sa četiri zvjezdice na adresi Ćumurija 8, na nekoliko koraka od Baščaršije i Katedrale. 32 sobe i apartmana, grijani bazen od 25 m, day spa i Central Café.",
      "elementor": [
       {
-       "id": "0180008",
+       "id": "0180006",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -1364,7 +1332,7 @@
        },
        "elements": [
         {
-         "id": "0180007",
+         "id": "0180004",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1389,7 +1357,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Hotel<br>Central",
+            "title": "Hotel <br>Central",
             "header_size": "h1",
             "_css_classes": "hc-hero__title"
            },
@@ -1398,61 +1366,29 @@
           {
            "id": "0180003",
            "elType": "widget",
-           "widgetType": "text-editor",
+           "widgetType": "shortcode",
            "settings": {
-            "editor": "<p>Poseban boravak u srcu Sarajeva.</p><p class=\"hc-small\">Tradicionalno irsko gostoprimstvo i bosanski šarm, na nekoliko koraka od Baščaršije i Katedrale.</p>",
-            "_css_classes": "hc-hero__intro"
+            "shortcode": "[hc_booking_bar]",
+            "_css_classes": "hc-bb-wrap"
            },
            "elements": []
-          },
-          {
-           "id": "0180006",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "content_width": "full",
-            "flex_direction": "row",
-            "css_classes": "hc-btns"
-           },
-           "elements": [
-            {
-             "id": "0180004",
-             "elType": "widget",
-             "widgetType": "button",
-             "settings": {
-              "text": "Rezervišite boravak",
-              "link": {
-               "url": "https://letsbook.me/booking/hotelcentralsarajevo",
-               "is_external": "on",
-               "nofollow": ""
-              },
-              "_css_classes": "hc-btn hc-btn--solid"
-             },
-             "elements": []
-            },
-            {
-             "id": "0180005",
-             "elType": "widget",
-             "widgetType": "button",
-             "settings": {
-              "text": "Sobe i apartmani",
-              "link": {
-               "url": "hc-page://rooms",
-               "is_external": "",
-               "nofollow": ""
-              },
-              "_css_classes": "hc-btn hc-btn--light"
-             },
-             "elements": []
-            }
-           ]
           }
          ]
+        },
+        {
+         "id": "0180005",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "<p>Poseban boravak u srcu Sarajeva.</p><p class=\"hc-small\">Tradicionalno irsko gostoprimstvo i bosanski šarm, na nekoliko koraka od Baščaršije i Katedrale.</p>",
+          "_css_classes": "hc-hero__foot"
+         },
+         "elements": []
         }
        ]
       },
       {
-       "id": "0180013",
+       "id": "0180011",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -1462,7 +1398,7 @@
        },
        "elements": [
         {
-         "id": "018000b",
+         "id": "0180009",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1472,7 +1408,7 @@
          },
          "elements": [
           {
-           "id": "0180009",
+           "id": "0180007",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1483,7 +1419,7 @@
            "elements": []
           },
           {
-           "id": "018000a",
+           "id": "0180008",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1496,7 +1432,7 @@
          ]
         },
         {
-         "id": "018000f",
+         "id": "018000d",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1506,7 +1442,7 @@
          },
          "elements": [
           {
-           "id": "018000c",
+           "id": "018000a",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1519,7 +1455,7 @@
            "elements": []
           },
           {
-           "id": "018000d",
+           "id": "018000b",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1532,7 +1468,7 @@
            "elements": []
           },
           {
-           "id": "018000e",
+           "id": "018000c",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -1547,7 +1483,7 @@
          ]
         },
         {
-         "id": "0180012",
+         "id": "0180010",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1557,7 +1493,7 @@
          },
          "elements": [
           {
-           "id": "0180010",
+           "id": "018000e",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -1567,7 +1503,7 @@
            "elements": []
           },
           {
-           "id": "0180011",
+           "id": "018000f",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -1586,7 +1522,7 @@
        ]
       },
       {
-       "id": "0180037",
+       "id": "0180035",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -1596,7 +1532,7 @@
        },
        "elements": [
         {
-         "id": "0180017",
+         "id": "0180015",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1606,7 +1542,7 @@
          },
          "elements": [
           {
-           "id": "0180014",
+           "id": "0180012",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1617,7 +1553,7 @@
            "elements": []
           },
           {
-           "id": "0180015",
+           "id": "0180013",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1628,7 +1564,7 @@
            "elements": []
           },
           {
-           "id": "0180016",
+           "id": "0180014",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -1640,7 +1576,7 @@
          ]
         },
         {
-         "id": "0180036",
+         "id": "0180034",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1650,7 +1586,7 @@
          },
          "elements": [
           {
-           "id": "018001c",
+           "id": "018001a",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1660,7 +1596,7 @@
            },
            "elements": [
             {
-             "id": "0180018",
+             "id": "0180016",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -1674,7 +1610,7 @@
              "elements": []
             },
             {
-             "id": "0180019",
+             "id": "0180017",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -1685,7 +1621,7 @@
              "elements": []
             },
             {
-             "id": "018001a",
+             "id": "0180018",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -1695,7 +1631,7 @@
              "elements": []
             },
             {
-             "id": "018001b",
+             "id": "0180019",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -1712,7 +1648,7 @@
            ]
           },
           {
-           "id": "0180021",
+           "id": "018001f",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1722,7 +1658,7 @@
            },
            "elements": [
             {
-             "id": "018001d",
+             "id": "018001b",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -1736,7 +1672,7 @@
              "elements": []
             },
             {
-             "id": "018001e",
+             "id": "018001c",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -1747,7 +1683,7 @@
              "elements": []
             },
             {
-             "id": "018001f",
+             "id": "018001d",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -1757,7 +1693,7 @@
              "elements": []
             },
             {
-             "id": "0180020",
+             "id": "018001e",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -1774,7 +1710,7 @@
            ]
           },
           {
-           "id": "0180026",
+           "id": "0180024",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1784,7 +1720,7 @@
            },
            "elements": [
             {
-             "id": "0180022",
+             "id": "0180020",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -1798,7 +1734,7 @@
              "elements": []
             },
             {
-             "id": "0180023",
+             "id": "0180021",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -1809,7 +1745,7 @@
              "elements": []
             },
             {
-             "id": "0180024",
+             "id": "0180022",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -1819,7 +1755,7 @@
              "elements": []
             },
             {
-             "id": "0180025",
+             "id": "0180023",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -1836,7 +1772,7 @@
            ]
           },
           {
-           "id": "018002b",
+           "id": "0180029",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1846,7 +1782,7 @@
            },
            "elements": [
             {
-             "id": "0180027",
+             "id": "0180025",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -1860,7 +1796,7 @@
              "elements": []
             },
             {
-             "id": "0180028",
+             "id": "0180026",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -1871,7 +1807,7 @@
              "elements": []
             },
             {
-             "id": "0180029",
+             "id": "0180027",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -1881,7 +1817,7 @@
              "elements": []
             },
             {
-             "id": "018002a",
+             "id": "0180028",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -1898,7 +1834,7 @@
            ]
           },
           {
-           "id": "0180030",
+           "id": "018002e",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1908,7 +1844,7 @@
            },
            "elements": [
             {
-             "id": "018002c",
+             "id": "018002a",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -1922,7 +1858,7 @@
              "elements": []
             },
             {
-             "id": "018002d",
+             "id": "018002b",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -1933,7 +1869,7 @@
              "elements": []
             },
             {
-             "id": "018002e",
+             "id": "018002c",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -1943,7 +1879,7 @@
              "elements": []
             },
             {
-             "id": "018002f",
+             "id": "018002d",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -1960,7 +1896,7 @@
            ]
           },
           {
-           "id": "0180035",
+           "id": "0180033",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1970,7 +1906,7 @@
            },
            "elements": [
             {
-             "id": "0180031",
+             "id": "018002f",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -1984,7 +1920,7 @@
              "elements": []
             },
             {
-             "id": "0180032",
+             "id": "0180030",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -1995,7 +1931,7 @@
              "elements": []
             },
             {
-             "id": "0180033",
+             "id": "0180031",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -2005,7 +1941,7 @@
              "elements": []
             },
             {
-             "id": "0180034",
+             "id": "0180032",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -2026,7 +1962,7 @@
        ]
       },
       {
-       "id": "0180047",
+       "id": "0180045",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -2036,7 +1972,7 @@
        },
        "elements": [
         {
-         "id": "018003b",
+         "id": "0180039",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2046,7 +1982,7 @@
          },
          "elements": [
           {
-           "id": "0180038",
+           "id": "0180036",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2057,7 +1993,7 @@
            "elements": []
           },
           {
-           "id": "0180039",
+           "id": "0180037",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2068,7 +2004,7 @@
            "elements": []
           },
           {
-           "id": "018003a",
+           "id": "0180038",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -2080,7 +2016,7 @@
          ]
         },
         {
-         "id": "0180046",
+         "id": "0180044",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2090,7 +2026,7 @@
          },
          "elements": [
           {
-           "id": "0180040",
+           "id": "018003e",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -2108,7 +2044,7 @@
            },
            "elements": [
             {
-             "id": "018003c",
+             "id": "018003a",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -2122,7 +2058,7 @@
              "elements": []
             },
             {
-             "id": "018003d",
+             "id": "018003b",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -2133,7 +2069,7 @@
              "elements": []
             },
             {
-             "id": "018003e",
+             "id": "018003c",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -2143,7 +2079,7 @@
              "elements": []
             },
             {
-             "id": "018003f",
+             "id": "018003d",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -2160,7 +2096,7 @@
            ]
           },
           {
-           "id": "0180045",
+           "id": "0180043",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -2178,7 +2114,7 @@
            },
            "elements": [
             {
-             "id": "0180041",
+             "id": "018003f",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -2192,7 +2128,7 @@
              "elements": []
             },
             {
-             "id": "0180042",
+             "id": "0180040",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -2203,7 +2139,7 @@
              "elements": []
             },
             {
-             "id": "0180043",
+             "id": "0180041",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -2213,7 +2149,7 @@
              "elements": []
             },
             {
-             "id": "0180044",
+             "id": "0180042",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -2234,7 +2170,7 @@
        ]
       },
       {
-       "id": "0180051",
+       "id": "018004f",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -2244,7 +2180,7 @@
        },
        "elements": [
         {
-         "id": "018004b",
+         "id": "0180049",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2254,7 +2190,7 @@
          },
          "elements": [
           {
-           "id": "0180049",
+           "id": "0180047",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -2268,7 +2204,7 @@
            "elements": []
           },
           {
-           "id": "018004a",
+           "id": "0180048",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -2284,7 +2220,7 @@
          ]
         },
         {
-         "id": "0180050",
+         "id": "018004e",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2294,7 +2230,7 @@
          },
          "elements": [
           {
-           "id": "018004c",
+           "id": "018004a",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2305,7 +2241,7 @@
            "elements": []
           },
           {
-           "id": "018004d",
+           "id": "018004b",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2316,7 +2252,7 @@
            "elements": []
           },
           {
-           "id": "018004e",
+           "id": "018004c",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -2326,7 +2262,7 @@
            "elements": []
           },
           {
-           "id": "018004f",
+           "id": "018004d",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -2336,7 +2272,7 @@
            },
            "elements": [
             {
-             "id": "0180048",
+             "id": "0180046",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -2357,7 +2293,7 @@
        ]
       },
       {
-       "id": "018005b",
+       "id": "0180059",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -2367,7 +2303,7 @@
        },
        "elements": [
         {
-         "id": "0180055",
+         "id": "0180053",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2377,7 +2313,7 @@
          },
          "elements": [
           {
-           "id": "0180053",
+           "id": "0180051",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -2391,7 +2327,7 @@
            "elements": []
           },
           {
-           "id": "0180054",
+           "id": "0180052",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
@@ -2407,7 +2343,7 @@
          ]
         },
         {
-         "id": "018005a",
+         "id": "0180058",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2417,7 +2353,7 @@
          },
          "elements": [
           {
-           "id": "0180056",
+           "id": "0180054",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2428,7 +2364,7 @@
            "elements": []
           },
           {
-           "id": "0180057",
+           "id": "0180055",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2439,7 +2375,7 @@
            "elements": []
           },
           {
-           "id": "0180058",
+           "id": "0180056",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -2449,7 +2385,7 @@
            "elements": []
           },
           {
-           "id": "0180059",
+           "id": "0180057",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -2459,7 +2395,7 @@
            },
            "elements": [
             {
-             "id": "0180052",
+             "id": "0180050",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -2480,7 +2416,7 @@
        ]
       },
       {
-       "id": "0180063",
+       "id": "0180061",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -2490,7 +2426,7 @@
        },
        "elements": [
         {
-         "id": "0180061",
+         "id": "018005f",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2500,7 +2436,7 @@
          },
          "elements": [
           {
-           "id": "018005c",
+           "id": "018005a",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2511,7 +2447,7 @@
            "elements": []
           },
           {
-           "id": "018005d",
+           "id": "018005b",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2522,7 +2458,7 @@
            "elements": []
           },
           {
-           "id": "018005e",
+           "id": "018005c",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -2532,7 +2468,7 @@
            "elements": []
           },
           {
-           "id": "018005f",
+           "id": "018005d",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -2541,7 +2477,7 @@
            "elements": []
           },
           {
-           "id": "0180060",
+           "id": "018005e",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -2558,7 +2494,7 @@
          ]
         },
         {
-         "id": "0180062",
+         "id": "0180060",
          "elType": "widget",
          "widgetType": "google_maps",
          "settings": {
@@ -2580,7 +2516,7 @@
        ]
       },
       {
-       "id": "0180069",
+       "id": "0180067",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -2598,7 +2534,7 @@
        },
        "elements": [
         {
-         "id": "0180068",
+         "id": "0180066",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2608,7 +2544,7 @@
          },
          "elements": [
           {
-           "id": "0180064",
+           "id": "0180062",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2619,7 +2555,7 @@
            "elements": []
           },
           {
-           "id": "0180065",
+           "id": "0180063",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2630,7 +2566,7 @@
            "elements": []
           },
           {
-           "id": "0180066",
+           "id": "0180064",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -2640,7 +2576,7 @@
            "elements": []
           },
           {
-           "id": "0180067",
+           "id": "0180065",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -16307,7 +16243,63 @@
        ]
       },
       {
-       "id": "0c00024",
+       "id": "0c00023",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "row",
+        "css_classes": "hc-enquiry",
+        "_element_id": "enquiry"
+       },
+       "elements": [
+        {
+         "id": "0c00021",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "css_classes": "hc-enquiry__head"
+         },
+         "elements": [
+          {
+           "id": "0c0001f",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Request a proposal",
+            "header_size": "h2",
+            "_css_classes": "hc-display"
+           },
+           "elements": []
+          },
+          {
+           "id": "0c00020",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Tell us about your event and we will reply by email with a proposal, usually within one working day.</p>",
+            "_css_classes": "hc-body"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "0c00022",
+         "elType": "widget",
+         "widgetType": "shortcode",
+         "settings": {
+          "shortcode": "[hc_event_form]",
+          "_css_classes": "hc-enquiry__form"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "0c00029",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -16325,7 +16317,7 @@
        },
        "elements": [
         {
-         "id": "0c0001f",
+         "id": "0c00024",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -16336,7 +16328,7 @@
          "elements": []
         },
         {
-         "id": "0c00020",
+         "id": "0c00025",
          "elType": "widget",
          "widgetType": "text-editor",
          "settings": {
@@ -16346,7 +16338,7 @@
          "elements": []
         },
         {
-         "id": "0c00023",
+         "id": "0c00028",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -16356,7 +16348,7 @@
          },
          "elements": [
           {
-           "id": "0c00021",
+           "id": "0c00026",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -16371,7 +16363,7 @@
            "elements": []
           },
           {
-           "id": "0c00022",
+           "id": "0c00027",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -16752,7 +16744,63 @@
        ]
       },
       {
-       "id": "0c80024",
+       "id": "0c80023",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "row",
+        "css_classes": "hc-enquiry",
+        "_element_id": "enquiry"
+       },
+       "elements": [
+        {
+         "id": "0c80021",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "css_classes": "hc-enquiry__head"
+         },
+         "elements": [
+          {
+           "id": "0c8001f",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Zatražite ponudu",
+            "header_size": "h2",
+            "_css_classes": "hc-display"
+           },
+           "elements": []
+          },
+          {
+           "id": "0c80020",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Recite nam nešto o vašem događaju, a mi ćemo vam odgovoriti e-poštom s ponudom, obično u roku od jednog radnog dana.</p>",
+            "_css_classes": "hc-body"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "0c80022",
+         "elType": "widget",
+         "widgetType": "shortcode",
+         "settings": {
+          "shortcode": "[hc_event_form]",
+          "_css_classes": "hc-enquiry__form"
+         },
+         "elements": []
+        }
+       ]
+      },
+      {
+       "id": "0c80029",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -16770,7 +16818,7 @@
        },
        "elements": [
         {
-         "id": "0c8001f",
+         "id": "0c80024",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -16781,7 +16829,7 @@
          "elements": []
         },
         {
-         "id": "0c80020",
+         "id": "0c80025",
          "elType": "widget",
          "widgetType": "text-editor",
          "settings": {
@@ -16791,7 +16839,7 @@
          "elements": []
         },
         {
-         "id": "0c80023",
+         "id": "0c80028",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -16801,7 +16849,7 @@
          },
          "elements": [
           {
-           "id": "0c80021",
+           "id": "0c80026",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -16816,7 +16864,7 @@
            "elements": []
           },
           {
-           "id": "0c80022",
+           "id": "0c80027",
            "elType": "widget",
            "widgetType": "button",
            "settings": {

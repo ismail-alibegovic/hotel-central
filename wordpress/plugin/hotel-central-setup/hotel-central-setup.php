@@ -18,6 +18,9 @@ define( 'HC_SETUP_DIR', __DIR__ );
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/shortcodes.php';
 require_once __DIR__ . '/inc/seo.php';
+require_once __DIR__ . '/inc/booking-bar.php';
+require_once __DIR__ . '/inc/event-form.php';
+require_once __DIR__ . '/inc/redirects.php';
 require_once __DIR__ . '/inc/import.php';
 
 /*

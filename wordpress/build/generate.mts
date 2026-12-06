@@ -78,7 +78,8 @@ add({
     const u = x.ui[lang];
     const b = x.homeBrands[lang];
     return [
-      box("hc-hero hc-hero--home", [box("hc-hero__inner", [heading(d.heroLabel, "p", "hc-eyebrow"), heading(lines(d.heroTitle), "h1", "hc-hero__title"), text(`<p>${d.heroTagline}</p><p class="hc-small">${d.heroNote}</p>`, "hc-hero__intro"), box("hc-btns", [btn(u.bookStay, booking.bookingUrl, "hc-btn--solid"), btn(u.rooms, page("rooms"), "hc-btn--light")], { row: true })])], { bg: "images/home/facade-warm.jpg" }), // CH-023: the bright, warm façade
+      // The booking bar replaces the two buttons (as on the Next.js site); the tagline sits at the foot of the hero.
+      box("hc-hero hc-hero--home", [box("hc-hero__inner", [heading(d.heroLabel, "p", "hc-eyebrow"), heading(d.heroTitle.join(" <br>"), "h1", "hc-hero__title"), shortcode("[hc_booking_bar]", "hc-bb-wrap")]), text(`<p>${d.heroTagline}</p><p class="hc-small">${d.heroNote}</p>`, "hc-hero__foot")], { bg: "images/home/facade-warm.jpg" }), // CH-023: the bright, warm façade
       box("hc-intro", [
         box("hc-intro__head", [heading(d.hotel.metaRightSub, "p", "hc-eyebrow"), heading(lines(d.hotel.title), "h2", "hc-display hc-display--xl")]),
         box("hc-intro__photos", [image("images/hc26-lobby-windows.jpg"), image("images/hc26-facade-entrance.jpg"), image("images/hc26-cafe-corner.jpg")], { row: true }),
@@ -206,6 +207,11 @@ add({
       hero("images/hc26-conference.jpg", e.hero.eyebrow, e.hero.title, e.hero.intro, [btn(c.ctaMail, mail, "hc-btn--solid"), btn(`${c.ctaCall} ${hotel.phoneDisplay}`, hotel.phoneHref, "hc-btn--light")]),
       split({ label: e.room.label.replace(/^\(\d+\)\s*/, ""), title: e.room.title, body: e.room.body, images: ["images/hc26-conference-u.jpg", "images/hc26-conference-foyer.jpg"], extra: [facts(e.facts)] }),
       box("hc-offer", [heading(c.offerTitle, "h2", "hc-display"), box("hc-offer__cards", c.offer.map((o) => box("hc-offer__card", [heading(o.t, "h3", "hc-card__title"), text(`<p>${o.d}</p>`, "hc-body")])), { row: true }), text(`<p>${c.offerNote}</p>`, "hc-small")]),
+      // Enquiry form (same fields as the Next.js site), delivered by the plugin's REST route.
+      box("hc-enquiry", [
+        box("hc-enquiry__head", [heading(x.eventForm[lang].title.join(" "), "h2", "hc-display"), text(`<p>${x.eventForm[lang].intro}</p>`, "hc-body")]),
+        shortcode("[hc_event_form]", "hc-enquiry__form"),
+      ], { row: true, anchor: "enquiry" }),
       box("hc-cta-band", [heading(lines([c.ctaTitle]), "h2", "hc-display"), text(`<p>${c.ctaBody}</p>`, "hc-body"), box("hc-btns", [btn(c.ctaMail, mail, "hc-btn--solid"), btn(`${c.ctaCall} ${hotel.phoneDisplay}`, hotel.phoneHref, "hc-btn--light")], { row: true })], { bg: "images/hc26-conference.jpg" }),
     ];
   },

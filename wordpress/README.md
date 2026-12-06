@@ -42,6 +42,12 @@ closing the tab discards the site.
 7. *Appearance → Customize → Hotel Central*: check phone numbers, e-mail, hours and links.
 8. *Settings → Permalinks*: click *Save* once (refreshes the addresses).
 
+## Behaviour that matches the Next.js site
+
+- **Booking bar** in the home hero (`[hc_booking_bar]`): dates (range calendar), rooms, adults / children; posts to the eZee engine in a new tab with the same fields as the hotel's own widget.
+- **Meetings & Events enquiry form** (`[hc_event_form]`): posts to the plugin's REST route `/wp-json/hotel-central/v1/enquiry`, validated like the Next.js form (honeypot, consent, 5 requests per 10 minutes per visitor) and sent with `wp_mail()` to the main e-mail from *Customize → Hotel Central*. **Install an SMTP plugin (e.g. WP Mail SMTP) on the hosting**, otherwise PHP `mail()` often lands in spam or fails; if delivery fails the form tells the visitor to e-mail or call.
+- **Redirects from the old hotelcentral.ba addresses** (`inc/redirects.php`, from `docs/audit/legacy-urls.csv`): old club, spa, facilities, location, room and booking addresses go to their new pages (301); the old "portfolio" demo content answers 410; old news posts go to the home page; unknown addresses answer a real 404 (Polylang would otherwise send them to the home page). Change the map with the `hc_legacy_redirects` filter. Pages with no equivalent (business room, gallery, news) go to the closest section: confirm with the hotel.
+
 ## What the hotel edits where
 
 - **Texts, photos, prices, FAQ, room details**: open the page → *Edit with Elementor*.
