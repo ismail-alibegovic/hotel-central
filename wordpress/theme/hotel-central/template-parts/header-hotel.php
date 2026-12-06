@@ -1,6 +1,6 @@
 <?php
 /**
- * Hotel Central header: menu button, the hotel logo (CH-001) and an always-visible "Book now" (CH-003).
+ * Hotel Central header: menu button, the hotel logo (CH-001) and an always-visible "Book now" (CH-003): plain text over the hero, a gold pill once scrolled.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -18,8 +18,8 @@ $phone = hc_opt( 'phone' );
 			<?php echo hc_languages(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
 		</div>
 		<a class="hc-header__logo" href="<?php echo esc_url( hc_home_url() ); ?>" aria-label="Hotel Central Sarajevo">
-			<?php echo hc_logo( 'hotel-central-white.png', '' ); // phpcs:ignore ?>
-			<?php echo hc_logo( 'hotel-central-white-wordmark.png', '', 'hc-header__wordmark' ); // phpcs:ignore ?>
+			<?php echo hc_logo( 'hotel-central-logo-white.png', '' ); // phpcs:ignore ?>
+			<?php echo hc_logo( 'hotel-central-text-white.png', '', 'hc-header__wordmark' ); // phpcs:ignore ?>
 		</a>
 		<div class="hc-header__right">
 			<a class="hc-header__link" href="<?php echo esc_url( hc_page_url( 'rooms' ) ); ?>"><?php echo esc_html( hc_tr( 'Rooms', 'Sobe' ) ); ?></a>
@@ -45,6 +45,3 @@ $phone = hc_opt( 'phone' );
 		</div>
 	</div>
 </header>
-<?php if ( $book ) : ?>
-	<a class="hc-mobile-book" href="<?php echo esc_url( $book ); ?>" target="_blank" rel="noopener"><?php echo esc_html( hc_tr( 'Book your stay', 'Rezervišite boravak' ) ); ?></a>
-<?php endif; ?>

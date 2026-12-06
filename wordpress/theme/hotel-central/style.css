@@ -113,33 +113,36 @@ body.brand-club { background: var(--cfc-cream); color: var(--cfc-ink); font: 400
 .hc-header { position: fixed; inset: 0 0 auto; z-index: 100; color: #fff; transition: background-color 0.5s, box-shadow 0.5s; }
 .hc-header.is-scrolled, .hc-header.is-open { background: rgb(34 64 44 / 0.96); backdrop-filter: blur(8px); }
 .admin-bar .hc-header, .admin-bar .ds-header, .admin-bar .cfc-header { top: 32px; }
-.hc-header__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; padding: 0 var(--gutter); border-bottom: 1px solid rgb(255 255 255 / 0.22); transition: height 0.5s; }
-.hc-header.is-scrolled .hc-header__bar { height: 66px; border-color: transparent; }
+.hc-header__bar { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; height: 96px; padding: 0 var(--gutter); border-bottom: 1px solid rgb(255 255 255 / 0.28); transition: height 0.7s, border-color 0.7s; }
+.hc-header.is-scrolled .hc-header__bar { height: 56px; border-color: rgb(255 255 255 / 0.1); }
+.hc-header.is-open .hc-header__bar { border-color: transparent; }
+@media (min-width: 768px) { .hc-header__bar { height: 140px; } .hc-header.is-scrolled .hc-header__bar { height: 64px; } }
 .hc-header__left { display: flex; align-items: center; gap: 22px; }
-.hc-header__logo img { display: block; height: 58px; width: auto; transition: height 0.5s; }
-/* Once scrolled, only the "HOTEL CENTRAL" wordmark, larger, instead of a tiny full logo. */
-.hc-header__logo { position: relative; display: block; }
-.hc-header__logo img { transition: opacity 0.5s, height 0.5s; }
-.hc-header .hc-header__logo img.hc-header__wordmark { position: absolute; left: 50%; top: 50%; height: 26px; width: auto; max-width: none; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+/* The full logo (building + "Hotel Central Club & Spa") at the top of the page; once scrolled, only the text part remains. */
+.hc-header__logo { position: relative; display: flex; align-items: center; justify-content: center; }
+.hc-header__logo img { display: block; width: auto; height: auto; max-height: 80px; transition: opacity 0.5s; }
+@media (min-width: 768px) { .hc-header__logo img { max-height: 118px; } }
+.hc-header .hc-header__logo img.hc-header__wordmark { position: absolute; left: 50%; top: 50%; height: 26px; max-height: none; width: auto; max-width: none; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+@media (min-width: 768px) { .hc-header .hc-header__logo img.hc-header__wordmark { height: 40px; } }
 .hc-header.is-scrolled .hc-header__logo img:not(.hc-header__wordmark) { opacity: 0; }
 .hc-header.is-scrolled .hc-header__logo img.hc-header__wordmark { opacity: 1; }
-@media (max-width: 600px) { .hc-header .hc-header__logo img.hc-header__wordmark { height: 20px; } }
-.hc-header__right { display: flex; justify-content: flex-end; align-items: center; gap: 22px; }
-.hc-header__link { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
-/* CH-003: the booking button is solid and always visible. */
-.hc-book { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; background: var(--hc-gold); color: #fff !important; font: 500 11px/1 var(--hc-sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 0.4s; }
+.hc-header__right { display: flex; justify-content: flex-end; align-items: center; gap: 0; }
+.hc-header__link { padding: 0 24px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; opacity: 0.9; transition: opacity 0.3s; }
+.hc-header__link:hover { opacity: 1; }
+/* CH-003: "Book now" is always visible. Over the hero it is plain text with no box; once the page scrolls it becomes the solid gold pill. */
+.hc-book { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; background: var(--hc-gold); color: #fff !important; font: 500 11px/1 var(--hc-sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 0.5s, color 0.5s; }
 .hc-book:hover { background: #9c8455; }
+.hc-header__right .hc-book { height: 26px; padding: 0 12px; font-size: 8.5px; letter-spacing: 0.12em; background: transparent; }
+.hc-header__right .hc-book:hover { background: transparent; color: #d9c48f !important; }
+.hc-header.is-scrolled .hc-header__right .hc-book { background: var(--hc-gold); }
+.hc-header.is-scrolled .hc-header__right .hc-book:hover { background: #9c8455; color: #fff !important; }
+@media (min-width: 768px) { .hc-header__right .hc-book { height: 38px; padding: 0 24px; font-size: 10.5px; letter-spacing: 0.16em; } }
 .hc-header .hc-menu { background: var(--hc-deep); color: #fff; }
 .hc-header .hc-menu__list a { font-family: var(--hc-display); text-transform: uppercase; }
 .hc-header .hc-menu__aside { font-size: 15px; }
 .hc-menu__label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.6; }
-.hc-mobile-book { display: none; }
-@media (max-width: 760px) {
-  .hc-header__bar { height: 66px; }
-  .hc-header__logo img { height: 44px; }
-  .hc-header__link, .hc-header__right .hc-book, .hc-header__left .hc-langs { display: none; }
-  .hc-mobile-book { display: block; position: fixed; inset: auto 0 0; z-index: 90; padding: 16px; text-align: center; background: var(--hc-gold); color: #fff; font: 500 12px/1 var(--hc-sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
-  body.brand-hotel { padding-bottom: 50px; }
+@media (max-width: 767px) {
+  .hc-header__link, .hc-header__left .hc-langs { display: none; }
 }
 
 /* Typography */
