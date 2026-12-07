@@ -18,7 +18,10 @@ export function brandContact(contact: HotelContact, labels: RegExp, facilities: 
 /** The spa's own e-mail address (CH-054, confirmed by the hotel on 26.11.2026). */
 export const SPA_EMAIL = "dayspa@hotelcentral.ba";
 
-/** Central Day Spa's own number, e-mail and hours, as published by the hotel (used until Hotel Information has spa rows). */
+/**
+ * Central Day Spa's own number, e-mail and hours, as published by the hotel (used until Hotel Information has spa rows).
+ * CH-057 (07.12.2026): open every day, 10:00 – 21:00 (the earlier Tuesday – Saturday hours and the Sunday / Monday closure are gone).
+ */
 export const spaDefaults = (locale: Locale): { phone: Phone; email: string; hours: Hours[] } => ({
   phone: { display: "+387 33 561 830", href: "tel:+38733561830" },
   email: SPA_EMAIL,
@@ -26,10 +29,24 @@ export const spaDefaults = (locale: Locale): { phone: Phone; email: string; hour
     {
       facility: "spa",
       name: "Central Day Spa",
+      rows: [{ days: locale === "en" ? "Monday – Sunday" : "Ponedjeljak – nedjelja", time: "10:00 – 21:00", closed: false }],
+    },
+  ],
+});
+
+/**
+ * Central Fitness Club's opening hours (used until Hotel Information has gym / pool rows). CH-056 (07.12.2026).
+ * The club has no number or e-mail of its own: it uses the hotel's.
+ */
+export const clubDefaults = (locale: Locale): { hours: Hours[] } => ({
+  hours: [
+    {
+      facility: "gym",
+      name: "Central Fitness Club",
       rows:
         locale === "en"
-          ? [{ days: "Tuesday – Saturday", time: "11:00 – 20:00", closed: false }, { days: "Sunday, Monday", closed: true }]
-          : [{ days: "Utorak – subota", time: "11:00 – 20:00", closed: false }, { days: "Nedjelja, ponedjeljak", closed: true }],
+          ? [{ days: "Monday – Friday", time: "06:00 – 22:00", closed: false }, { days: "Saturday – Sunday", time: "08:00 – 22:00", closed: false }]
+          : [{ days: "Ponedjeljak – petak", time: "06:00 – 22:00", closed: false }, { days: "Subota – nedjelja", time: "08:00 – 22:00", closed: false }],
     },
   ],
 });

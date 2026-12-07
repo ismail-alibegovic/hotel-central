@@ -1,5 +1,6 @@
 import type { ArrayField, Block, Field, GroupField, TextFieldSingleValidation } from "payload";
 import { validateLink } from "../links";
+import { isRetiredImage } from "../retiredImages";
 import { staticImages } from "../staticImages";
 
 const imageOptions = staticImages.map((f) => ({ label: f, value: f }));
@@ -53,7 +54,7 @@ export const imageField = (name: string, opts: { required?: boolean; label?: str
       label: "More photo options",
       admin: { initCollapsed: true },
       fields: [
-        { name: "staticPath", type: "select", options: imageOptions, label: "Use a photo that is already on the website", admin: { description: "Pick one of the website’s own photos. It is used when no uploaded photo is set." } },
+        { name: "staticPath", type: "select", options: imageOptions, label: "Use a photo that is already on the website", admin: { description: "Pick one of the website’s own photos. It is used when no uploaded photo is set." }, validate: ((v: string | null | undefined) => (isRetiredImage(v) ? "This photo was taken off the website at the hotel’s request. Choose another photo." : true)) as never },
         { name: "upload", type: "upload", relationTo: "media", label: "Photo from the library", admin: { description: "Choose a photo from the photo library, or upload one. A library photo is used instead of the website photo." } },
         { name: "position", type: "text", label: "Which part of the photo stays in view (optional)", admin: { description: "For example “50% 40%”. Decides which part of the photo stays visible when it is cropped. Leave empty if unsure." }, validate: ((v: string | null | undefined) => (!v || POSITION.test(v) ? true : "Use the form “50% 40%”.")) as TextFieldSingleValidation },
       ],
@@ -270,7 +271,7 @@ export const blocks: Block[] = [
         labels: { singular: "Question", plural: "Questions" },
         fields: [
           { name: "q", type: "text", localized: true, required: true, label: "Question" },
-          { name: "a", type: "textarea", localized: true, required: true, label: "Answer", admin: { description: "A new line of text starts a new paragraph." } },
+          { name: "a", type: "textarea", localized: true, required: true, label: "Answer", admin: { description: "A new line of text starts a new paragraph. To add a link, write [the words to click](https://www.google.com/maps/…): only links to approved sites (Google Maps, the booking engine, hotelcentral.ba …) become clickable." } },
         ],
       },
     ],

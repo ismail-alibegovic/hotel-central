@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { Dictionary } from "@/content/dictionary";
 import type { ContactLinks } from "@/cms/hotelInfoMerge";
 import { booking } from "@/content/hotel";
 import { href, type Locale } from "@/lib/i18n";
+import { nestNav, type NavNode } from "@/lib/navTree";
+import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Arrow } from "./ui";
 
@@ -19,12 +21,178 @@ const previews: Record<string, string> = {
   "/centralfitnessclub": "/images/hc26-gym.jpg",
   "/dayspa": "/images/hc26-dayspa-relax.jpg",
   "/about/cafe": "/images/hc26-cafe-corner.jpg",
+  "/faq": "/images/hc26-reception.jpg",
   "/meetings-events": "/images/hc26-conference.jpg",
   "/location": "/images/hc26-street-view.jpg",
   "/contact": "/images/hc26-reception.jpg",
 };
 
 const ease = [0.76, 0, 0.24, 1] as const;
+
+/** Big serif entry of the menu. */
+const topClass =
+  "font-display text-[min(9vw,6vh)] leading-[1.02] transition-[opacity,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-3 md:text-[clamp(34px,6.4vh,76px)] md:leading-[0.92]";
+/** Smaller, indented entry of a submenu. */
+const subClass =
+  "flex items-baseline gap-3 pl-6 font-display text-[min(6vw,4vh)] leading-[1.1] transition-[opacity,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-3 md:pl-10 md:text-[clamp(22px,3.6vh,40px)]";
+
+/**
+ * A menu entry with a submenu (About → Central Café, FAQ). The entry itself stays a link to its own page; the round
+ * button next to it opens the submenu.
+ *  - Mouse: the submenu opens while the pointer is over the entry or its submenu; clicking the button keeps it open
+ *    (or closes it again). Touch: tap the button.
+ *  - Keyboard: Tab reaches the link, then the button; Enter / Space toggles it; ArrowDown opens the submenu and moves
+ *    into it, ArrowUp / ArrowDown / Home / End move between entries, Escape closes the submenu first (a second Escape
+ *    closes the whole menu).
+ */
+function NavGroup({
+  item,
+  number,
+  current,
+  locale,
+  dict,
+  onClose,
+  onPreview,
+}: {
+  item: NavNode;
+  number: string;
+  current: string;
+  locale: Locale;
+  dict: Dictionary;
+  onClose: () => void;
+  onPreview: (href: string) => void;
+}) {
+  const reduce = useReducedMotionSafe();
+  const [mode, setMode] = useState<"closed" | "hover" | "pinned">("closed");
+  const open = mode !== "closed";
+  const listId = `submenu-${item.href.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home"}`;
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const focusFirst = useRef(false);
+  const ignoreHover = useRef(false); // after a click that closed the submenu, hovering must not reopen it until the pointer has left
+
+  useEffect(() => {
+    if (open && focusFirst.current) {
+      focusFirst.current = false;
+      listRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+    }
+  }, [open]);
+
+  const childActive = item.children.some((c) => c.href === current);
+  const parentActive = current === item.href;
+  const entries = () => Array.from(listRef.current?.querySelectorAll<HTMLElement>("a[href]") ?? []);
+
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    const inList = Boolean(listRef.current?.contains(target));
+    if (e.key === "Escape" && open) {
+      e.stopPropagation(); // closes the submenu only
+      e.nativeEvent.stopImmediatePropagation();
+      ignoreHover.current = true;
+      setMode("closed");
+      toggleRef.current?.focus();
+      return;
+    }
+    if (e.key === "ArrowDown" && !inList) {
+      e.preventDefault();
+      if (open) entries()[0]?.focus();
+      else {
+        focusFirst.current = true;
+        setMode("pinned");
+      }
+      return;
+    }
+    if (inList && ["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
+      e.preventDefault();
+      const list = entries();
+      const at = list.indexOf(target.closest("a") as HTMLElement);
+      if (e.key === "ArrowDown") list[Math.min(at + 1, list.length - 1)]?.focus();
+      if (e.key === "End") list[list.length - 1]?.focus();
+      if (e.key === "Home") list[0]?.focus();
+      if (e.key === "ArrowUp") (at <= 0 ? toggleRef.current : list[at - 1])?.focus();
+    }
+  };
+
+  return (
+    <div
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse" && !ignoreHover.current) setMode((m) => (m === "closed" ? "hover" : m));
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        ignoreHover.current = false;
+        setMode((m) => (m === "hover" ? "closed" : m));
+      }}
+      onKeyDown={onKeyDown}
+    >
+      <div className="flex items-center gap-4 md:gap-6">
+        <Link
+          href={href(locale, item.href)}
+          onClick={onClose}
+          onMouseEnter={() => onPreview(item.href)}
+          onFocus={() => onPreview(item.href)}
+          aria-current={parentActive ? "page" : undefined}
+          className="group flex items-baseline gap-5 py-[0.6vh] md:gap-8 md:py-[0.4vh]"
+        >
+          <span className="label-sm hidden w-7 shrink-0 opacity-50 sm:inline">{number}</span>
+          <span className={`${topClass} ${parentActive || childActive || open ? "opacity-100" : "opacity-70 group-hover:opacity-100"}`}>{item.label}</span>
+        </Link>
+        <button
+          ref={toggleRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-label={`${item.label}: ${dict.nav.submenu}`}
+          onClick={() => {
+            if (open) {
+              ignoreHover.current = true;
+              setMode("closed");
+            } else {
+              setMode("pinned");
+            }
+          }}
+          className="group/toggle flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/40 transition-colors duration-500 hover:border-white hover:bg-white hover:text-deep focus-visible:border-white md:h-12 md:w-12"
+        >
+          <span aria-hidden className="relative block h-[11px] w-[11px]">
+            <span className="absolute left-0 top-1/2 h-px w-full bg-current" />
+            <span className={`absolute left-1/2 top-0 h-full w-px bg-current transition-transform duration-500 ${open ? "scale-y-0" : ""}`} />
+          </span>
+        </button>
+      </div>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.ul
+            ref={listRef}
+            id={listId}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.6, ease }}
+            className="overflow-hidden"
+          >
+            {item.children.map((c) => (
+              <li key={c.href}>
+                <Link
+                  href={href(locale, c.href)}
+                  onClick={onClose}
+                  onMouseEnter={() => onPreview(c.href)}
+                  onFocus={() => onPreview(c.href)}
+                  aria-current={current === c.href ? "page" : undefined}
+                  className="group block py-[0.5vh] md:py-[0.3vh]"
+                >
+                  <span className={`${subClass} ${current === c.href ? "opacity-100" : "opacity-70 group-hover:opacity-100"}`}>
+                    <span aria-hidden className="inline-block h-px w-5 translate-y-[-0.3em] bg-current opacity-60" />
+                    {c.label}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export function FullscreenMenu({
   id,
@@ -78,6 +246,7 @@ export function FullscreenMenu({
   }, [open, onClose, id]);
 
   const current = pathname?.replace(/^\/(en|bs)/, "") || "/";
+  const nodes = nestNav(dict.nav.items);
 
   return (
     <AnimatePresence>
@@ -97,39 +266,32 @@ export function FullscreenMenu({
           <div className="grid min-h-full grid-cols-1 px-[var(--gutter)] pb-10 pt-[calc(var(--header-h)+20px)] md:pt-[calc(var(--header-h)+28px)] lg:grid-cols-[1.25fr_1fr] lg:gap-[5vw] lg:pb-12">
             <nav aria-label={dict.nav.menu} className="flex flex-col justify-center">
               <ol className="space-y-[0.6vh]">
-                {dict.nav.items.map((item, i) => {
-                  const active = current === item.href;
-                  // A page inside a section (e.g. /about/cafe) is shown as a smaller, indented entry under its parent.
-                  const sub = item.href.split("/").length > 2;
-                  const number = dict.nav.items.slice(0, i + 1).filter((x) => x.href.split("/").length <= 2).length;
+                {nodes.map((item, i) => {
+                  const number = String(i + 1).padStart(2, "0");
+                  const reveal = {
+                    initial: { y: "105%" },
+                    animate: { y: "0%" },
+                    exit: { y: "105%" },
+                    transition: { duration: 0.9, ease, delay: 0.25 + i * 0.05 },
+                  };
                   return (
                     <li key={item.href} className="overflow-hidden">
-                      <motion.div
-                        initial={{ y: "105%" }}
-                        animate={{ y: "0%" }}
-                        exit={{ y: "105%" }}
-                        transition={{ duration: 0.9, ease, delay: 0.25 + i * 0.05 }}
-                      >
-                        <Link
-                          href={href(locale, item.href)}
-                          onClick={onClose}
-                          onMouseEnter={() => setHovered(item.href)}
-                          onFocus={() => setHovered(item.href)}
-                          aria-current={active ? "page" : undefined}
-                          className="group flex items-baseline gap-5 py-[0.6vh] md:gap-8 md:py-[0.4vh]"
-                        >
-                          <span className="label-sm hidden w-7 shrink-0 opacity-50 sm:inline">{sub ? "" : String(number).padStart(2, "0")}</span>
-                          <span
-                            className={`font-display transition-[opacity,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-3 ${
-                              sub
-                                ? "flex items-baseline gap-3 pl-6 text-[min(6vw,4vh)] leading-[1.1] md:pl-10 md:text-[clamp(22px,3.6vh,40px)]"
-                                : "text-[min(9vw,6vh)] leading-[1.02] md:text-[clamp(34px,6.4vh,76px)] md:leading-[0.92]"
-                            } ${active ? "opacity-100" : "opacity-70 group-hover:opacity-100"}`}
+                      <motion.div {...reveal}>
+                        {item.children.length ? (
+                          <NavGroup item={item} number={number} current={current} locale={locale} dict={dict} onClose={onClose} onPreview={setHovered} />
+                        ) : (
+                          <Link
+                            href={href(locale, item.href)}
+                            onClick={onClose}
+                            onMouseEnter={() => setHovered(item.href)}
+                            onFocus={() => setHovered(item.href)}
+                            aria-current={current === item.href ? "page" : undefined}
+                            className="group flex items-baseline gap-5 py-[0.6vh] md:gap-8 md:py-[0.4vh]"
                           >
-                            {sub && <span aria-hidden className="inline-block h-px w-5 translate-y-[-0.3em] bg-current opacity-60" />}
-                            {item.label}
-                          </span>
-                        </Link>
+                            <span className="label-sm hidden w-7 shrink-0 opacity-50 sm:inline">{number}</span>
+                            <span className={`${topClass} ${current === item.href ? "opacity-100" : "opacity-70 group-hover:opacity-100"}`}>{item.label}</span>
+                          </Link>
+                        )}
                       </motion.div>
                     </li>
                   );

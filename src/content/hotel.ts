@@ -52,6 +52,8 @@ export const maps = {
   directions:
     "https://www.google.com/maps/dir/?api=1&destination=" +
     encodeURIComponent("Hotel Central, Ćumurija 8, 71000 Sarajevo, Bosnia and Herzegovina"),
+  /** Google Maps page of the hotel itself (search for the verified name and address), used in the FAQ answer about where the hotel is. */
+  place: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Hotel Central, Ćumurija 8, 71000 Sarajevo, Bosnia and Herzegovina"),
   /** Google's keyless place embed (the target that maps.google.com/maps?output=embed redirects to). */
   embed:
     "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s" +

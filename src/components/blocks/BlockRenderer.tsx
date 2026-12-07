@@ -18,12 +18,13 @@ import { booking, hotel } from "@/content/hotel";
 import type { Room } from "@/content/rooms";
 import { fitStyle } from "@/lib/fit";
 import { href, type Locale } from "@/lib/i18n";
+import { plainText } from "@/lib/inlineLinks";
 
 const isDark = (tone: SplitBlock["tone"]) => tone === "deep" || tone === "olive" || tone === "ink";
 const faqJsonLd = (b: FaqBlock) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: b.items.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a.join("\n") } })),
+  mainEntity: b.items.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a.map(plainText).join("\n") } })),
 });
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
@@ -297,7 +298,7 @@ export async function BlockRenderer({ blocks: stored, locale, dict: storedDict, 
           case "faq":
             return (
               <Fragment key={i}>
-                <Faq b={b} />
+                <Faq b={b} locale={locale} />
                 {/* Structured data only for real content, never for DEMO / SAMPLE text. */}
                 {!b.sample && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(b)).replace(/</g, "\\u003c") }} />}
               </Fragment>

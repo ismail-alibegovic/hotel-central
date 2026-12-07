@@ -47,7 +47,7 @@ export function DecorativeLine({
 }) {
   const reduce = useReducedMotionSafe();
   const stroke =
-    tone === "light" ? "rgba(255,255,255,0.42)" : tone === "sage" ? "rgba(161,170,130,0.7)" : "rgba(2,13,16,0.32)";
+    tone === "light" ? "rgba(255,255,255,0.42)" : tone === "sage" ? "rgba(164,201,146,0.7)" : "rgba(2,13,16,0.32)";
   return (
     <svg
       aria-hidden

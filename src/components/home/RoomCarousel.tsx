@@ -37,19 +37,12 @@ function TitleLayer({ room, locale, idx, dir }: { room: Room; locale: Locale; id
   });
   return (
     <div className="absolute inset-0" style={vars}>
-      {/* Grotesk line — the room's defining feature */}
-      {/* Sits beside the photograph (never across it), above the room name */}
-      <p className="absolute left-[var(--gutter-pct)] top-[61.5%] flex items-center gap-[0.8em] overflow-hidden whitespace-nowrap text-[4.2cqw] font-light uppercase leading-[1.2] tracking-[0.18em] text-sage md:left-[53.76%] md:top-[33.8%] md:text-[1.15cqw] md:tracking-[0.32em]">
-        <span aria-hidden className="block h-px w-[2.4em] shrink-0 bg-current opacity-70" />
-        <motion.span key={`f-${idx}`} className="block" {...lineAnim(0)}>
-          {room.feature[locale]}
-        </motion.span>
-      </p>
+      {/* CH-060: no small feature line ("High large bed", "Seating area") above the room name any more */}
       {/* Serif lines — the room name */}
-      <div className="font-display absolute left-[var(--gutter-pct)] top-[70%] text-[length:var(--fs-m)] leading-[0.92] md:left-[53.76%] md:top-[42.2%] md:text-[length:var(--fs-d)]">
+      <div className="font-display absolute left-[var(--gutter-pct)] top-[64.5%] text-[length:var(--fs-m)] leading-[0.92] md:left-[53.76%] md:top-[36%] md:text-[length:var(--fs-d)]">
         {lines.map((l, i) => (
           <span key={i} className="block overflow-hidden pb-[0.04em]">
-            <motion.span key={`${idx}-${i}`} className="block whitespace-nowrap" {...lineAnim(i + 1)}>
+            <motion.span key={`${idx}-${i}`} className="block whitespace-nowrap" {...lineAnim(i)}>
               {l}
             </motion.span>
           </span>

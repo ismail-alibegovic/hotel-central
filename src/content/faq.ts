@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { hotel, maps } from "@/content/hotel";
 
 export type FaqSection = { title: string; items: { q: string; a: string[] }[] };
 
@@ -11,13 +12,14 @@ export const faqSections: Record<Locale, FaqSection[]> = {
     {
      "q": "Where is Hotel Central Sarajevo located?",
      "a": [
-      "Hotel Central is located in the heart of Sarajevo, just a short walk from the historic Old Town (Baščaršija), shopping streets, restaurants and major attractions."
+      `Hotel Central is located in the heart of Sarajevo at ${hotel.street}, ${hotel.postalCode} ${hotel.city}, ${hotel.country}, just a short walk from the historic Old Town (Baščaršija), shopping streets, restaurants and major attractions.`,
+      `[View Hotel Central Sarajevo on Google Maps](${maps.place})`
      ]
     },
     {
      "q": "Does Hotel Central offer parking?",
      "a": [
-      "The hotel does not have private parking facilities. However, several public and commercial parking options are available nearby, and our reception team can provide guidance."
+      "The hotel does not have private parking facilities. However, several paid public and commercial parking options are available nearby, and our reception team can provide guidance."
      ]
     },
     {
@@ -75,7 +77,7 @@ export const faqSections: Record<Locale, FaqSection[]> = {
     {
      "q": "Can I book a spa treatment without staying at the hotel?",
      "a": [
-      "Yes absolutely! Central Day Spa is open to the public and hotel guests from Tuesday to Saturday from 11:00 until 20:00. Advance reservations are recommended to secure your preferred treatment and appointment time.",
+      "Yes absolutely! Central Day Spa is open to the public and hotel guests every day, Monday to Sunday, from 10:00 until 21:00. Advance reservations are recommended to secure your preferred treatment and appointment time.",
       "Also, with every treatment booked, you can use our pool and thermal facilities for up to 2 hours at no extra cost."
      ]
     },
@@ -124,13 +126,14 @@ export const faqSections: Record<Locale, FaqSection[]> = {
     {
      "q": "Gdje se nalazi Hotel Central Sarajevo?",
      "a": [
-      "Hotel Central smješten je u samom srcu Sarajeva, na svega nekoliko minuta hoda od historijske jezgre grada (Baščaršije), trgovačkih ulica, restorana i glavnih turističkih atrakcija."
+      `Hotel Central smješten je u samom srcu Sarajeva, na adresi ${hotel.street}, ${hotel.postalCode} ${hotel.city}, ${hotel.countryBs}, na svega nekoliko minuta hoda od historijske jezgre grada (Baščaršije), trgovačkih ulica, restorana i glavnih turističkih atrakcija.`,
+      `[Pogledajte Hotel Central Sarajevo na Google mapama](${maps.place})`
      ]
     },
     {
      "q": "Da li Hotel Central ima parking?",
      "a": [
-      "Hotel ne raspolaže vlastitim parkingom. Međutim, u neposrednoj blizini dostupno je nekoliko javnih i komercijalnih parkinga, a naše osoblje na recepciji rado će vam pružiti dodatne informacije."
+      "Hotel ne raspolaže vlastitim parkingom. Međutim, u neposrednoj blizini dostupno je nekoliko javnih i komercijalnih parkinga koji se naplaćuju, a naše osoblje na recepciji može vam pružiti dodatne informacije."
      ]
     },
     {
@@ -188,7 +191,7 @@ export const faqSections: Record<Locale, FaqSection[]> = {
     {
      "q": "Mogu li rezervisati spa tretman ako nisam gost hotela?",
      "a": [
-      "Naravno! Central Day Spa otvoren je za sve posjetioce, kao i za goste hotela, od utorka do subote, u periodu od 11:00 do 20:00 sati. Preporučujemo rezervaciju unaprijed kako biste osigurali željeni tretman i termin.",
+      "Naravno! Central Day Spa otvoren je za sve posjetioce, kao i za goste hotela, svaki dan, od ponedjeljka do nedjelje, u periodu od 10:00 do 21:00 sati. Preporučujemo rezervaciju unaprijed kako biste osigurali željeni tretman i termin.",
       "Također, uz svaki rezervisani tretman, možete koristiti naš bazen i termalne sadržaje do 2 sata bez dodatnih troškova."
      ]
     },

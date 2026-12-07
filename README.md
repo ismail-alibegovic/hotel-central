@@ -49,7 +49,7 @@ Data is separated from presentation: every string and fact lives in `src/content
 
 ## Design system
 
-- **Colours** (`globals.css` tokens): olive `#50563F`, white, ink `#020D10`, sage `#A1AA82`, deep olive `#363A2A`, warm ivory `#F4F0EC` (paper tone only).
+- **Colours** (`globals.css` tokens): olive `#2B6942`, white, ink `#020D10`, sage `#A4C992`, deep `#124023` (warm emerald, CH-064; earlier versions: `#50563F`/`#363A2A`/`#A1AA82`, then `#3E6A48`/`#22402C`/`#A3BF8F`), warm ivory `#F4F0EC` (paper tone only). The Central Fitness Club greens live in `brands.css`, the Day Spa palette (wine and lilac) is separate.
 - **Display type**: Balkind is a commercial font and no licensed file was supplied, so the site uses **Gilda Display** (OFL, via `next/font`), the closest high-contrast, wedge-serif match among the candidates tested (Italiana, Cormorant, Bodoni Moda, Bellefair, Prata…). To switch to Balkind, add the licensed files with `next/font/local` in `src/app/[locale]/layout.tsx` and point `--font-gilda` at it.
 - **Interface type**: Helvetica Neue → Inter fallback; 9–12 px tracked uppercase labels.
 - **Compositions**: the first three homepage sections are container-query artboards measured from the reference (1025×640). Frames are positioned in % and type in `cqw`, so the composition scales exactly. Where titles cross a photograph, an identical title layer is clipped to the photo rect (`.clip-rect`) — plain white on dark frames, `mix-blend-mode: difference` in the rooms carousel (the silvery "KING-SIZE BED" effect of the reference).

@@ -2,6 +2,7 @@ import { hotel } from "@/content/hotel";
 import type { Dictionary } from "@/content/dictionary";
 import type { Locale } from "@/lib/i18n";
 import type { Footer, Navigation } from "@/payload-types";
+import { withMissingChildren } from "@/lib/navTree";
 import { resolveLink, validateLink } from "./links";
 
 export type SocialLink = { label: string; href: string };
@@ -27,12 +28,17 @@ export function mergeChrome(locale: Locale, dict: Dictionary, nav: Navigation | 
 
   // The combined "Club & Spa" page (/spa) became two sites of their own: a saved menu entry for it shows both.
   const brands = dict.nav.items.filter((i) => i.href === "/centralfitnessclub" || i.href === "/dayspa");
-  const items = (nav?.items ?? [])
+  const moved = (path: string) => (path === "/restaurant" || path === "/cafe" ? "/about/cafe" : path);
+  const saved = (nav?.items ?? [])
     .filter((r) => r.visible !== false && text(r.label) && text(r.path) && validateLink("internal", r.path) === true)
     .flatMap((r) => (r.path!.trim() === "/spa" ? brands : [{ href: r.path!.trim(), label: r.label.trim() }]))
     // The restaurant and the café became one page under About (CH-022): saved entries for either point there, once.
-    .map((i) => (i.href === "/restaurant" || i.href === "/cafe" ? { ...i, href: "/about/cafe" } : i))
+    .map((i) => ({ ...i, href: moved(i.href) }))
     .filter((i, n, all) => all.findIndex((o) => o.href === i.href) === n);
+  // CH-059: a menu saved before FAQ joined the About submenu does not list it. Entries the saved menu does not mention at
+  // all (not even hidden ones) are added under their section; a hidden or renamed entry is left exactly as the editor set it.
+  const mentioned = new Set((nav?.items ?? []).map((r) => (text(r.path) ? moved(r.path!.trim()) : "")).filter(Boolean));
+  const items = saved.length ? withMissingChildren(saved, mentioned, dict.nav.items) : saved;
 
   const merged: Dictionary = {
     ...dict,

@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { brandContact, clubLabels, spaDefaults, spaLabels, type BrandContact } from "@/components/brands/contact";
+import { brandContact, clubDefaults, clubLabels, spaDefaults, spaLabels, type BrandContact } from "@/components/brands/contact";
 import type { ClubImages } from "@/components/club/ClubHome";
 import type { Timetable } from "@/components/club/ClubPages";
 import type { DaySpaData } from "@/components/dayspa/DaySpaPage";
@@ -38,7 +38,7 @@ export const getClub = cache(async (locale: Locale): Promise<{ c: ClubCopy; imag
     images: clubImages,
     plans,
     timetable,
-    contact: brandContact(contact, clubLabels, ["gym", "pool"]),
+    contact: brandContact(contact, clubLabels, ["gym", "pool"], clubDefaults(locale)),
     address: { street: contact.street, city: `${contact.postalCode} ${contact.city}`, directions: contact.directions },
   };
 });

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { clientCopy } from "@/content/clientCopy";
 import type { FaqSection } from "@/content/faq";
 import { href, type Locale } from "@/lib/i18n";
+import { InlineText } from "@/lib/inlineLinks";
 import { FadeIn } from "../Reveal";
 import { PageHero } from "./PageParts";
 
@@ -25,7 +26,9 @@ export function FaqPage({ locale, sections }: { locale: Locale; sections: FaqSec
                     </summary>
                     <div className="body-copy mt-4 max-w-[62ch] space-y-3 opacity-85">
                       {i.a.map((p) => (
-                        <p key={p}>{p}</p>
+                        <p key={p}>
+                          <InlineText value={p} locale={locale} />
+                        </p>
                       ))}
                     </div>
                   </details>

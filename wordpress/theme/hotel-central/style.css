@@ -12,10 +12,10 @@ Text Domain:  hotel-central
 /* ═════════════════════════ Tokens ═════════════════════════ */
 :root {
   /* Hotel Central — brighter than the dark first version (CH-001): ivory and sage carry most sections. */
-  --hc-olive: #3e6a48;
-  --hc-deep: #22402c;
+  --hc-olive: #2b6942; /* CH-064: warm emerald, deeper and richer (was #3e6a48 / #22402c / #a3bf8f) */
+  --hc-deep: #124023;
   --hc-ink: #1d211b;
-  --hc-sage: #a3bf8f;
+  --hc-sage: #a4c992;
   --hc-sage-light: #e7e9de;
   --hc-ivory: #f6f2ec;
   --hc-paper: #fffdf9;
@@ -42,10 +42,10 @@ Text Domain:  hotel-central
   /* Central Fitness Club: near-black forest, the logo's green, stone paper and one "volt" accent. */
   --cfc-night: #0e1712;
   --cfc-night-2: #15221a;
-  --cfc-green: #244a35;
-  --cfc-green-deep: #183325;
-  --cfc-leaf: #3a6149;
-  --cfc-moss: #8fa694;
+  --cfc-green: #1d5338;
+  --cfc-green-deep: #113624;
+  --cfc-leaf: #31724f;
+  --cfc-moss: #87b598;
   --cfc-cream: #f4f2ec;
   --cfc-sand: #e9e6dd;
   --cfc-volt: #e2f163;
@@ -102,8 +102,21 @@ body.brand-club { background: var(--cfc-cream); color: var(--cfc-ink); font: 400
 .hc-menu__aside { display: grid; gap: 12px; align-content: start; font-size: 15px; }
 .hc-menu__aside a { color: inherit; text-decoration: none; }
 .hc-menu__list a { display: block; text-decoration: none; padding: 6px 0; font-size: clamp(30px, 4.6vw, 54px); line-height: 1.1; }
-/* CH-022: a page inside a section (Central Café under About): smaller, indented below its parent. */
+/* CH-022 / CH-058 / CH-059: pages inside a section (Central Café and FAQ under About): a submenu, smaller and indented below its parent.
+   site.js adds the round button next to the parent and folds the submenu; without JavaScript the submenu simply stays open. */
+.hc-menu__list li.menu-item-has-children { display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; }
+.hc-menu__list li.menu-item-has-children > a { flex: 0 1 auto; }
+.hc-menu__list li.menu-item-has-children > .sub-menu { flex: 0 0 100%; }
 .hc-menu__list .sub-menu { list-style: none; margin: 0 0 6px; padding: 0 0 0 clamp(24px, 3vw, 44px); }
+.hc-menu__list .sub-menu[hidden] { display: none; }
+.hc-submenu-toggle { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background-color 0.5s, color 0.5s, border-color 0.5s; }
+.hc-submenu-toggle:hover, .hc-submenu-toggle:focus-visible { background: #fff; color: var(--hc-deep); border-color: #fff; }
+.hc-submenu-toggle i { position: relative; display: block; width: 11px; height: 11px; }
+.hc-submenu-toggle i::before, .hc-submenu-toggle i::after { content: ""; position: absolute; background: currentColor; transition: transform 0.5s; }
+.hc-submenu-toggle i::before { left: 0; top: 5px; width: 100%; height: 1px; }
+.hc-submenu-toggle i::after { left: 5px; top: 0; width: 1px; height: 100%; }
+.hc-submenu-toggle[aria-expanded="true"] i::after { transform: scaleY(0); }
+@media (prefers-reduced-motion: reduce) { .hc-submenu-toggle, .hc-submenu-toggle i::after { transition: none; } }
 .hc-menu__list .sub-menu a { font-size: clamp(20px, 2.6vw, 32px); opacity: 0.85; }
 .hc-menu__list .sub-menu a::before { content: "— "; opacity: 0.6; }
 .hc-footer__legal .sub-menu, .cfc-nav .sub-menu, .ds-nav .sub-menu { display: none; }
@@ -111,7 +124,7 @@ body.brand-club { background: var(--cfc-cream); color: var(--cfc-ink); font: 400
 
 /* ═════════════════════════ HOTEL ═════════════════════════ */
 .hc-header { position: fixed; inset: 0 0 auto; z-index: 100; color: #fff; transition: background-color 0.5s, box-shadow 0.5s; }
-.hc-header.is-scrolled, .hc-header.is-open { background: rgb(34 64 44 / 0.96); backdrop-filter: blur(8px); }
+.hc-header.is-scrolled, .hc-header.is-open { background: rgb(18 64 35 / 0.96); backdrop-filter: blur(8px); }
 .admin-bar .hc-header, .admin-bar .ds-header, .admin-bar .cfc-header { top: 32px; }
 .hc-header__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; padding: 0 var(--gutter); border-bottom: 1px solid rgb(255 255 255 / 0.22); transition: height 0.5s; }
 .hc-header.is-scrolled .hc-header__bar { height: 66px; border-color: transparent; }
@@ -298,7 +311,7 @@ body.brand-club { background: var(--cfc-cream); color: var(--cfc-ink); font: 400
 .hc-footer__small { opacity: 0.7; font-size: 13px; }
 .hc-footer__menu, .hc-footer__legal { list-style: none; margin: 0; padding: 0; }
 .hc-footer__menu li { margin-bottom: 6px; }
-.hc-footer__menu .sub-menu { list-style: none; margin: 6px 0 0; padding: 0; } /* the café, listed like the other pages */
+.hc-footer__menu .sub-menu { display: none; } /* Central Café and FAQ live in the About submenu of the menu; FAQ keeps its link in the bottom row */
 .hc-footer__bottom, .ds-footer__bottom, .cfc-footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px var(--gutter); border-top: 1px solid rgb(255 255 255 / 0.14); font-size: 12px; opacity: 0.75; }
 .hc-footer__legal { display: flex; gap: 18px; flex-wrap: wrap; }
 .hc-footer .hc-langs { margin-top: 18px; }
