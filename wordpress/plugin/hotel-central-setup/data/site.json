@@ -34104,7 +34104,7 @@
     },
     {
      "label": "FAQ",
-     "target": "about#faq"
+     "target": "faq"
     }
    ],
    "bs": [
@@ -34114,7 +34114,7 @@
     },
     {
      "label": "Česta pitanja",
-     "target": "about#faq"
+     "target": "faq"
     }
    ]
   }

@@ -450,7 +450,7 @@ out.menus.club = {
   en: menu("en", [["The club", "club#club"], ["Pool & sauna", "club#pool"], ["Classes", "club-timetable"], ["Membership", "club-membership"], ["Contact", "club#contact"]]),
   bs: menu("bs", [["Klub", "club#club"], ["Bazen i sauna", "club#pool"], ["Časovi", "club-timetable"], ["Članarine", "club-membership"], ["Kontakt", "club#contact"]]),
 };
-out.menus.legal = { en: menu("en", [["Privacy policy", "privacy"], ["FAQ", "about#faq"]]), bs: menu("bs", [["Politika privatnosti", "privacy"], ["Česta pitanja", "about#faq"]]) };
+out.menus.legal = { en: menu("en", [["Privacy policy", "privacy"], ["FAQ", "faq"]]), bs: menu("bs", [["Politika privatnosti", "privacy"], ["Česta pitanja", "faq"]]) };
 
 // Every photograph the pages use, with a description (the importer imports each once).
 const used = new Set<string>();

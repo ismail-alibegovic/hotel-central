@@ -136,7 +136,7 @@ export function Footer({
         {/* CH-020: privacy policy and FAQ in the footer (the café is in the menu list above, CH-022) */}
         <p className="flex flex-wrap gap-x-6 gap-y-1">
           <Link href={href(locale, "/privacy-policy")} className="link-line">{clientCopy.privacy[locale].title}</Link>
-          <Link href={href(locale, "/about#faq")} className="link-line">{clientCopy.ui[locale].faq}</Link>
+          <Link href={href(locale, "/faq")} className="link-line">{clientCopy.ui[locale].faq}</Link>
         </p>
         <p>{f.credits}</p>
       </div>
