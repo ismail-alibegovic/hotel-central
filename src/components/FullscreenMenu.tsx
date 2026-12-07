@@ -218,7 +218,14 @@ export function FullscreenMenu({
     const prev = document.activeElement as HTMLElement | null;
     document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        // an open submenu closes first, wherever the focus happens to be; a second Escape closes the whole menu
+        const openToggle = document.querySelector<HTMLButtonElement>(`#${id} button[aria-expanded="true"]`);
+        if (openToggle) {
+          openToggle.click();
+          openToggle.focus();
+        } else onClose();
+      }
       if (e.key === "Tab" && panelRef.current) {
         const f = document.querySelectorAll<HTMLElement>(
           `header button[aria-controls="${id}"], #${id} a[href], #${id} button`,

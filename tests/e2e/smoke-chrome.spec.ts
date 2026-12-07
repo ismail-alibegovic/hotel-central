@@ -11,10 +11,20 @@ for (const locale of ["en", "bs"] as const) {
     await expect(menu).toBeVisible();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     const hrefs = await menu.locator("nav ol a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    expect(hrefs).toEqual(["", "/about", "/about/cafe", "/rooms", "/centralfitnessclub", "/dayspa", "/meetings-events", "/location", "/contact"].map((p) => `/${locale}${p}`));
+    // CH-058 / CH-059: Central Café and FAQ are no longer top-level; they sit in the About submenu (closed until opened)
+    expect(hrefs).toEqual(["", "/about", "/rooms", "/centralfitnessclub", "/dayspa", "/meetings-events", "/location", "/contact"].map((p) => `/${locale}${p}`));
+    const toggleSub = menu.locator("button[aria-expanded]").first();
+    await expect(toggleSub).toHaveAttribute("aria-expanded", "false");
+    await toggleSub.click();
+    await expect(menu.locator(`nav a[href="/${locale}/about/cafe"]`)).toBeVisible();
+    await expect(menu.locator(`nav a[href="/${locale}/faq"]`)).toBeVisible();
+    await page.keyboard.press("Escape"); // the first Escape closes the submenu only, the menu stays open
+    await expect(toggleSub).toHaveAttribute("aria-expanded", "false");
+    await expect(menu).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
     await toggle.click();
+    await menu.locator("button[aria-expanded]").first().click();
     await menu.locator(`nav a[href="/${locale}/about/cafe"]`).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/about/cafe$`));
   });
@@ -23,7 +33,7 @@ for (const locale of ["en", "bs"] as const) {
     await page.goto(`/${locale}/about/cafe`, { waitUntil: "networkidle" });
     const footer = page.locator("footer");
     const explore = await footer.locator("nav ul a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    expect(explore).toEqual(["/about", "/about/cafe", "/rooms", "/centralfitnessclub", "/dayspa", "/meetings-events", "/location", "/contact"].map((p) => `/${locale}${p}`));
+    expect(explore).toEqual(["/about", "/rooms", "/centralfitnessclub", "/dayspa", "/meetings-events", "/location", "/contact"].map((p) => `/${locale}${p}`));
     await expect(footer.locator('a[href*="letsbook.me/booking/hotelcentralsarajevo"]')).toHaveCount(1);
     await expect(footer.locator('a[href^="tel:"]').first()).toBeVisible();
     await expect(footer.locator('a[href*="facebook.com"]')).toHaveCount(1);
