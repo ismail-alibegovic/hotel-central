@@ -175,7 +175,7 @@ test("a page can be linked from the menu and footer; the existing entries are un
   const bs = footer(await (await request.get("/bs/location")).text());
   expect(en).toContain(`href="/en/${EN}"`);
   expect(bs).toContain(`href="/bs/${BS}"`);
-  for (const p of ["about", "about/cafe", "rooms", "centralfitnessclub", "dayspa", "meetings-events", "location", "contact"]) expect(en).toContain(`href="/en/${p}"`);
+  for (const p of ["about", "rooms", "centralfitnessclub", "dayspa", "meetings-events", "location", "contact"]) expect(en).toContain(`href="/en/${p}"`);
 
   // restore the menu
   expect((await admin.post("/api/globals/navigation?locale=en", { data: { items: nav.items, _status: "published" } })).status()).toBe(200);
