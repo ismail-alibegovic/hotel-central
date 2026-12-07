@@ -6,6 +6,7 @@ import type { Dictionary } from "@/content/dictionary";
 import { builtInContact, type HotelContact } from "@/cms/hotelInfoMerge";
 import { booking, hotel } from "@/content/hotel";
 import { href, type Locale } from "@/lib/i18n";
+import { nestNav } from "@/lib/navTree";
 import { DecorativeLine } from "./DecorativeLine";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Arrow } from "./ui";
@@ -101,7 +102,8 @@ export function Footer({
         <nav aria-label={f.explore} className="label col-span-2 md:col-span-1">
           <p className="mb-3 opacity-50">{f.explore}</p>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-0 md:gap-y-1">
-            {dict.nav.items.filter((item) => item.href !== "/").map((item) => (
+            {/* CH-058/059: Central Café and FAQ live under About (menu submenu), so only the main pages are listed here; FAQ keeps its link in the bottom row (CH-020) */}
+            {nestNav(dict.nav.items).filter((item) => item.href !== "/").map((item) => (
               <li key={item.href}>
                 <Link href={href(locale, item.href)} className="link-line py-[7px] md:py-0">
                   {item.label}
@@ -134,7 +136,7 @@ export function Footer({
         {/* CH-020: privacy policy and FAQ in the footer (the café is in the menu list above, CH-022) */}
         <p className="flex flex-wrap gap-x-6 gap-y-1">
           <Link href={href(locale, "/privacy-policy")} className="link-line">{clientCopy.privacy[locale].title}</Link>
-          <Link href={href(locale, "/about#faq")} className="link-line">{clientCopy.ui[locale].faq}</Link>
+          <Link href={href(locale, "/faq")} className="link-line">{clientCopy.ui[locale].faq}</Link>
         </p>
         <p>{f.credits}</p>
       </div>

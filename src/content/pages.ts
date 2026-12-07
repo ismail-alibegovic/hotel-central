@@ -191,14 +191,14 @@ const en = {
       },
       {
         title: "By car",
-        body: "Enter “Hotel Central, Ćumurija, Sarajevo” as your destination. The hotel has no private parking, but several public and commercial car parks are nearby; reception will help you.",
+        body: "Enter “Hotel Central, Ćumurija, Sarajevo” as your destination. The hotel has no private parking, but several paid public and commercial car parks are nearby; reception will help you.",
       },
     ],
     walk: {
       label: "(02) On foot",
       title: ["Leave the car", "and walk"],
       body: [
-        "Sarajevo suits the walker. We're in the city centre and almost all sights are within walking distance. The hotel has no private parking, but several public car parks are nearby; reception will help you.",
+        "Sarajevo suits the walker. We're in the city centre and almost all sights are within walking distance. The hotel has no private parking, but several paid public car parks are nearby; reception will help you.",
         "It's the best way to stumble upon something interesting along the way.",
       ],
     },
@@ -406,14 +406,14 @@ const bs: PagesContent = {
       },
       {
         title: "Autom",
-        body: "Kao destinaciju unesite „Hotel Central, Ćumurija 8, Sarajevo“. Hotel nema vlastiti parking, ali u blizini je nekoliko javnih i komercijalnih parkinga; recepcija će vam pomoći.",
+        body: "Kao destinaciju unesite „Hotel Central, Ćumurija 8, Sarajevo“. Hotel nema vlastiti parking, ali u blizini je nekoliko javnih i komercijalnih parkinga koji se naplaćuju; recepcija će vam pomoći.",
       },
     ],
     walk: {
       label: "(02) Pješice",
       title: ["Ostavite auto", "i prošetajte"],
       body: [
-        "Sarajevo je grad za šetnju. Nalazimo se u centru i skoro sve znamenitosti su na pješačkoj udaljenosti. Hotel nema vlastiti parking, ali u blizini je nekoliko javnih parkinga; recepcija će vam pomoći.",
+        "Sarajevo je grad za šetnju. Nalazimo se u centru i skoro sve znamenitosti su na pješačkoj udaljenosti. Hotel nema vlastiti parking, ali u blizini je nekoliko javnih parkinga koji se naplaćuju; recepcija će vam pomoći.",
         "To je i najbolji način da „naletite“ na nešto interesantno.",
       ],
     },

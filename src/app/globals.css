@@ -2,13 +2,16 @@
 
 /* ───────────────────────── Design tokens ─────────────────────────
    Five reference colours + warm ivory for the editorial paper tone.
-   CH-025 (26.11.2026): the greens are richer and brighter than the first greyish olive. */
+   CH-025 (26.11.2026): the greens became richer and brighter than the first greyish olive (#50563f / #363a2a / #a1aa82).
+   CH-064 (07.12.2026): deeper and richer still, with more saturation but no neon and no grey: a warm emerald.
+     olive (mid)   #3e6a48 → #2b6942   deep (dark)   #22402c → #124023   sage (light)   #a3bf8f → #a4c992
+   Every green on the site comes from these three tokens (Tailwind: olive / deep / sage), so this is the only place to change them. */
 :root {
-  --olive: #3e6a48;
+  --olive: #2b6942;
   --white: #ffffff;
   --ink: #020d10;
-  --sage: #a3bf8f;
-  --deep: #22402c;
+  --sage: #a4c992;
+  --deep: #124023;
   --ivory: #f4f0ec;
 
   --hairline-light: rgb(255 255 255 / 0.28);

@@ -3,6 +3,7 @@
 import { toast, useListQuery } from "@payloadcms/ui";
 import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState, type DragEvent } from "react";
+import { isRetiredImage } from "../retiredImages";
 import { staticImages } from "../staticImages";
 import { ACCEPTED_TYPES } from "./photoRules";
 import { usePhotoUpload, type Uploaded } from "./usePhotoUpload";
@@ -14,6 +15,8 @@ import { usePhotoUpload, type Uploaded } from "./usePhotoUpload";
  * Uploading uses Payload's own upload box (storage, limits and access rules unchanged); nothing here changes or deletes a photo.
  */
 const AT_ONCE = 20;
+/** Photos on disk: retired ones (CH-061) are still valid database values but no longer exist as files. */
+const shownImages = staticImages.filter((f) => !isRetiredImage(f));
 
 export function MediaIntro() {
   const { data, query } = useListQuery();
@@ -106,10 +109,10 @@ export function MediaIntro() {
       ) : null}
 
       <details className="hc-library__builtin" data-hc-library-builtin>
-        <summary>Photos built into the website ({staticImages.length}) — shown here for reference</summary>
+        <summary>Photos built into the website ({shownImages.length}) — shown here for reference</summary>
         <p>These come with the website and cannot be changed here. To use one, open a page section and choose it under “More photo options”, or upload a new photo instead.</p>
         <ul>
-          {staticImages.map((file) => (
+          {shownImages.map((file) => (
             <li key={file}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/images/${encodeURIComponent(file)}`} alt="" loading="lazy" width={150} height={100} />

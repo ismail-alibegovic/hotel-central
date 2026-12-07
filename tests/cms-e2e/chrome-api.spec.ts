@@ -43,7 +43,7 @@ test.beforeAll(async () => {
 
 test("the seeded globals render the same menu and footer as the built-in site", async ({ request }) => {
   const en = await (await request.get("/en")).text();
-  expect(exploreLinks(en)).toEqual(["/en/about", "/en/about/cafe", "/en/rooms", "/en/centralfitnessclub", "/en/dayspa", "/en/meetings-events", "/en/location", "/en/contact"]);
+  expect(exploreLinks(en)).toEqual(["/en/about", "/en/rooms", "/en/centralfitnessclub", "/en/dayspa", "/en/meetings-events", "/en/location", "/en/contact"]);
   expect(en).toContain("Skip to content");
   expect(await (await request.get("/bs")).text()).toContain("Sobe i apartmani");
 });
@@ -66,13 +66,14 @@ test("admin publishes Bosnian wording: it shows on every Bosnian page and never 
 
 test("hiding an entry removes it from the menu and the footer; the booking link is untouched; restore brings it back", async ({ request }) => {
   const nav = await getGlobal(admin, "navigation", "en");
-  const hide = nav.items.map((r: any) => (r.path === "/about/cafe" ? { ...r, visible: false } : r));
+  // the café sits in the About submenu and is not a footer entry (CH-058), so a top-level entry is used here
+  const hide = nav.items.map((r: any) => (r.path === "/location" ? { ...r, visible: false } : r));
   expect((await publishNav({ items: hide })).status()).toBe(200);
   const html = await (await request.get("/en/about/cafe")).text();
-  expect(exploreLinks(html)).not.toContain("/en/about/cafe");
+  expect(exploreLinks(html)).not.toContain("/en/location");
   expect(html).toContain(booking.bookingUrl);
   expect((await publishNav({ items: nav.items })).status()).toBe(200);
-  expect(exploreLinks(await (await request.get("/en/about/cafe")).text())).toContain("/en/about/cafe");
+  expect(exploreLinks(await (await request.get("/en/about/cafe")).text())).toContain("/en/location");
 });
 
 test("an editor's changes are drafts: invisible to the public and to a stolen draft cookie, visible in staff preview", async ({ request }) => {

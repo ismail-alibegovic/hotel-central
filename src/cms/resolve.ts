@@ -2,6 +2,7 @@ import type { Media, Page } from "@/payload-types";
 import type { Block, Cta, Img, Tone } from "./blocks/types";
 import { booking } from "@/content/hotel";
 import { resolveLink, type ResolvedLink } from "./links";
+import { retiredImages } from "./retiredImages";
 import { staticImages } from "./staticImages";
 import type { Locale } from "@/lib/i18n";
 
@@ -24,6 +25,8 @@ export function resolveImage(raw: RawImage): Img | null {
   const u = raw.upload;
   if (u && typeof u === "object" && u.url) return { src: u.url, alt: text(raw.alt) ?? text(u.alt) ?? "", ...(position ? { position } : {}) };
   const p = raw.staticPath;
+  // CH-061: a photograph the client had removed is never served; content saved before that shows its replacement.
+  if (p && Object.hasOwn(retiredImages, p)) return { src: `/images/${retiredImages[p].replacement}`, alt: retiredImages[p].alt, ...(position ? { position } : {}) };
   if (p && (staticImages as readonly string[]).includes(p)) return { src: `/images/${p}`, alt: text(raw.alt) ?? "", ...(position ? { position } : {}) };
   return null;
 }

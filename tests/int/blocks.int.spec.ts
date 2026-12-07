@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { linkFromHref, resolveLink, validateLink } from "@/cms/links";
 import { resolveImage, resolveLayout } from "@/cms/resolve";
+import { retiredImages } from "@/cms/retiredImages";
 import { staticImages } from "@/cms/staticImages";
 import type { Page } from "@/payload-types";
 
@@ -62,9 +63,17 @@ describe("editor links", () => {
 });
 
 describe("static image list", () => {
-  it("lists exactly the photographs in public/images (regenerate with npm run cms:generate)", () => {
-    const onDisk = fs.readdirSync(path.resolve(__dirname, "../../public/images")).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)).sort();
-    expect([...staticImages]).toEqual(onDisk);
+  it("lists exactly the photographs in public/images plus the retired ones (regenerate with npm run cms:generate)", () => {
+    const onDisk = fs.readdirSync(path.resolve(__dirname, "../../public/images")).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f));
+    expect([...staticImages]).toEqual([...new Set([...onDisk, ...Object.keys(retiredImages)])].sort());
+  });
+  it("never serves a retired photograph (CH-061): old content shows the replacement, which exists on disk", () => {
+    for (const [file, r] of Object.entries(retiredImages)) {
+      expect(fs.existsSync(path.resolve(__dirname, "../../public/images", file)), `${file} must not be in public/images`).toBe(false);
+      expect(fs.existsSync(path.resolve(__dirname, "../../public/images", r.replacement)), `${r.replacement} must exist`).toBe(true);
+      expect(resolveImage({ staticPath: file, alt: "The staircase with its magenta carpet" })).toEqual({ src: `/images/${r.replacement}`, alt: r.alt });
+      expect(resolveImage({ staticPath: file, alt: "x", position: "50% 40%" })?.src).toBe(`/images/${r.replacement}`);
+    }
   });
   it("only resolves listed photographs", () => {
     expect(resolveImage({ staticPath: "3064.jpg", alt: "x" })?.src).toBe("/images/3064.jpg");

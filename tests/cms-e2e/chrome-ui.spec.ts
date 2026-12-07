@@ -89,11 +89,13 @@ test.describe("public menu behaviour with the CMS on", () => {
     await toggle.click();
     const menu = page.locator("#site-menu");
     await expect(menu).toBeVisible();
-    await expect(menu.locator("nav ol a")).toHaveCount(9);
+    // eight top-level entries; Central Café and FAQ sit in the About submenu (CH-058 / CH-059)
+    await expect(menu.locator("nav ol a")).toHaveCount(8);
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
     await toggle.click();
+    await menu.locator("button[aria-expanded]").first().click();
     await menu.locator('nav a[href="/en/about/cafe"]').click();
     await expect(page).toHaveURL(/\/en\/about\/cafe$/);
     await expect(page.locator("#site-menu")).toHaveCount(0);
@@ -110,6 +112,7 @@ test.describe("public menu behaviour with the CMS on", () => {
     try {
       await page.goto("/en/contact", { waitUntil: "networkidle" });
       await page.locator('header button[aria-controls="site-menu"]').click();
+      await page.locator("#site-menu button[aria-expanded]").first().click(); // the café is in the About submenu
       await expect(page.locator('#site-menu nav a[href="/en/about/cafe"]')).toContainText(stamp);
     } finally {
       await api.post("/api/globals/navigation?locale=en", { data: { items: nav.items, _status: "published" } });

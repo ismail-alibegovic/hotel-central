@@ -8,6 +8,7 @@ import path from "node:path";
 import { CLUB_BOOKING_URL, classInfo, classTypes, clubCopy, defaultClasses } from "../../src/content/club";
 import { clientCopy } from "../../src/content/clientCopy";
 import { faqSections } from "../../src/content/faq";
+import { toHtml } from "../../src/lib/inlineLinks";
 import { DAYSPA_BOOKING_URL, daySpaCopy, spaCategories, spaPackages } from "../../src/content/dayspa";
 import { getDictionary } from "../../src/content/dictionary";
 import { booking, hotel } from "../../src/content/hotel";
@@ -60,7 +61,7 @@ function finalBooking(lang: Lang, bg = "images/home/facade-warm.jpg"): El {
 
 /* ─────────────────────────── Pages ─────────────────────────── */
 
-const parseFaq = (lang: Lang) => faqSections[lang].map((sec) => ({ title: sec.title, items: sec.items.map((i) => ({ q: i.q, a: i.a.join("</p><p>") })) }));
+const parseFaq = (lang: Lang) => faqSections[lang].map((sec) => ({ title: sec.title, items: sec.items.map((i) => ({ q: i.q, a: i.a.map((p) => toHtml(p, lang === "en" ? "opens in a new tab" : "otvara se u novom prozoru")).join("</p><p>") })) }));
 
 type PageDef = { key: string; brand: "hotel" | "spa" | "club"; parent?: string; slug: Record<Lang, string>; title: Record<Lang, string>; description: Record<Lang, string>; build: (lang: Lang) => El[]; front?: boolean };
 const pages: PageDef[] = [];
@@ -122,7 +123,7 @@ add({
       split({ label: a.wellness.label.replace(/^\(\d+\)\s*/, ""), title: a.wellness.title, body: a.wellness.body, images: ["images/hc26-pool-lanes.jpg", "images/hc26-dayspa-relax.jpg"], tone: "olive", ctas: [btn("Central Fitness Club", page("club"), "hc-btn--light"), btn("Central Day Spa", page("dayspa"), "hc-btn--light")] }),
       // CH-029: "Good to know" is the FAQ itself, opened in place (no café teaser).
       box("hc-faq hc-faq--about", [heading("FAQ", "p", "hc-eyebrow"), heading(lang === "en" ? "Good to know" : "Dobro je znati", "h2", "hc-display"), accordion(parseFaq(lang).flatMap((sec) => sec.items), "hc-accordion")], { anchor: "faq" }),
-      box("hc-gallery", [gallery(["images/hc26-lounge-window.jpg", "images/hc26-lobby-entrance.jpg", "images/hc26-stairs.jpg", "images/hc26-corridor.jpg", "images/p05.jpg", "images/hc26-keycard.jpg", "images/hc26-room-desk.jpg", "images/hc26-doormat.jpg"])]),
+      box("hc-gallery", [gallery(["images/hc26-lounge-window.jpg", "images/hc26-lobby-entrance.jpg", "images/hc26-street-view.jpg", "images/hc26-corridor.jpg", "images/p05.jpg", "images/hc26-keycard.jpg", "images/hc26-room-desk.jpg", "images/hc26-doormat.jpg"])]),
       finalBooking(lang, "images/hc26-lobby.jpg"),
     ];
   },
@@ -411,13 +412,13 @@ const out = {
     instagram_club: "https://www.instagram.com/central.fitness.club/",
     instagram_spa: "https://www.instagram.com/central.day.spa/",
     address: `${hotel.street}, ${hotel.postalCode} ${hotel.city}`,
-    // Hours from the hotel's FAQ (Day Spa, breakfast, check-in). Café and club hours are filled in by the hotel.
+    // Hours from the hotel's FAQ (Day Spa, breakfast, check-in). The café's hours are filled in by the hotel.
     hours: {
-      spa: L("Tuesday – Saturday: 11:00 – 20:00\nSunday, Monday: Closed", "Utorak – subota: 11:00 – 20:00\nNedjelja, ponedjeljak: Zatvoreno"), // CH-055
+      spa: L("Monday – Sunday: 10:00 – 21:00", "Ponedjeljak – nedjelja: 10:00 – 21:00"), // CH-057
       breakfast: L("Every day: 07:00 – 10:00", "Svaki dan: 07:00 – 10:00"),
       checkin: L("Check-in from 15:00 · check-out until 11:00", "Prijava od 15:00 · odjava do 11:00"),
       cafe: L("", ""),
-      club: L("", ""),
+      club: L("Monday – Friday: 06:00 – 22:00\nSaturday – Sunday: 08:00 – 22:00", "Ponedjeljak – petak: 06:00 – 22:00\nSubota – nedjelja: 08:00 – 22:00"), // CH-056
     },
   },
 };
@@ -435,9 +436,9 @@ pages.forEach((p, i) => {
 const menu = (lang: Lang, items: ([string, string] | [string, string, string])[]) => items.map(([label, target, parent]) => ({ label, target, ...(parent ? { parent } : {}) }));
 const nav = (lang: Lang) => getDictionary(lang).nav;
 out.menus.hotel = {
-  // CH-021: full brand names; CH-022: the café (with catering) sits under About, no restaurant entry.
-  en: menu("en", [["Home", "home"], ["About", "about"], ["Central Café", "cafe", "about"], ["Rooms & Suites", "rooms"], ["Central Fitness Club", "club"], ["Central Day Spa", "dayspa"], ["Meetings & Events", "conference"], ["Location", "location"], ["Contact", "contact"]]),
-  bs: menu("bs", [["Početna", "home"], ["O nama", "about"], ["Central Café", "cafe", "about"], ["Sobe i apartmani", "rooms"], ["Central Fitness Club", "club"], ["Central Day Spa", "dayspa"], ["Sastanci i događaji", "conference"], ["Lokacija", "location"], ["Kontakt", "contact"]]),
+  // CH-021: full brand names; CH-022: the café (with catering) sits under About, no restaurant entry; CH-058/059: Central Café and FAQ are a submenu of About.
+  en: menu("en", [["Home", "home"], ["About", "about"], ["Central Café", "cafe", "about"], ["FAQ", "faq", "about"], ["Rooms & Suites", "rooms"], ["Central Fitness Club", "club"], ["Central Day Spa", "dayspa"], ["Meetings & Events", "conference"], ["Location", "location"], ["Contact", "contact"]]),
+  bs: menu("bs", [["Početna", "home"], ["O nama", "about"], ["Central Café", "cafe", "about"], ["Česta pitanja", "faq", "about"], ["Sobe i apartmani", "rooms"], ["Central Fitness Club", "club"], ["Central Day Spa", "dayspa"], ["Sastanci i događaji", "conference"], ["Lokacija", "location"], ["Kontakt", "contact"]]),
 };
 void nav;
 out.menus.spa = {
@@ -449,7 +450,7 @@ out.menus.club = {
   en: menu("en", [["The club", "club#club"], ["Pool & sauna", "club#pool"], ["Classes", "club-timetable"], ["Membership", "club-membership"], ["Contact", "club#contact"]]),
   bs: menu("bs", [["Klub", "club#club"], ["Bazen i sauna", "club#pool"], ["Časovi", "club-timetable"], ["Članarine", "club-membership"], ["Kontakt", "club#contact"]]),
 };
-out.menus.legal = { en: menu("en", [["Privacy policy", "privacy"], ["FAQ", "about#faq"]]), bs: menu("bs", [["Politika privatnosti", "privacy"], ["Česta pitanja", "about#faq"]]) };
+out.menus.legal = { en: menu("en", [["Privacy policy", "privacy"], ["FAQ", "faq"]]), bs: menu("bs", [["Politika privatnosti", "privacy"], ["Česta pitanja", "faq"]]) };
 
 // Every photograph the pages use, with a description (the importer imports each once).
 const used = new Set<string>();

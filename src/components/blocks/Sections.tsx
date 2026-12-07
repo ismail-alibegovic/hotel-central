@@ -4,6 +4,8 @@ import { Photo } from "@/components/Photo";
 import { FadeIn, RevealLines } from "@/components/Reveal";
 import { PillLink } from "@/components/ui";
 import { fitStyle } from "@/lib/fit";
+import type { Locale } from "@/lib/i18n";
+import { InlineText } from "@/lib/inlineLinks";
 
 const grounds: Record<Tone, string> = {
   ivory: "bg-ivory text-ink",
@@ -90,7 +92,7 @@ export function Offers({ b }: { b: OffersBlock }) {
 }
 
 /** Questions and answers as native disclosure widgets: keyboard accessible, no client JavaScript. */
-export function Faq({ b }: { b: FaqBlock }) {
+export function Faq({ b, locale }: { b: FaqBlock; locale: Locale }) {
   const dark = isDark(b.tone);
   const line = dark ? "border-white/20" : "border-ink/20";
   return (
@@ -116,7 +118,9 @@ export function Faq({ b }: { b: FaqBlock }) {
                 </summary>
                 <div className="body-copy max-w-[60ch] space-y-3 pb-6 opacity-85">
                   {q.a.map((p, i) => (
-                    <p key={i}>{p}</p>
+                    <p key={i}>
+                      <InlineText value={p} locale={locale} />
+                    </p>
                   ))}
                 </div>
               </details>

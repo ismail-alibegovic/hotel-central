@@ -72,19 +72,19 @@ export const clientCopy = {
       { title: "Airport coach", body: "Ask for the Hotel Central stop at the Latin Bridge or the Sacred Heart Cathedral. The coach runs daily according to flight times; fares and timetables are on centrotrans.com and may change." },
       { title: "Bus & tram", body: "Bus stops beside the hotel serve the centre and its surroundings. Tram no. 3 runs between Ilidža and Baščaršija (Old Town). Ticket prices may vary." },
       { title: "Sightseeing bus", body: "The Centrotrans sightseeing bus stops about 50 m from the hotel. Tours usually run in the summer season; please check times with reception." },
-      { title: "By car & parking", body: "Enter “Hotel Central, Ćumurija 8, Sarajevo” as your destination. The hotel has no private parking, but several public and commercial car parks are nearby; reception will help you." },
+      { title: "By car & parking", body: "Enter “Hotel Central, Ćumurija 8, Sarajevo” as your destination. The hotel has no private parking, but several paid public and commercial car parks are nearby; reception will help you." },
     ],
     [
       { title: "Taksi", body: "Međunarodni aerodrom Sarajevo udaljen je približno 10–12 km, oko 20–25 minuta vožnje, zavisno od saobraćaja. Taksi možete naručiti preko recepcije; cijene su okvirne i mogu se razlikovati." },
       { title: "Aerodromski autobus", body: "Tražite stanicu kod Latinske ćuprije ili Katedrale. Autobus vozi svakodnevno prema redu letenja; cijene i red vožnje su na centrotrans.com i mogu se mijenjati." },
       { title: "Autobus i tramvaj", body: "Autobuske stanice pored hotela povezuju centar i okolinu. Tramvaj broj 3 vozi od Ilidže do Baščaršije. Cijene karata mogu se razlikovati." },
       { title: "Turistički autobus", body: "Centrotransov turistički autobus staje oko 50 m od hotela. Ture obično voze u ljetnoj sezoni; vrijeme provjerite na recepciji." },
-      { title: "Automobilom i parking", body: "Kao odredište unesite „Hotel Central, Ćumurija 8, Sarajevo“. Hotel nema vlastiti parking, ali u blizini je nekoliko javnih i komercijalnih parkinga; recepcija će vam pomoći." },
+      { title: "Automobilom i parking", body: "Kao odredište unesite „Hotel Central, Ćumurija 8, Sarajevo“. Hotel nema vlastiti parking, ali u blizini je nekoliko javnih i komercijalnih parkinga koji se naplaćuju; recepcija će vam pomoći." },
     ],
   ),
   locationFacts: L(
-    [{ k: "Airport", v: "approx. 10–12 km · 20–25 min" }, { k: "Airport coach", v: "Latin Bridge / Cathedral" }, { k: "Parking", v: "Public car parks nearby" }, { k: "Old Town", v: "A few minutes on foot" }],
-    [{ k: "Aerodrom", v: "oko 10–12 km · 20–25 min" }, { k: "Aerodromski autobus", v: "Latinska ćuprija / Katedrala" }, { k: "Parking", v: "Javni parkinzi u blizini" }, { k: "Stari grad", v: "Nekoliko minuta pješice" }],
+    [{ k: "Airport", v: "approx. 10–12 km · 20–25 min" }, { k: "Airport coach", v: "Latin Bridge / Cathedral" }, { k: "Parking", v: "Paid public car parks nearby" }, { k: "Old Town", v: "A few minutes on foot" }],
+    [{ k: "Aerodrom", v: "oko 10–12 km · 20–25 min" }, { k: "Aerodromski autobus", v: "Latinska ćuprija / Katedrala" }, { k: "Parking", v: "Javni parkinzi u blizini (uz naplatu)" }, { k: "Stari grad", v: "Nekoliko minuta pješice" }],
   ),
   // CH-016 / CH-017: new wording; phone and e-mail only, no form.
   contact: L(
