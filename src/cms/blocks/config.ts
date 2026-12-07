@@ -4,6 +4,8 @@ import { isRetiredImage } from "../retiredImages";
 import { staticImages } from "../staticImages";
 
 const imageOptions = staticImages.map((f) => ({ label: f, value: f }));
+/** A custom validate replaces Payload's own "must be one of the options" check, so it is repeated here (an unknown value would otherwise reach the database enum and fail with a 500). */
+const knownImages = new Set<string>(staticImages);
 const toneLabels: Record<string, string> = { ivory: "Light (cream)", deep: "Dark green", olive: "Olive green", sage: "Soft green", ink: "Black" };
 const tones = ["ivory", "deep", "olive", "sage", "ink"].map((t) => ({ label: toneLabels[t], value: t }));
 const lineLabels: Record<string, string> = { hotel: "Hotel", rooms: "Rooms", spa: "Spa", restaurant: "Restaurant", location: "Location" };
@@ -54,7 +56,7 @@ export const imageField = (name: string, opts: { required?: boolean; label?: str
       label: "More photo options",
       admin: { initCollapsed: true },
       fields: [
-        { name: "staticPath", type: "select", options: imageOptions, label: "Use a photo that is already on the website", admin: { description: "Pick one of the website’s own photos. It is used when no uploaded photo is set." }, validate: ((v: string | null | undefined) => (isRetiredImage(v) ? "This photo was taken off the website at the hotel’s request. Choose another photo." : true)) as never },
+        { name: "staticPath", type: "select", options: imageOptions, label: "Use a photo that is already on the website", admin: { description: "Pick one of the website’s own photos. It is used when no uploaded photo is set." }, validate: ((v: string | null | undefined) => (isRetiredImage(v) ? "This photo was taken off the website at the hotel’s request. Choose another photo." : !v || knownImages.has(v) ? true : "Please choose one of the website’s photos.")) as never },
         { name: "upload", type: "upload", relationTo: "media", label: "Photo from the library", admin: { description: "Choose a photo from the photo library, or upload one. A library photo is used instead of the website photo." } },
         { name: "position", type: "text", label: "Which part of the photo stays in view (optional)", admin: { description: "For example “50% 40%”. Decides which part of the photo stays visible when it is cropped. Leave empty if unsure." }, validate: ((v: string | null | undefined) => (!v || POSITION.test(v) ? true : "Use the form “50% 40%”.")) as TextFieldSingleValidation },
       ],
