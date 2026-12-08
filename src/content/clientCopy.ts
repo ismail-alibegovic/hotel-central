@@ -31,7 +31,7 @@ export const clientCopy = {
   conference: L(
     {
       offerTitle: "What we can arrange", offer: [
-        { t: "Meeting room", d: "The conference room on the first floor, set up for your number of guests: theatre, classroom, U-shape or boardroom. Up to 60–70 seats, full IT equipment." },
+        { t: "Meeting room", d: "The conference room, set up for your number of guests: theatre, classroom, U-shape or boardroom. Up to 60–70 seats, full IT equipment." },
         { t: "Coffee breaks & catering", d: "Coffee breaks, refreshments and catered lunches, available upon request and planned around your event." },
         { t: "Rooms for your guests", d: "32 rooms and suites in the same building, for speakers and delegates." },
       ], offerNote: "Every event is priced on request, depending on the room set-up, food and drinks and the rooms you need.",
@@ -39,7 +39,7 @@ export const clientCopy = {
     },
     {
       offerTitle: "Šta možemo organizovati", offer: [
-        { t: "Sala za sastanke", d: "Konferencijska sala na prvom spratu, postavljena prema broju gostiju: teatarski, učionički, U-oblik ili za sastanke. Do 60–70 mjesta, kompletna IT oprema." },
+        { t: "Sala za sastanke", d: "Konferencijska sala, postavljena prema broju gostiju: teatarski, učionički, U-oblik ili za sastanke. Do 60–70 mjesta, kompletna IT oprema." },
         { t: "Pauze za kafu i ketering", d: "Pauze za kafu, osvježenje i ručak, dostupno na upit i prilagođeno vašem događaju." },
         { t: "Sobe za vaše goste", d: "32 sobe i apartmana u istoj zgradi, za predavače i učesnike." },
       ], offerNote: "Cijena svakog događaja dogovara se na upit, prema postavci sale, hrani i pićima te sobama koje su vam potrebne.",

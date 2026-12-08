@@ -120,9 +120,9 @@ const en = {
     events: {
       metaLeft: "Meetings & Events",
       metaCenter: "(06)",
-      metaRight: "First floor · Private wing",
+      metaRight: "Private wing",
       title: ["The space", "to connect"],
-      body: "The conference room is located on the first floor, in a new and separate part of our premises, which guarantees peace and privacy. It is fully equipped with all necessary IT equipment, and the setup changes with the number of participants and the type of event.",
+      body: "The conference room is located in a new and separate part of our premises, which guarantees peace and privacy. It is fully equipped with all necessary IT equipment, and the setup changes with the number of participants and the type of event.",
       cta: "Explore events",
     },
     final: {
@@ -293,9 +293,9 @@ const bs: Dictionary = {
     events: {
       metaLeft: "Sastanci i događaji",
       metaCenter: "(06)",
-      metaRight: "Prvi sprat · Odvojeni dio",
+      metaRight: "Odvojeni dio",
       title: ["Prostor", "za susrete"],
-      body: "Konferencijska sala smještena je na prvom spratu, u dijelu odvojenom od smještajnih jedinica, što garantira mir i privatnost. U potpunosti je opremljena potrebnom informatičkom opremom, a postava se mijenja ovisno o broju sudionika i vrsti događaja.",
+      body: "Konferencijska sala smještena je u dijelu odvojenom od smještajnih jedinica, što garantira mir i privatnost. U potpunosti je opremljena potrebnom informatičkom opremom, a postava se mijenja ovisno o broju sudionika i vrsti događaja.",
       cta: "Istražite događaje",
     },
     final: {

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -14,27 +13,14 @@ import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Arrow } from "./ui";
 
-const previews: Record<string, string> = {
-  "/": "/images/3064.jpg",
-  "/about": "/images/hc26-facade-entrance.jpg",
-  "/rooms": "/images/p05.jpg",
-  "/centralfitnessclub": "/images/hc26-gym.jpg",
-  "/dayspa": "/images/hc26-dayspa-relax.jpg",
-  "/about/cafe": "/images/hc26-cafe-corner.jpg",
-  "/faq": "/images/hc26-reception.jpg",
-  "/meetings-events": "/images/hc26-conference.jpg",
-  "/location": "/images/hc26-street-view.jpg",
-  "/contact": "/images/hc26-reception.jpg",
-};
-
 const ease = [0.76, 0, 0.24, 1] as const;
 
 /** Big serif entry of the menu. */
 const topClass =
-  "font-display text-[min(9vw,6vh)] leading-[1.02] transition-[opacity,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-3 md:text-[clamp(34px,6.4vh,76px)] md:leading-[0.92]";
+  "font-display text-[min(9vw,6vh)] leading-[1.02] transition-[opacity,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-3 md:text-[clamp(28px,4.6vh,52px)] md:leading-[0.95]";
 /** Smaller, indented entry of a submenu. */
 const subClass =
-  "flex items-baseline gap-3 pl-6 font-display text-[min(6vw,4vh)] leading-[1.1] transition-[opacity,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-3 md:pl-10 md:text-[clamp(22px,3.6vh,40px)]";
+  "flex items-baseline gap-3 pl-6 font-display text-[min(6vw,4vh)] leading-[1.1] transition-[opacity,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-3 md:pl-10 md:text-[clamp(20px,3.2vh,32px)]";
 
 /**
  * A menu entry with a submenu (About → Central Café, FAQ). The entry itself stays a link to its own page; the round
@@ -52,7 +38,6 @@ function NavGroup({
   locale,
   dict,
   onClose,
-  onPreview,
 }: {
   item: NavNode;
   number: string;
@@ -60,7 +45,6 @@ function NavGroup({
   locale: Locale;
   dict: Dictionary;
   onClose: () => void;
-  onPreview: (href: string) => void;
 }) {
   const reduce = useReducedMotionSafe();
   const [mode, setMode] = useState<"closed" | "hover" | "pinned">("closed");
@@ -129,8 +113,6 @@ function NavGroup({
         <Link
           href={href(locale, item.href)}
           onClick={onClose}
-          onMouseEnter={() => onPreview(item.href)}
-          onFocus={() => onPreview(item.href)}
           aria-current={parentActive ? "page" : undefined}
           className="group flex items-baseline gap-5 py-[0.6vh] md:gap-8 md:py-[0.4vh]"
         >
@@ -167,7 +149,7 @@ function NavGroup({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.6, ease }}
+            transition={reduce ? { duration: 0 } : { duration: 0.4, ease }}
             className="overflow-hidden"
           >
             {item.children.map((c) => (
@@ -175,8 +157,6 @@ function NavGroup({
                 <Link
                   href={href(locale, c.href)}
                   onClick={onClose}
-                  onMouseEnter={() => onPreview(c.href)}
-                  onFocus={() => onPreview(c.href)}
                   aria-current={current === c.href ? "page" : undefined}
                   className="group block py-[0.5vh] md:py-[0.3vh]"
                 >
@@ -210,13 +190,17 @@ export function FullscreenMenu({
   contact: ContactLinks;
 }) {
   const pathname = usePathname();
-  const [hovered, setHovered] = useState<string>("/");
+  const reduce = useReducedMotionSafe();
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
-    document.documentElement.style.overflow = "hidden";
+    // CH-065: the page behind stays visible, so lock its scroll without letting the layout jump (the scrollbar gutter stays reserved)
+    const root = document.documentElement;
+    root.style.scrollbarGutter = "stable";
+    root.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         // an open submenu closes first, wherever the focus happens to be; a second Escape closes the whole menu
@@ -243,90 +227,74 @@ export function FullscreenMenu({
       }
     };
     window.addEventListener("keydown", onKey);
-    const t = setTimeout(() => panelRef.current?.querySelector<HTMLElement>("a[href]")?.focus(), 450);
+    const t = setTimeout(() => panelRef.current?.querySelector<HTMLElement>("a[href]")?.focus(), reduce ? 0 : 250);
     return () => {
-      document.documentElement.style.overflow = "";
+      root.style.overflow = "";
+      root.style.scrollbarGutter = "";
+      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
       clearTimeout(t);
       prev?.focus?.();
     };
-  }, [open, onClose, id]);
+  }, [open, onClose, id, reduce]);
 
   const current = pathname?.replace(/^\/(en|bs)/, "") || "/";
   const nodes = nestNav(dict.nav.items);
+  const slide = reduce ? { duration: 0 } : { duration: 0.5, ease };
 
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
-          id={id}
-          ref={panelRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={dict.nav.menu}
-          className="fixed inset-0 z-[60] overflow-y-auto bg-deep text-white"
-          initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
-          animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
-          transition={{ duration: 0.9, ease }}
-        >
-          <div className="grid min-h-full grid-cols-1 px-[var(--gutter)] pb-10 pt-[calc(var(--header-h)+20px)] md:pt-[calc(var(--header-h)+28px)] lg:grid-cols-[1.25fr_1fr] lg:gap-[5vw] lg:pb-12">
-            <nav aria-label={dict.nav.menu} className="flex flex-col justify-center">
-              <ol className="space-y-[0.6vh]">
-                {nodes.map((item, i) => {
-                  const number = String(i + 1).padStart(2, "0");
-                  const reveal = {
-                    initial: { y: "105%" },
-                    animate: { y: "0%" },
-                    exit: { y: "105%" },
-                    transition: { duration: 0.9, ease, delay: 0.25 + i * 0.05 },
-                  };
-                  return (
-                    <li key={item.href} className="overflow-hidden">
-                      <motion.div {...reveal}>
+        <>
+          {/* Discreet overlay: the rest of the page stays visible; a click on it closes the menu */}
+          <motion.div
+            key="menu-overlay"
+            aria-hidden
+            onClick={onClose}
+            className="fixed inset-0 z-[60] bg-ink/40"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.4 }}
+          />
+          <motion.div
+            key="menu-panel"
+            id={id}
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={dict.nav.menu}
+            className="fixed inset-y-0 left-0 z-[65] flex w-screen flex-col overflow-y-auto overscroll-contain bg-deep text-white md:w-[50vw]"
+            initial={{ x: "-100%" }}
+            animate={{ x: "0%" }}
+            exit={{ x: "-100%" }}
+            transition={slide}
+          >
+            <div className="flex min-h-full flex-col justify-between gap-10 px-[var(--gutter)] pb-10 pt-[calc(var(--header-h)+20px)] md:px-[max(var(--gutter),3.2vw)] md:pt-[calc(var(--header-h)+8px)]">
+              <nav aria-label={dict.nav.menu}>
+                <ol className="space-y-[0.4vh]">
+                  {nodes.map((item, i) => {
+                    const number = String(i + 1).padStart(2, "0");
+                    return (
+                      <li key={item.href}>
                         {item.children.length ? (
-                          <NavGroup item={item} number={number} current={current} locale={locale} dict={dict} onClose={onClose} onPreview={setHovered} />
+                          <NavGroup item={item} number={number} current={current} locale={locale} dict={dict} onClose={onClose} />
                         ) : (
                           <Link
                             href={href(locale, item.href)}
                             onClick={onClose}
-                            onMouseEnter={() => setHovered(item.href)}
-                            onFocus={() => setHovered(item.href)}
                             aria-current={current === item.href ? "page" : undefined}
-                            className="group flex items-baseline gap-5 py-[0.6vh] md:gap-8 md:py-[0.4vh]"
+                            className="group flex items-baseline gap-5 py-[0.6vh] md:gap-8 md:py-[0.3vh]"
                           >
                             <span className="label-sm hidden w-7 shrink-0 opacity-50 sm:inline">{number}</span>
                             <span className={`${topClass} ${current === item.href ? "opacity-100" : "opacity-70 group-hover:opacity-100"}`}>{item.label}</span>
                           </Link>
                         )}
-                      </motion.div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </nav>
-
-            <motion.aside
-              className="mt-14 flex flex-col justify-between gap-10 lg:mt-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.8, delay: 0.45 }}
-            >
-              <div className="relative hidden aspect-[4/5] max-h-[56vh] w-full overflow-hidden lg:block">
-                <AnimatePresence mode="popLayout">
-                  <motion.div
-                    key={hovered}
-                    className="absolute inset-0"
-                    initial={{ opacity: 0, scale: 1.06 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <Image src={previews[hovered] ?? previews["/"]} alt="" fill sizes="40vw" className="grade object-cover" />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
 
               <div className="grid grid-cols-2 gap-8 border-t border-white/15 pt-6">
                 <div className="label space-y-1">
@@ -360,9 +328,9 @@ export function FullscreenMenu({
                   <Arrow />
                 </a>
               </div>
-            </motion.aside>
-          </div>
-        </motion.div>
+            </div>
+          </motion.div>
+        </>
       )}
     </AnimatePresence>
   );

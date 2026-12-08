@@ -1123,7 +1123,7 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>The conference room is located on the first floor, in a new and separate part of our premises, which guarantees peace and privacy. It is fully equipped with all necessary IT equipment, and the setup changes with the number of participants and the type of event.</p>",
+            "editor": "<p>The conference room is located in a new and separate part of our premises, which guarantees peace and privacy. It is fully equipped with all necessary IT equipment, and the setup changes with the number of participants and the type of event.</p>",
             "_css_classes": "hc-body"
            },
            "elements": []
@@ -2443,7 +2443,7 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>Konferencijska sala smještena je na prvom spratu, u dijelu odvojenom od smještajnih jedinica, što garantira mir i privatnost. U potpunosti je opremljena potrebnom informatičkom opremom, a postava se mijenja ovisno o broju sudionika i vrsti događaja.</p>",
+            "editor": "<p>Konferencijska sala smještena je u dijelu odvojenom od smještajnih jedinica, što garantira mir i privatnost. U potpunosti je opremljena potrebnom informatičkom opremom, a postava se mijenja ovisno o broju sudionika i vrsti događaja.</p>",
             "_css_classes": "hc-body"
            },
            "elements": []
@@ -15989,7 +15989,7 @@
     "en": {
      "slug": "conference",
      "title": "Meetings & Events",
-     "description": "A fully equipped conference room on the first floor of Hotel Central Sarajevo for seminars, conferences, workshops, presentations, celebrations and business lunches.",
+     "description": "A fully equipped conference room at Hotel Central Sarajevo for seminars, conferences, workshops, presentations, celebrations and business lunches.",
      "elementor": [
       {
        "id": "0c00008",
@@ -16184,7 +16184,7 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>The conference room is located on the first floor, in a new and separate part of our premises, which guarantees peace and privacy. It is fully equipped with all necessary IT equipment and meets the needs for organizing all types of meetings, events and celebrations.</p><p>Modern and nicely decorated with all accompanying amenities, the conference room can change its setup and seating arrangement depending on the number of participants and the type of event.</p>",
+            "editor": "<p>The conference room is located in a new and separate part of our premises, which guarantees peace and privacy. It is fully equipped with all necessary IT equipment and meets the needs for organizing all types of meetings, events and celebrations.</p><p>Modern and nicely decorated with all accompanying amenities, the conference room can change its setup and seating arrangement depending on the number of participants and the type of event.</p>",
             "_css_classes": "hc-body"
            },
            "elements": []
@@ -16194,7 +16194,7 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<dl class=\"hc-facts\"><div><dt>Location</dt><dd>First floor, separate wing</dd></div><div><dt>Equipment</dt><dd>Full IT equipment</dd></div><div><dt>Seating</dt><dd>Maximum 60–70 seats</dd></div><div><dt>Catering</dt><dd>Available upon request</dd></div><div><dt>Hotel</dt><dd>32 rooms · 65–70 guests</dd></div><div><dt>Pricing</dt><dd>On individual request</dd></div></dl>"
+            "editor": "<dl class=\"hc-facts\"><div><dt>Location</dt><dd>Separate wing</dd></div><div><dt>Equipment</dt><dd>Full IT equipment</dd></div><div><dt>Seating</dt><dd>Maximum 60–70 seats</dd></div><div><dt>Catering</dt><dd>Available upon request</dd></div><div><dt>Hotel</dt><dd>32 rooms · 65–70 guests</dd></div><div><dt>Pricing</dt><dd>On individual request</dd></div></dl>"
            },
            "elements": []
           }
@@ -16259,7 +16259,7 @@
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
-              "editor": "<p>The conference room on the first floor, set up for your number of guests: theatre, classroom, U-shape or boardroom. Up to 60–70 seats, full IT equipment.</p>",
+              "editor": "<p>The conference room, set up for your number of guests: theatre, classroom, U-shape or boardroom. Up to 60–70 seats, full IT equipment.</p>",
               "_css_classes": "hc-body"
              },
              "elements": []
@@ -16434,7 +16434,7 @@
     "bs": {
      "slug": "konferencije",
      "title": "Sastanci i događaji",
-     "description": "Potpuno opremljena konferencijska sala na prvom spratu Hotela Central Sarajevo za seminare, konferencije, radionice, prezentacije, slavlja i poslovne ručkove.",
+     "description": "Potpuno opremljena konferencijska sala u Hotelu Central Sarajevo za seminare, konferencije, radionice, prezentacije, slavlja i poslovne ručkove.",
      "elementor": [
       {
        "id": "0c80008",
@@ -16629,7 +16629,7 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>Konferencijska sala smještena je na prvom spratu, u dijelu odvojenom od smještajnih jedinica, što garantira mir i privatnost. U potpunosti je opremljena svom potrebnom informatičkom opremom te udovoljava potrebama za organizacijom svih vrsta skupova.</p><p>Moderno i lijepo uređena sala sa svim pratećim sadržajima ima mogućnost promjene postava ovisno o broju sudionika i vrsti samog događaja.</p>",
+            "editor": "<p>Konferencijska sala smještena je u dijelu odvojenom od smještajnih jedinica, što garantira mir i privatnost. U potpunosti je opremljena svom potrebnom informatičkom opremom te udovoljava potrebama za organizacijom svih vrsta skupova.</p><p>Moderno i lijepo uređena sala sa svim pratećim sadržajima ima mogućnost promjene postava ovisno o broju sudionika i vrsti samog događaja.</p>",
             "_css_classes": "hc-body"
            },
            "elements": []
@@ -16639,7 +16639,7 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<dl class=\"hc-facts\"><div><dt>Lokacija</dt><dd>Prvi sprat, odvojeni dio</dd></div><div><dt>Oprema</dt><dd>Kompletna informatička oprema</dd></div><div><dt>Kapacitet</dt><dd>Maksimalno 60–70 sjedećih mjesta</dd></div><div><dt>Ketering</dt><dd>Dostupan na upit</dd></div><div><dt>Hotel</dt><dd>32 sobe · 65–70 osoba</dd></div><div><dt>Cijene</dt><dd>Prema individualnom upitu</dd></div></dl>"
+            "editor": "<dl class=\"hc-facts\"><div><dt>Lokacija</dt><dd>Odvojeni dio</dd></div><div><dt>Oprema</dt><dd>Kompletna informatička oprema</dd></div><div><dt>Kapacitet</dt><dd>Maksimalno 60–70 sjedećih mjesta</dd></div><div><dt>Ketering</dt><dd>Dostupan na upit</dd></div><div><dt>Hotel</dt><dd>32 sobe · 65–70 osoba</dd></div><div><dt>Cijene</dt><dd>Prema individualnom upitu</dd></div></dl>"
            },
            "elements": []
           }
@@ -16704,7 +16704,7 @@
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
-              "editor": "<p>Konferencijska sala na prvom spratu, postavljena prema broju gostiju: teatarski, učionički, U-oblik ili za sastanke. Do 60–70 mjesta, kompletna IT oprema.</p>",
+              "editor": "<p>Konferencijska sala, postavljena prema broju gostiju: teatarski, učionički, U-oblik ili za sastanke. Do 60–70 mjesta, kompletna IT oprema.</p>",
               "_css_classes": "hc-body"
              },
              "elements": []

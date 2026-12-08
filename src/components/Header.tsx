@@ -49,7 +49,7 @@ export function Header({ locale, dict, contact }: { locale: Locale; dict: Dictio
         transition={reduce ? { duration: 0 } : { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
         className={`fixed inset-x-0 top-0 z-[70] text-white transition-[background-color,height,backdrop-filter] duration-700 ease-[var(--ease-out)] ${
           solid ? "bg-deep/95 backdrop-blur-md" : "bg-transparent"
-        }`}
+        } ${open ? "md:pointer-events-none" : ""}`}
       >
         <div
           className={`relative grid grid-cols-[1fr_auto_1fr] grid-rows-[minmax(0,1fr)] items-stretch border-b px-[var(--gutter)] transition-[height,border-color] duration-700 ${
@@ -57,7 +57,7 @@ export function Header({ locale, dict, contact }: { locale: Locale; dict: Dictio
           } ${open ? "border-transparent" : ""}`}
         >
           {/* Left: menu */}
-          <div className="flex items-center">
+          <div className="flex items-center md:pointer-events-auto">
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -82,7 +82,7 @@ export function Header({ locale, dict, contact }: { locale: Locale; dict: Dictio
           </div>
 
           {/* Centre: the full logo (building + "Hotel Central Club & Spa") at the top of the page; once scrolled, only the text part remains */}
-          <Link href={href(locale)} className="relative flex items-center justify-center" aria-label="Hotel Central Sarajevo — home">
+          <Link href={href(locale)} className={`relative flex items-center justify-center ${open ? "md:invisible" : ""}`} aria-label="Hotel Central Sarajevo — home">
             <Image
               src="/brand/hotel-central-logo-white.png"
               alt=""
@@ -104,7 +104,7 @@ export function Header({ locale, dict, contact }: { locale: Locale; dict: Dictio
           </Link>
 
           {/* Right: rooms + book */}
-          <div className="flex items-stretch justify-end">
+          <div className={`flex items-stretch justify-end ${open ? "md:invisible" : ""}`}>
             <Link
               href={href(locale, "/rooms")}
               className="label hidden items-center px-6 opacity-90 transition-opacity hover:opacity-100 md:flex"

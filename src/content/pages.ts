@@ -140,13 +140,13 @@ const en = {
     },
   },
   events: {
-    meta: { title: "Meetings & Events", description: "A fully equipped conference room on the first floor of Hotel Central Sarajevo for seminars, conferences, workshops, presentations, celebrations and business lunches." },
+    meta: { title: "Meetings & Events", description: "A fully equipped conference room at Hotel Central Sarajevo for seminars, conferences, workshops, presentations, celebrations and business lunches." },
     hero: { eyebrow: "Meetings & events", title: ["The space", "to connect"], intro: "Seminars, conferences, workshops, presentations, celebrations and business lunches in the heart of old town Sarajevo." },
     room: {
       label: "(01) Conference room",
       title: ["Peace", "& privacy"],
       body: [
-        "The conference room is located on the first floor, in a new and separate part of our premises, which guarantees peace and privacy. It is fully equipped with all necessary IT equipment and meets the needs for organizing all types of meetings, events and celebrations.",
+        "The conference room is located in a new and separate part of our premises, which guarantees peace and privacy. It is fully equipped with all necessary IT equipment and meets the needs for organizing all types of meetings, events and celebrations.",
         "Modern and nicely decorated with all accompanying amenities, the conference room can change its setup and seating arrangement depending on the number of participants and the type of event.",
       ],
     },
@@ -160,7 +160,7 @@ const en = {
       cta: "Request a proposal",
     },
     facts: [
-      { k: "Location", v: "First floor, separate wing" },
+      { k: "Location", v: "Separate wing" },
       { k: "Equipment", v: "Full IT equipment" },
       { k: "Seating", v: "Maximum 60–70 seats" },
       { k: "Catering", v: "Available upon request" },
@@ -355,13 +355,13 @@ const bs: PagesContent = {
     },
   },
   events: {
-    meta: { title: "Sastanci i događaji", description: "Potpuno opremljena konferencijska sala na prvom spratu Hotela Central Sarajevo za seminare, konferencije, radionice, prezentacije, slavlja i poslovne ručkove." },
+    meta: { title: "Sastanci i događaji", description: "Potpuno opremljena konferencijska sala u Hotelu Central Sarajevo za seminare, konferencije, radionice, prezentacije, slavlja i poslovne ručkove." },
     hero: { eyebrow: "Sastanci · Događaji · Slavlja", title: ["Prostor", "za susrete"], intro: "Seminari, konferencije, radionice, prezentacije, slavlja i poslovni ručkovi u samom centru Sarajeva." },
     room: {
       label: "(01) Konferencijska sala",
       title: ["Mir", "i privatnost"],
       body: [
-        "Konferencijska sala smještena je na prvom spratu, u dijelu odvojenom od smještajnih jedinica, što garantira mir i privatnost. U potpunosti je opremljena svom potrebnom informatičkom opremom te udovoljava potrebama za organizacijom svih vrsta skupova.",
+        "Konferencijska sala smještena je u dijelu odvojenom od smještajnih jedinica, što garantira mir i privatnost. U potpunosti je opremljena svom potrebnom informatičkom opremom te udovoljava potrebama za organizacijom svih vrsta skupova.",
         "Moderno i lijepo uređena sala sa svim pratećim sadržajima ima mogućnost promjene postava ovisno o broju sudionika i vrsti samog događaja.",
       ],
     },
@@ -375,7 +375,7 @@ const bs: PagesContent = {
       cta: "Zatražite ponudu",
     },
     facts: [
-      { k: "Lokacija", v: "Prvi sprat, odvojeni dio" },
+      { k: "Lokacija", v: "Odvojeni dio" },
       { k: "Oprema", v: "Kompletna informatička oprema" },
       { k: "Kapacitet", v: "Maksimalno 60–70 sjedećih mjesta" },
       { k: "Ketering", v: "Dostupan na upit" },
