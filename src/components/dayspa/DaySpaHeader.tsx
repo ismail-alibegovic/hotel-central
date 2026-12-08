@@ -54,7 +54,7 @@ export function DaySpaHeader({ locale, c, bookingUrl, phone }: Props) {
   return (
     <>
       <a href="#content" className="fixed left-4 top-3 z-[90] -translate-y-24 rounded-full bg-white px-4 py-2 text-sm text-[var(--ds-wine)] transition-transform focus:translate-y-0">
-        Skip to content
+        {locale === "bs" ? "Preskoči na sadržaj" : "Skip to content"}
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-[80] transition-[background-color,box-shadow,color] duration-500 ${

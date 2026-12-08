@@ -53,7 +53,7 @@ export function ClubHeader({ locale, c }: { locale: Locale; c: ClubCopy["nav"] }
   return (
     <>
       <a href="#content" className="fixed left-4 top-3 z-[90] -translate-y-24 rounded-full bg-white px-4 py-2 text-sm text-[var(--cfc-night)] transition-transform focus:translate-y-0">
-        Skip to content
+        {locale === "bs" ? "Preskoči na sadržaj" : "Skip to content"}
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-[80] text-white transition-[background-color,border-color] duration-500 ${

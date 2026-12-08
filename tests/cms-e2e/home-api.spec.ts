@@ -37,7 +37,7 @@ test.beforeAll(async () => {
 test("seeded home page text equals the built-in one: the same tagline, name, booking form and eight sections", async ({ request }) => {
   const html = await (await request.get("/en")).text();
   expect(html).toContain("A distinctive stay in the heart of Sarajevo.");
-  expect(html).toContain("live.ipms247.com");
+  expect(html).toContain("letsbook.me/booking/hotelcentralsarajevo");
   expect((html.match(/<section/g) ?? []).length).toBeGreaterThanOrEqual(8);
   expect(await (await request.get("/bs")).text()).toContain("Hotel");
 });
@@ -114,12 +114,12 @@ test("an editor's draft: invisible to the public and to a stolen draft cookie, v
   expect(await (await request.get("/en")).text()).not.toContain(secret);
 });
 
-test("the booking form, links and section structure are the same after edits", async ({ page }) => {
+test("the booking bar, links and section structure are the same after edits", async ({ page }) => {
   expect((await publish({ hero: { tagline: `Layout check ${stamp}` } })).status()).toBe(200);
   await page.goto("/en");
-  const form = page.locator('form[action*="ipms247"]').first();
-  await expect(form).toHaveAttribute("action", "https://live.ipms247.com/booking/book-rooms-hotelcentralsarajevo");
-  for (const name of ["eZ_chkin", "eZ_chkout", "eZ_Nights", "eZ_adult", "eZ_child", "eZ_room", "hidBodyLanguage"]) await expect(form.locator(`input[name="${name}"]`)).toHaveCount(1);
+  // the booking bar is a letsbook.me search link (dates + guests, no room count), not a form post to the old engine
+  await expect(page.locator('form[action*="ipms247"], input[name^="eZ_"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Adults \/ Children/ })).toBeVisible();
   for (const href of ["/en/about", "/en/centralfitnessclub", "/en/dayspa", "/en/about/cafe", "/en/location", "/en/meetings-events"]) await expect(page.locator(`main a[href="${href}"]`).first()).toBeAttached();
   expect((await publish({ hero: { tagline: "A distinctive stay in the heart of Sarajevo." } })).status()).toBe(200);
 });

@@ -431,7 +431,7 @@
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
-              "editor": "<p>Room size 26 m²</p>",
+              "editor": "<p>Room size 25 m²</p>",
               "_css_classes": "hc-card__meta"
              },
              "elements": []
@@ -493,7 +493,7 @@
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
-              "editor": "<p>Room size 26 m²</p>",
+              "editor": "<p>Room size 28 m²</p>",
               "_css_classes": "hc-card__meta"
              },
              "elements": []
@@ -1751,7 +1751,7 @@
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
-              "editor": "<p>Veličina sobe 26 m²</p>",
+              "editor": "<p>Veličina sobe 25 m²</p>",
               "_css_classes": "hc-card__meta"
              },
              "elements": []
@@ -1813,7 +1813,7 @@
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
-              "editor": "<p>Veličina sobe 26 m²</p>",
+              "editor": "<p>Veličina sobe 28 m²</p>",
               "_css_classes": "hc-card__meta"
              },
              "elements": []
@@ -5919,7 +5919,7 @@
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
-              "title": "Room size 26 m²",
+              "title": "Room size 25 m²",
               "header_size": "p",
               "_css_classes": "hc-eyebrow"
              },
@@ -6057,7 +6057,7 @@
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
-              "title": "Room size 26 m²",
+              "title": "Room size 28 m²",
               "header_size": "p",
               "_css_classes": "hc-eyebrow"
              },
@@ -6857,7 +6857,7 @@
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
-              "title": "Veličina sobe 26 m²",
+              "title": "Veličina sobe 25 m²",
               "header_size": "p",
               "_css_classes": "hc-eyebrow"
              },
@@ -6995,7 +6995,7 @@
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
-              "title": "Veličina sobe 26 m²",
+              "title": "Veličina sobe 28 m²",
               "header_size": "p",
               "_css_classes": "hc-eyebrow"
              },
@@ -7017,7 +7017,7 @@
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
-              "editor": "<p>Pažljivo uređena i dekorisana odabranim materijalima i bojama, sa udobnim naslonjačima.</p>",
+              "editor": "<p>Pažljivo uređena i dekorisana odabranim materijalima i bojama, sa udobnim naslonjačima i sofama.</p>",
               "_css_classes": "hc-body"
              },
              "elements": []
@@ -8387,7 +8387,7 @@
              },
              {
               "_id": "0680012",
-              "text": "Radni stol",
+              "text": "Radni stol i stolica",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -8898,7 +8898,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Room size 26 m²",
+            "title": "Room size 25 m²",
             "header_size": "p",
             "_css_classes": "hc-eyebrow"
            },
@@ -9066,7 +9066,7 @@
              },
              {
               "_id": "0700011",
-              "text": "Iron",
+              "text": "Iron and ironing board",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -9597,7 +9597,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Veličina sobe 26 m²",
+            "title": "Veličina sobe 25 m²",
             "header_size": "p",
             "_css_classes": "hc-eyebrow"
            },
@@ -10304,7 +10304,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Room size 26 m²",
+            "title": "Room size 28 m²",
             "header_size": "p",
             "_css_classes": "hc-eyebrow"
            },
@@ -10363,7 +10363,7 @@
        ]
       },
       {
-       "id": "0800019",
+       "id": "080001a",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -10395,7 +10395,7 @@
          ]
         },
         {
-         "id": "0800018",
+         "id": "0800019",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -10416,7 +10416,7 @@
            "elements": []
           },
           {
-           "id": "0800017",
+           "id": "0800018",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
@@ -10448,7 +10448,7 @@
              },
              {
               "_id": "080000e",
-              "text": "Air conditioning",
+              "text": "Cable channels",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -10456,7 +10456,7 @@
              },
              {
               "_id": "080000f",
-              "text": "Hairdryer",
+              "text": "Air conditioning",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -10464,7 +10464,7 @@
              },
              {
               "_id": "0800010",
-              "text": "Iron and ironing board",
+              "text": "Hairdryer",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -10472,7 +10472,7 @@
              },
              {
               "_id": "0800011",
-              "text": "Bathrobe/Slippers",
+              "text": "Iron and ironing board",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -10480,7 +10480,7 @@
              },
              {
               "_id": "0800012",
-              "text": "Writing desk",
+              "text": "Bathrobe/Slippers",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -10488,7 +10488,7 @@
              },
              {
               "_id": "0800013",
-              "text": "Free toiletries",
+              "text": "Writing desk",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -10496,7 +10496,7 @@
              },
              {
               "_id": "0800014",
-              "text": "Private bathroom with shower",
+              "text": "Free toiletries",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -10504,7 +10504,7 @@
              },
              {
               "_id": "0800015",
-              "text": "Wake-up service",
+              "text": "Private bathroom with shower",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -10512,6 +10512,14 @@
              },
              {
               "_id": "0800016",
+              "text": "Wake-up service",
+              "selected_icon": {
+               "value": "",
+               "library": ""
+              }
+             },
+             {
+              "_id": "0800017",
               "text": "Free WiFi",
               "selected_icon": {
                "value": "",
@@ -10528,7 +10536,7 @@
        ]
       },
       {
-       "id": "080001b",
+       "id": "080001c",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -10538,7 +10546,7 @@
        },
        "elements": [
         {
-         "id": "080001a",
+         "id": "080001b",
          "elType": "widget",
          "widgetType": "image-gallery",
          "settings": {
@@ -10574,7 +10582,7 @@
        ]
       },
       {
-       "id": "0800032",
+       "id": "0800033",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -10584,7 +10592,7 @@
        },
        "elements": [
         {
-         "id": "080001c",
+         "id": "080001d",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -10595,7 +10603,7 @@
          "elements": []
         },
         {
-         "id": "0800031",
+         "id": "0800032",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -10605,7 +10613,7 @@
          },
          "elements": [
           {
-           "id": "0800020",
+           "id": "0800021",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -10615,7 +10623,7 @@
            },
            "elements": [
             {
-             "id": "080001d",
+             "id": "080001e",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -10629,7 +10637,7 @@
              "elements": []
             },
             {
-             "id": "080001e",
+             "id": "080001f",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -10640,7 +10648,7 @@
              "elements": []
             },
             {
-             "id": "080001f",
+             "id": "0800020",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -10657,7 +10665,7 @@
            ]
           },
           {
-           "id": "0800024",
+           "id": "0800025",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -10667,7 +10675,7 @@
            },
            "elements": [
             {
-             "id": "0800021",
+             "id": "0800022",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -10681,7 +10689,7 @@
              "elements": []
             },
             {
-             "id": "0800022",
+             "id": "0800023",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -10692,7 +10700,7 @@
              "elements": []
             },
             {
-             "id": "0800023",
+             "id": "0800024",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -10709,7 +10717,7 @@
            ]
           },
           {
-           "id": "0800028",
+           "id": "0800029",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -10719,7 +10727,7 @@
            },
            "elements": [
             {
-             "id": "0800025",
+             "id": "0800026",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -10733,7 +10741,7 @@
              "elements": []
             },
             {
-             "id": "0800026",
+             "id": "0800027",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -10744,7 +10752,7 @@
              "elements": []
             },
             {
-             "id": "0800027",
+             "id": "0800028",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -10761,7 +10769,7 @@
            ]
           },
           {
-           "id": "080002c",
+           "id": "080002d",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -10771,7 +10779,7 @@
            },
            "elements": [
             {
-             "id": "0800029",
+             "id": "080002a",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -10785,7 +10793,7 @@
              "elements": []
             },
             {
-             "id": "080002a",
+             "id": "080002b",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -10796,7 +10804,7 @@
              "elements": []
             },
             {
-             "id": "080002b",
+             "id": "080002c",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -10813,7 +10821,7 @@
            ]
           },
           {
-           "id": "0800030",
+           "id": "0800031",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -10823,7 +10831,7 @@
            },
            "elements": [
             {
-             "id": "080002d",
+             "id": "080002e",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -10837,7 +10845,7 @@
              "elements": []
             },
             {
-             "id": "080002e",
+             "id": "080002f",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -10848,7 +10856,7 @@
              "elements": []
             },
             {
-             "id": "080002f",
+             "id": "0800030",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -10869,7 +10877,7 @@
        ]
       },
       {
-       "id": "0800038",
+       "id": "0800039",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -10887,7 +10895,7 @@
        },
        "elements": [
         {
-         "id": "0800037",
+         "id": "0800038",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -10897,7 +10905,7 @@
          },
          "elements": [
           {
-           "id": "0800033",
+           "id": "0800034",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -10908,7 +10916,7 @@
            "elements": []
           },
           {
-           "id": "0800034",
+           "id": "0800035",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -10919,7 +10927,7 @@
            "elements": []
           },
           {
-           "id": "0800035",
+           "id": "0800036",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -10929,7 +10937,7 @@
            "elements": []
           },
           {
-           "id": "0800036",
+           "id": "0800037",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -10952,7 +10960,7 @@
     "bs": {
      "slug": "superior-dvokrevetna-soba",
      "title": "Superior dvokrevetna soba",
-     "description": "Pažljivo uređena i dekorisana odabranim materijalima i bojama, sa udobnim naslonjačima.",
+     "description": "Pažljivo uređena i dekorisana odabranim materijalima i bojama, sa udobnim naslonjačima i sofama.",
      "elementor": [
       {
        "id": "0880007",
@@ -10987,7 +10995,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Veličina sobe 26 m²",
+            "title": "Veličina sobe 28 m²",
             "header_size": "p",
             "_css_classes": "hc-eyebrow"
            },
@@ -11070,7 +11078,7 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>Superior sobe su pažljivo uređene i dekorisane odabranim materijalima i bojama, sa udobnim naslonjačima, LCD TV, prostranom kupaonicom sa tuš kabinom, te raznim dodacima koji će vam omogućiti da se osjećate kao kod kuće.</p><p>S bračnim krevetom ili sa 2 odvojena kreveta.</p>",
+            "editor": "<p>Superior sobe su pažljivo uređene i dekorisane odabranim materijalima i bojama, sa udobnim naslonjačima i sofama, LCD TV, prostranom kupaonicom sa tuš kabinom, te raznim dodacima koji će vam omogućiti da se osjećate kao kod kuće.</p><p>S bračnim krevetom ili sa 2 odvojena kreveta.</p>",
             "_css_classes": "hc-body hc-body--lg"
            },
            "elements": []
@@ -11179,7 +11187,7 @@
              },
              {
               "_id": "0880014",
-              "text": "Vlastita kupaonica – tuš/kada",
+              "text": "Vlastita kupaonica – tuš",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11745,7 +11753,7 @@
        ]
       },
       {
-       "id": "090001b",
+       "id": "090001c",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -11769,7 +11777,7 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>Family room – four bedded room / quadruple is located in a modern, newly built part of the hotel. It offers a space of more than 50 square meters and is equipped with two comfortable high double beds or four single beds.</p><p>A perfect space for a family or a group of friends.</p>",
+            "editor": "<p>Family room – four bedded room / quadruple is located in a modern, newly built part of the hotel. It offers a space of more than 50 square meters and is equipped with two comfortable high double beds or four single beds. Two bathrooms.</p><p>A perfect space for a family or a group of friends.</p>",
             "_css_classes": "hc-body hc-body--lg"
            },
            "elements": []
@@ -11777,7 +11785,7 @@
          ]
         },
         {
-         "id": "090001a",
+         "id": "090001b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -11798,7 +11806,7 @@
            "elements": []
           },
           {
-           "id": "0900019",
+           "id": "090001a",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
@@ -11822,7 +11830,7 @@
              },
              {
               "_id": "090000d",
-              "text": "Tea/coffee maker",
+              "text": "Cable channels",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11830,7 +11838,7 @@
              },
              {
               "_id": "090000e",
-              "text": "Telephone",
+              "text": "Tea/coffee maker",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11838,7 +11846,7 @@
              },
              {
               "_id": "090000f",
-              "text": "Air conditioning",
+              "text": "Telephone",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11846,7 +11854,7 @@
              },
              {
               "_id": "0900010",
-              "text": "Hairdryer",
+              "text": "Air conditioning",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11854,7 +11862,7 @@
              },
              {
               "_id": "0900011",
-              "text": "Iron and ironing board",
+              "text": "Hairdryer",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11862,7 +11870,7 @@
              },
              {
               "_id": "0900012",
-              "text": "Desk",
+              "text": "Iron and ironing board",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11870,7 +11878,7 @@
              },
              {
               "_id": "0900013",
-              "text": "Free toiletries",
+              "text": "Desk",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11878,7 +11886,7 @@
              },
              {
               "_id": "0900014",
-              "text": "Private bathroom",
+              "text": "Free toiletries",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11886,7 +11894,7 @@
              },
              {
               "_id": "0900015",
-              "text": "Bathrobe & slippers",
+              "text": "Two private bathrooms – shower/bath tub",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11894,7 +11902,7 @@
              },
              {
               "_id": "0900016",
-              "text": "Wake-up service",
+              "text": "Bathrobe & slippers",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11902,7 +11910,7 @@
              },
              {
               "_id": "0900017",
-              "text": "Sofa bed",
+              "text": "Wake-up service",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -11910,6 +11918,14 @@
              },
              {
               "_id": "0900018",
+              "text": "Sofa bed",
+              "selected_icon": {
+               "value": "",
+               "library": ""
+              }
+             },
+             {
+              "_id": "0900019",
               "text": "Free WiFi",
               "selected_icon": {
                "value": "",
@@ -11926,7 +11942,7 @@
        ]
       },
       {
-       "id": "090001d",
+       "id": "090001e",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -11936,7 +11952,7 @@
        },
        "elements": [
         {
-         "id": "090001c",
+         "id": "090001d",
          "elType": "widget",
          "widgetType": "image-gallery",
          "settings": {
@@ -11972,7 +11988,7 @@
        ]
       },
       {
-       "id": "0900034",
+       "id": "0900035",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -11982,7 +11998,7 @@
        },
        "elements": [
         {
-         "id": "090001e",
+         "id": "090001f",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -11993,7 +12009,7 @@
          "elements": []
         },
         {
-         "id": "0900033",
+         "id": "0900034",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -12003,7 +12019,7 @@
          },
          "elements": [
           {
-           "id": "0900022",
+           "id": "0900023",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12013,7 +12029,7 @@
            },
            "elements": [
             {
-             "id": "090001f",
+             "id": "0900020",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12027,7 +12043,7 @@
              "elements": []
             },
             {
-             "id": "0900020",
+             "id": "0900021",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12038,7 +12054,7 @@
              "elements": []
             },
             {
-             "id": "0900021",
+             "id": "0900022",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12055,7 +12071,7 @@
            ]
           },
           {
-           "id": "0900026",
+           "id": "0900027",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12065,7 +12081,7 @@
            },
            "elements": [
             {
-             "id": "0900023",
+             "id": "0900024",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12079,7 +12095,7 @@
              "elements": []
             },
             {
-             "id": "0900024",
+             "id": "0900025",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12090,7 +12106,7 @@
              "elements": []
             },
             {
-             "id": "0900025",
+             "id": "0900026",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12107,7 +12123,7 @@
            ]
           },
           {
-           "id": "090002a",
+           "id": "090002b",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12117,7 +12133,7 @@
            },
            "elements": [
             {
-             "id": "0900027",
+             "id": "0900028",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12131,7 +12147,7 @@
              "elements": []
             },
             {
-             "id": "0900028",
+             "id": "0900029",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12142,7 +12158,7 @@
              "elements": []
             },
             {
-             "id": "0900029",
+             "id": "090002a",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12159,7 +12175,7 @@
            ]
           },
           {
-           "id": "090002e",
+           "id": "090002f",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12169,7 +12185,7 @@
            },
            "elements": [
             {
-             "id": "090002b",
+             "id": "090002c",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12183,7 +12199,7 @@
              "elements": []
             },
             {
-             "id": "090002c",
+             "id": "090002d",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12194,7 +12210,7 @@
              "elements": []
             },
             {
-             "id": "090002d",
+             "id": "090002e",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12211,7 +12227,7 @@
            ]
           },
           {
-           "id": "0900032",
+           "id": "0900033",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12221,7 +12237,7 @@
            },
            "elements": [
             {
-             "id": "090002f",
+             "id": "0900030",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12235,7 +12251,7 @@
              "elements": []
             },
             {
-             "id": "0900030",
+             "id": "0900031",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12246,7 +12262,7 @@
              "elements": []
             },
             {
-             "id": "0900031",
+             "id": "0900032",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12267,7 +12283,7 @@
        ]
       },
       {
-       "id": "090003a",
+       "id": "090003b",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -12285,7 +12301,7 @@
        },
        "elements": [
         {
-         "id": "0900039",
+         "id": "090003a",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -12295,7 +12311,7 @@
          },
          "elements": [
           {
-           "id": "0900035",
+           "id": "0900036",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -12306,7 +12322,7 @@
            "elements": []
           },
           {
-           "id": "0900036",
+           "id": "0900037",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -12317,7 +12333,7 @@
            "elements": []
           },
           {
-           "id": "0900037",
+           "id": "0900038",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -12327,7 +12343,7 @@
            "elements": []
           },
           {
-           "id": "0900038",
+           "id": "0900039",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -12444,7 +12460,7 @@
        ]
       },
       {
-       "id": "098001a",
+       "id": "098001c",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -12476,7 +12492,7 @@
          ]
         },
         {
-         "id": "0980019",
+         "id": "098001b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -12497,7 +12513,7 @@
            "elements": []
           },
           {
-           "id": "0980018",
+           "id": "098001a",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
@@ -12569,7 +12585,7 @@
              },
              {
               "_id": "0980013",
-              "text": "Vlastita kupaonica – tuš/kada",
+              "text": "Besplatan toaletni pribor",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -12577,7 +12593,7 @@
              },
              {
               "_id": "0980014",
-              "text": "Ogrtač i papuče",
+              "text": "Dva vlastita kupatila – tuš/kada",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -12585,7 +12601,7 @@
              },
              {
               "_id": "0980015",
-              "text": "Usluga buđenja",
+              "text": "Ogrtač i papuče",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -12593,7 +12609,7 @@
              },
              {
               "_id": "0980016",
-              "text": "Kuhalo za vodu – kafa/čaj",
+              "text": "Usluga buđenja",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -12601,6 +12617,22 @@
              },
              {
               "_id": "0980017",
+              "text": "Kuhalo za vodu – kafa/čaj",
+              "selected_icon": {
+               "value": "",
+               "library": ""
+              }
+             },
+             {
+              "_id": "0980018",
+              "text": "Sofa na rasklapanje",
+              "selected_icon": {
+               "value": "",
+               "library": ""
+              }
+             },
+             {
+              "_id": "0980019",
               "text": "Besplatan WiFi",
               "selected_icon": {
                "value": "",
@@ -12617,7 +12649,7 @@
        ]
       },
       {
-       "id": "098001c",
+       "id": "098001e",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -12627,7 +12659,7 @@
        },
        "elements": [
         {
-         "id": "098001b",
+         "id": "098001d",
          "elType": "widget",
          "widgetType": "image-gallery",
          "settings": {
@@ -12663,7 +12695,7 @@
        ]
       },
       {
-       "id": "0980033",
+       "id": "0980035",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -12673,7 +12705,7 @@
        },
        "elements": [
         {
-         "id": "098001d",
+         "id": "098001f",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -12684,7 +12716,7 @@
          "elements": []
         },
         {
-         "id": "0980032",
+         "id": "0980034",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -12694,7 +12726,7 @@
          },
          "elements": [
           {
-           "id": "0980021",
+           "id": "0980023",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12704,7 +12736,7 @@
            },
            "elements": [
             {
-             "id": "098001e",
+             "id": "0980020",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12718,7 +12750,7 @@
              "elements": []
             },
             {
-             "id": "098001f",
+             "id": "0980021",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12729,7 +12761,7 @@
              "elements": []
             },
             {
-             "id": "0980020",
+             "id": "0980022",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12746,7 +12778,7 @@
            ]
           },
           {
-           "id": "0980025",
+           "id": "0980027",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12756,7 +12788,7 @@
            },
            "elements": [
             {
-             "id": "0980022",
+             "id": "0980024",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12770,7 +12802,7 @@
              "elements": []
             },
             {
-             "id": "0980023",
+             "id": "0980025",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12781,7 +12813,7 @@
              "elements": []
             },
             {
-             "id": "0980024",
+             "id": "0980026",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12798,7 +12830,7 @@
            ]
           },
           {
-           "id": "0980029",
+           "id": "098002b",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12808,7 +12840,7 @@
            },
            "elements": [
             {
-             "id": "0980026",
+             "id": "0980028",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12822,7 +12854,7 @@
              "elements": []
             },
             {
-             "id": "0980027",
+             "id": "0980029",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12833,7 +12865,7 @@
              "elements": []
             },
             {
-             "id": "0980028",
+             "id": "098002a",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12850,7 +12882,7 @@
            ]
           },
           {
-           "id": "098002d",
+           "id": "098002f",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12860,7 +12892,7 @@
            },
            "elements": [
             {
-             "id": "098002a",
+             "id": "098002c",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12874,7 +12906,7 @@
              "elements": []
             },
             {
-             "id": "098002b",
+             "id": "098002d",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12885,7 +12917,7 @@
              "elements": []
             },
             {
-             "id": "098002c",
+             "id": "098002e",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12902,7 +12934,7 @@
            ]
           },
           {
-           "id": "0980031",
+           "id": "0980033",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -12912,7 +12944,7 @@
            },
            "elements": [
             {
-             "id": "098002e",
+             "id": "0980030",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -12926,7 +12958,7 @@
              "elements": []
             },
             {
-             "id": "098002f",
+             "id": "0980031",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -12937,7 +12969,7 @@
              "elements": []
             },
             {
-             "id": "0980030",
+             "id": "0980032",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -12958,7 +12990,7 @@
        ]
       },
       {
-       "id": "0980039",
+       "id": "098003b",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -12976,7 +13008,7 @@
        },
        "elements": [
         {
-         "id": "0980038",
+         "id": "098003a",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -12986,7 +13018,7 @@
          },
          "elements": [
           {
-           "id": "0980034",
+           "id": "0980036",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -12997,7 +13029,7 @@
            "elements": []
           },
           {
-           "id": "0980035",
+           "id": "0980037",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -13008,7 +13040,7 @@
            "elements": []
           },
           {
-           "id": "0980036",
+           "id": "0980038",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -13018,7 +13050,7 @@
            "elements": []
           },
           {
-           "id": "0980037",
+           "id": "0980039",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -13850,7 +13882,7 @@
        ]
       },
       {
-       "id": "0a8001e",
+       "id": "0a8001d",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -13882,7 +13914,7 @@
          ]
         },
         {
-         "id": "0a8001d",
+         "id": "0a8001c",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -13903,7 +13935,7 @@
            "elements": []
           },
           {
-           "id": "0a8001c",
+           "id": "0a8001b",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
@@ -13919,14 +13951,6 @@
              },
              {
               "_id": "0a8000c",
-              "text": "Kada/tuš",
-              "selected_icon": {
-               "value": "",
-               "library": ""
-              }
-             },
-             {
-              "_id": "0a8000d",
               "text": "Sef",
               "selected_icon": {
                "value": "",
@@ -13934,7 +13958,7 @@
               }
              },
              {
-              "_id": "0a8000e",
+              "_id": "0a8000d",
               "text": "TV ravnog ekrana",
               "selected_icon": {
                "value": "",
@@ -13942,7 +13966,7 @@
               }
              },
              {
-              "_id": "0a8000f",
+              "_id": "0a8000e",
               "text": "Kablovski kanali",
               "selected_icon": {
                "value": "",
@@ -13950,7 +13974,7 @@
               }
              },
              {
-              "_id": "0a80010",
+              "_id": "0a8000f",
               "text": "Klima uređaj – grijanje/hlađenje",
               "selected_icon": {
                "value": "",
@@ -13958,7 +13982,7 @@
               }
              },
              {
-              "_id": "0a80011",
+              "_id": "0a80010",
               "text": "Sušilo za kosu",
               "selected_icon": {
                "value": "",
@@ -13966,7 +13990,7 @@
               }
              },
              {
-              "_id": "0a80012",
+              "_id": "0a80011",
               "text": "Pegla i daska za peglanje",
               "selected_icon": {
                "value": "",
@@ -13974,7 +13998,7 @@
               }
              },
              {
-              "_id": "0a80013",
+              "_id": "0a80012",
               "text": "Ogrtač i papuče",
               "selected_icon": {
                "value": "",
@@ -13982,7 +14006,7 @@
               }
              },
              {
-              "_id": "0a80014",
+              "_id": "0a80013",
               "text": "Radni stol",
               "selected_icon": {
                "value": "",
@@ -13990,7 +14014,7 @@
               }
              },
              {
-              "_id": "0a80015",
+              "_id": "0a80014",
               "text": "Prostor za sjedenje",
               "selected_icon": {
                "value": "",
@@ -13998,7 +14022,7 @@
               }
              },
              {
-              "_id": "0a80016",
+              "_id": "0a80015",
               "text": "Besplatan toaletni pribor",
               "selected_icon": {
                "value": "",
@@ -14006,7 +14030,7 @@
               }
              },
              {
-              "_id": "0a80017",
+              "_id": "0a80016",
               "text": "Vlastita kupaonica – tuš/kada",
               "selected_icon": {
                "value": "",
@@ -14014,15 +14038,15 @@
               }
              },
              {
-              "_id": "0a80018",
-              "text": "Visoki queen/king size krevet",
+              "_id": "0a80017",
+              "text": "Visoki queen/king size krevet (preko 2 m)",
               "selected_icon": {
                "value": "",
                "library": ""
               }
              },
              {
-              "_id": "0a80019",
+              "_id": "0a80018",
               "text": "Usluga buđenja",
               "selected_icon": {
                "value": "",
@@ -14030,7 +14054,7 @@
               }
              },
              {
-              "_id": "0a8001a",
+              "_id": "0a80019",
               "text": "Sofa/kauč na rasklapanje",
               "selected_icon": {
                "value": "",
@@ -14038,7 +14062,7 @@
               }
              },
              {
-              "_id": "0a8001b",
+              "_id": "0a8001a",
               "text": "Besplatan WiFi",
               "selected_icon": {
                "value": "",
@@ -14055,7 +14079,7 @@
        ]
       },
       {
-       "id": "0a80020",
+       "id": "0a8001f",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -14065,7 +14089,7 @@
        },
        "elements": [
         {
-         "id": "0a8001f",
+         "id": "0a8001e",
          "elType": "widget",
          "widgetType": "image-gallery",
          "settings": {
@@ -14093,7 +14117,7 @@
        ]
       },
       {
-       "id": "0a80037",
+       "id": "0a80036",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -14103,7 +14127,7 @@
        },
        "elements": [
         {
-         "id": "0a80021",
+         "id": "0a80020",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -14114,7 +14138,7 @@
          "elements": []
         },
         {
-         "id": "0a80036",
+         "id": "0a80035",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -14124,7 +14148,7 @@
          },
          "elements": [
           {
-           "id": "0a80025",
+           "id": "0a80024",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -14134,7 +14158,7 @@
            },
            "elements": [
             {
-             "id": "0a80022",
+             "id": "0a80021",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -14148,7 +14172,7 @@
              "elements": []
             },
             {
-             "id": "0a80023",
+             "id": "0a80022",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -14159,7 +14183,7 @@
              "elements": []
             },
             {
-             "id": "0a80024",
+             "id": "0a80023",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -14176,7 +14200,7 @@
            ]
           },
           {
-           "id": "0a80029",
+           "id": "0a80028",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -14186,7 +14210,7 @@
            },
            "elements": [
             {
-             "id": "0a80026",
+             "id": "0a80025",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -14200,7 +14224,7 @@
              "elements": []
             },
             {
-             "id": "0a80027",
+             "id": "0a80026",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -14211,7 +14235,7 @@
              "elements": []
             },
             {
-             "id": "0a80028",
+             "id": "0a80027",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -14228,7 +14252,7 @@
            ]
           },
           {
-           "id": "0a8002d",
+           "id": "0a8002c",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -14238,7 +14262,7 @@
            },
            "elements": [
             {
-             "id": "0a8002a",
+             "id": "0a80029",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -14252,7 +14276,7 @@
              "elements": []
             },
             {
-             "id": "0a8002b",
+             "id": "0a8002a",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -14263,7 +14287,7 @@
              "elements": []
             },
             {
-             "id": "0a8002c",
+             "id": "0a8002b",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -14280,7 +14304,7 @@
            ]
           },
           {
-           "id": "0a80031",
+           "id": "0a80030",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -14290,7 +14314,7 @@
            },
            "elements": [
             {
-             "id": "0a8002e",
+             "id": "0a8002d",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -14304,7 +14328,7 @@
              "elements": []
             },
             {
-             "id": "0a8002f",
+             "id": "0a8002e",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -14315,7 +14339,7 @@
              "elements": []
             },
             {
-             "id": "0a80030",
+             "id": "0a8002f",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -14332,7 +14356,7 @@
            ]
           },
           {
-           "id": "0a80035",
+           "id": "0a80034",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -14342,7 +14366,7 @@
            },
            "elements": [
             {
-             "id": "0a80032",
+             "id": "0a80031",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -14356,7 +14380,7 @@
              "elements": []
             },
             {
-             "id": "0a80033",
+             "id": "0a80032",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -14367,7 +14391,7 @@
              "elements": []
             },
             {
-             "id": "0a80034",
+             "id": "0a80033",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -14388,7 +14412,7 @@
        ]
       },
       {
-       "id": "0a8003d",
+       "id": "0a8003c",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -14406,7 +14430,7 @@
        },
        "elements": [
         {
-         "id": "0a8003c",
+         "id": "0a8003b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -14416,7 +14440,7 @@
          },
          "elements": [
           {
-           "id": "0a80038",
+           "id": "0a80037",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -14427,7 +14451,7 @@
            "elements": []
           },
           {
-           "id": "0a80039",
+           "id": "0a80038",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -14438,7 +14462,7 @@
            "elements": []
           },
           {
-           "id": "0a8003a",
+           "id": "0a80039",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -14448,7 +14472,7 @@
            "elements": []
           },
           {
-           "id": "0a8003b",
+           "id": "0a8003a",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -14573,7 +14597,7 @@
        ]
       },
       {
-       "id": "0b0001e",
+       "id": "0b0001f",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -14605,7 +14629,7 @@
          ]
         },
         {
-         "id": "0b0001d",
+         "id": "0b0001e",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -14626,7 +14650,7 @@
            "elements": []
           },
           {
-           "id": "0b0001c",
+           "id": "0b0001d",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
@@ -14658,7 +14682,7 @@
              },
              {
               "_id": "0b0000e",
-              "text": "Air conditioning",
+              "text": "Cable channels",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14666,7 +14690,7 @@
              },
              {
               "_id": "0b0000f",
-              "text": "Safety deposit box",
+              "text": "Air conditioning",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14674,7 +14698,7 @@
              },
              {
               "_id": "0b00010",
-              "text": "Hairdryer",
+              "text": "Safety deposit box",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14682,7 +14706,7 @@
              },
              {
               "_id": "0b00011",
-              "text": "Free toiletries",
+              "text": "Hairdryer",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14690,7 +14714,7 @@
              },
              {
               "_id": "0b00012",
-              "text": "Iron and ironing board",
+              "text": "Free toiletries",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14698,7 +14722,7 @@
              },
              {
               "_id": "0b00013",
-              "text": "Bathrobe and slippers",
+              "text": "Iron and ironing board",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14706,7 +14730,7 @@
              },
              {
               "_id": "0b00014",
-              "text": "Writing desk",
+              "text": "Bathrobe and slippers",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14714,7 +14738,7 @@
              },
              {
               "_id": "0b00015",
-              "text": "Private bathroom with bathtub",
+              "text": "Writing desk",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14722,7 +14746,7 @@
              },
              {
               "_id": "0b00016",
-              "text": "Sofa – open couch (2 persons)",
+              "text": "Private bathroom with bathtub",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14730,7 +14754,7 @@
              },
              {
               "_id": "0b00017",
-              "text": "Wake-up service",
+              "text": "Sofa – open couch (2 persons)",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14738,7 +14762,7 @@
              },
              {
               "_id": "0b00018",
-              "text": "Electric kettle and coffee machine",
+              "text": "Wake-up service",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14746,7 +14770,7 @@
              },
              {
               "_id": "0b00019",
-              "text": "Wardrobe – 2 closets",
+              "text": "Electric kettle and coffee machine",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14754,7 +14778,7 @@
              },
              {
               "_id": "0b0001a",
-              "text": "Terrace",
+              "text": "Wardrobe – 2 closets",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -14762,6 +14786,14 @@
              },
              {
               "_id": "0b0001b",
+              "text": "Terrace",
+              "selected_icon": {
+               "value": "",
+               "library": ""
+              }
+             },
+             {
+              "_id": "0b0001c",
               "text": "Free WiFi",
               "selected_icon": {
                "value": "",
@@ -14778,7 +14810,7 @@
        ]
       },
       {
-       "id": "0b00020",
+       "id": "0b00021",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -14788,7 +14820,7 @@
        },
        "elements": [
         {
-         "id": "0b0001f",
+         "id": "0b00020",
          "elType": "widget",
          "widgetType": "image-gallery",
          "settings": {
@@ -14828,7 +14860,7 @@
        ]
       },
       {
-       "id": "0b00037",
+       "id": "0b00038",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -14838,7 +14870,7 @@
        },
        "elements": [
         {
-         "id": "0b00021",
+         "id": "0b00022",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -14849,7 +14881,7 @@
          "elements": []
         },
         {
-         "id": "0b00036",
+         "id": "0b00037",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -14859,7 +14891,7 @@
          },
          "elements": [
           {
-           "id": "0b00025",
+           "id": "0b00026",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -14869,7 +14901,7 @@
            },
            "elements": [
             {
-             "id": "0b00022",
+             "id": "0b00023",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -14883,7 +14915,7 @@
              "elements": []
             },
             {
-             "id": "0b00023",
+             "id": "0b00024",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -14894,7 +14926,7 @@
              "elements": []
             },
             {
-             "id": "0b00024",
+             "id": "0b00025",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -14911,7 +14943,7 @@
            ]
           },
           {
-           "id": "0b00029",
+           "id": "0b0002a",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -14921,7 +14953,7 @@
            },
            "elements": [
             {
-             "id": "0b00026",
+             "id": "0b00027",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -14935,7 +14967,7 @@
              "elements": []
             },
             {
-             "id": "0b00027",
+             "id": "0b00028",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -14946,7 +14978,7 @@
              "elements": []
             },
             {
-             "id": "0b00028",
+             "id": "0b00029",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -14963,7 +14995,7 @@
            ]
           },
           {
-           "id": "0b0002d",
+           "id": "0b0002e",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -14973,7 +15005,7 @@
            },
            "elements": [
             {
-             "id": "0b0002a",
+             "id": "0b0002b",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -14987,7 +15019,7 @@
              "elements": []
             },
             {
-             "id": "0b0002b",
+             "id": "0b0002c",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -14998,7 +15030,7 @@
              "elements": []
             },
             {
-             "id": "0b0002c",
+             "id": "0b0002d",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -15015,7 +15047,7 @@
            ]
           },
           {
-           "id": "0b00031",
+           "id": "0b00032",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -15025,7 +15057,7 @@
            },
            "elements": [
             {
-             "id": "0b0002e",
+             "id": "0b0002f",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -15039,7 +15071,7 @@
              "elements": []
             },
             {
-             "id": "0b0002f",
+             "id": "0b00030",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -15050,7 +15082,7 @@
              "elements": []
             },
             {
-             "id": "0b00030",
+             "id": "0b00031",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -15067,7 +15099,7 @@
            ]
           },
           {
-           "id": "0b00035",
+           "id": "0b00036",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -15077,7 +15109,7 @@
            },
            "elements": [
             {
-             "id": "0b00032",
+             "id": "0b00033",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -15091,7 +15123,7 @@
              "elements": []
             },
             {
-             "id": "0b00033",
+             "id": "0b00034",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -15102,7 +15134,7 @@
              "elements": []
             },
             {
-             "id": "0b00034",
+             "id": "0b00035",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -15123,7 +15155,7 @@
        ]
       },
       {
-       "id": "0b0003d",
+       "id": "0b0003e",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -15141,7 +15173,7 @@
        },
        "elements": [
         {
-         "id": "0b0003c",
+         "id": "0b0003d",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -15151,7 +15183,7 @@
          },
          "elements": [
           {
-           "id": "0b00038",
+           "id": "0b00039",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -15162,7 +15194,7 @@
            "elements": []
           },
           {
-           "id": "0b00039",
+           "id": "0b0003a",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -15173,7 +15205,7 @@
            "elements": []
           },
           {
-           "id": "0b0003a",
+           "id": "0b0003b",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -15183,7 +15215,7 @@
            "elements": []
           },
           {
-           "id": "0b0003b",
+           "id": "0b0003c",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -15300,7 +15332,7 @@
        ]
       },
       {
-       "id": "0b8001f",
+       "id": "0b80020",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -15332,7 +15364,7 @@
          ]
         },
         {
-         "id": "0b8001e",
+         "id": "0b8001f",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -15353,7 +15385,7 @@
            "elements": []
           },
           {
-           "id": "0b8001d",
+           "id": "0b8001e",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
@@ -15425,7 +15457,7 @@
              },
              {
               "_id": "0b80013",
-              "text": "Pegla i daska za peglanje",
+              "text": "Besplatan toaletni pribor",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15433,7 +15465,7 @@
              },
              {
               "_id": "0b80014",
-              "text": "Radni stol",
+              "text": "Pegla i daska za peglanje",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15441,7 +15473,7 @@
              },
              {
               "_id": "0b80015",
-              "text": "Kauč/sofa (za 2 osobe)",
+              "text": "Radni stol",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15449,7 +15481,7 @@
              },
              {
               "_id": "0b80016",
-              "text": "Vlastita kupaonica – kada",
+              "text": "Kauč/sofa (za 2 osobe)",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15457,7 +15489,7 @@
              },
              {
               "_id": "0b80017",
-              "text": "Terasa",
+              "text": "Vlastita kupaonica – kada",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15465,7 +15497,7 @@
              },
              {
               "_id": "0b80018",
-              "text": "Ogrtač i papuče",
+              "text": "Terasa",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15473,7 +15505,7 @@
              },
              {
               "_id": "0b80019",
-              "text": "Usluga buđenja",
+              "text": "Ogrtač i papuče",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15481,7 +15513,7 @@
              },
              {
               "_id": "0b8001a",
-              "text": "Kuhalo za vodu – kafa/čaj",
+              "text": "Usluga buđenja",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15489,7 +15521,7 @@
              },
              {
               "_id": "0b8001b",
-              "text": "Ormar",
+              "text": "Kuhalo za vodu – kafa/čaj",
               "selected_icon": {
                "value": "",
                "library": ""
@@ -15497,6 +15529,14 @@
              },
              {
               "_id": "0b8001c",
+              "text": "Garderoba – 2 ormara",
+              "selected_icon": {
+               "value": "",
+               "library": ""
+              }
+             },
+             {
+              "_id": "0b8001d",
               "text": "Besplatan WiFi",
               "selected_icon": {
                "value": "",
@@ -15513,7 +15553,7 @@
        ]
       },
       {
-       "id": "0b80021",
+       "id": "0b80022",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -15523,7 +15563,7 @@
        },
        "elements": [
         {
-         "id": "0b80020",
+         "id": "0b80021",
          "elType": "widget",
          "widgetType": "image-gallery",
          "settings": {
@@ -15563,7 +15603,7 @@
        ]
       },
       {
-       "id": "0b80038",
+       "id": "0b80039",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -15573,7 +15613,7 @@
        },
        "elements": [
         {
-         "id": "0b80022",
+         "id": "0b80023",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -15584,7 +15624,7 @@
          "elements": []
         },
         {
-         "id": "0b80037",
+         "id": "0b80038",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -15594,7 +15634,7 @@
          },
          "elements": [
           {
-           "id": "0b80026",
+           "id": "0b80027",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -15604,7 +15644,7 @@
            },
            "elements": [
             {
-             "id": "0b80023",
+             "id": "0b80024",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -15618,7 +15658,7 @@
              "elements": []
             },
             {
-             "id": "0b80024",
+             "id": "0b80025",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -15629,7 +15669,7 @@
              "elements": []
             },
             {
-             "id": "0b80025",
+             "id": "0b80026",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -15646,7 +15686,7 @@
            ]
           },
           {
-           "id": "0b8002a",
+           "id": "0b8002b",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -15656,7 +15696,7 @@
            },
            "elements": [
             {
-             "id": "0b80027",
+             "id": "0b80028",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -15670,7 +15710,7 @@
              "elements": []
             },
             {
-             "id": "0b80028",
+             "id": "0b80029",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -15681,7 +15721,7 @@
              "elements": []
             },
             {
-             "id": "0b80029",
+             "id": "0b8002a",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -15698,7 +15738,7 @@
            ]
           },
           {
-           "id": "0b8002e",
+           "id": "0b8002f",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -15708,7 +15748,7 @@
            },
            "elements": [
             {
-             "id": "0b8002b",
+             "id": "0b8002c",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -15722,7 +15762,7 @@
              "elements": []
             },
             {
-             "id": "0b8002c",
+             "id": "0b8002d",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -15733,7 +15773,7 @@
              "elements": []
             },
             {
-             "id": "0b8002d",
+             "id": "0b8002e",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -15750,7 +15790,7 @@
            ]
           },
           {
-           "id": "0b80032",
+           "id": "0b80033",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -15760,7 +15800,7 @@
            },
            "elements": [
             {
-             "id": "0b8002f",
+             "id": "0b80030",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -15774,7 +15814,7 @@
              "elements": []
             },
             {
-             "id": "0b80030",
+             "id": "0b80031",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -15785,7 +15825,7 @@
              "elements": []
             },
             {
-             "id": "0b80031",
+             "id": "0b80032",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -15802,7 +15842,7 @@
            ]
           },
           {
-           "id": "0b80036",
+           "id": "0b80037",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -15812,7 +15852,7 @@
            },
            "elements": [
             {
-             "id": "0b80033",
+             "id": "0b80034",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -15826,7 +15866,7 @@
              "elements": []
             },
             {
-             "id": "0b80034",
+             "id": "0b80035",
              "elType": "widget",
              "widgetType": "heading",
              "settings": {
@@ -15837,7 +15877,7 @@
              "elements": []
             },
             {
-             "id": "0b80035",
+             "id": "0b80036",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -15858,7 +15898,7 @@
        ]
       },
       {
-       "id": "0b8003e",
+       "id": "0b8003f",
        "elType": "container",
        "isInner": false,
        "settings": {
@@ -15876,7 +15916,7 @@
        },
        "elements": [
         {
-         "id": "0b8003d",
+         "id": "0b8003e",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -15886,7 +15926,7 @@
          },
          "elements": [
           {
-           "id": "0b80039",
+           "id": "0b8003a",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -15897,7 +15937,7 @@
            "elements": []
           },
           {
-           "id": "0b8003a",
+           "id": "0b8003b",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -15908,7 +15948,7 @@
            "elements": []
           },
           {
-           "id": "0b8003b",
+           "id": "0b8003c",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -15918,7 +15958,7 @@
            "elements": []
           },
           {
-           "id": "0b8003c",
+           "id": "0b8003d",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -18707,7 +18747,7 @@
          "elType": "widget",
          "widgetType": "text-editor",
          "settings": {
-          "editor": "<p><strong>Who we are.</strong> Hotel Central Sarajevo, Ćumurija 8, 71000 Sarajevo, Bosnia and Herzegovina. E-mail: info@hotelcentral.ba, telephone +387 33 561 800.</p><p><strong>What this website collects.</strong> The website has no contact form and no user accounts for guests. When you write to us by e-mail or call us, we use your details only to answer you and to handle your booking.</p><p><strong>Bookings.</strong> Room bookings are made in the secure booking system of our provider eZee (letsbook.me), and spa bookings in Lime Booking. Their own privacy terms apply to the data you enter there.</p><p><strong>Embedded content.</strong> The map on our pages is provided by Google Maps; Google may set cookies when the map loads. Links to Facebook and Instagram open those services.</p><p><strong>Your rights.</strong> You can ask us which personal data we hold about you, and ask us to correct or delete it, by writing to info@hotelcentral.ba.</p>",
+          "editor": "<p><strong>Who we are.</strong> Hotel Central Sarajevo, Ćumurija 8, 71000 Sarajevo, Bosnia and Herzegovina. E-mail: info@hotelcentral.ba, telephone +387 33 561 800.</p><p><strong>What this website collects.</strong> The website has no user accounts for guests, and the Contact page has no form: there you can call us or write to us by e-mail. The only form on the website is the enquiry form on the Meetings & Events page. When you write to us by e-mail or call us, we use your details only to answer you and to handle your booking.</p><p><strong>Meetings & Events enquiry form.</strong> The form asks for your name and e-mail address (required), and optionally your telephone number, the type of event, the preferred date, the number of guests, the room set-up, extra services and a note. You must also tick a box to confirm your consent. When you send the form, the details are passed by our website to an e-mail delivery service (Resend), which delivers them as an e-mail to the hotel at info@hotelcentral.ba. The website does not keep your enquiry in a database. We use the details only to answer your enquiry and prepare a proposal. To prevent misuse, the form contains a hidden field for automated programs, and the website limits how many times it can be sent from one internet address in a short period.</p><p><strong>Bookings.</strong> Room bookings are made in the secure booking system of our provider eZee (letsbook.me), and spa bookings in Lime Booking. Their own privacy terms apply to the data you enter there.</p><p><strong>Embedded content.</strong> The map on our pages is provided by Google Maps; Google may set cookies when the map loads. Links to Facebook and Instagram open those services.</p><p><strong>Your rights.</strong> You can ask us which personal data we hold about you, and ask us to correct or delete it, by writing to info@hotelcentral.ba.</p>",
           "_css_classes": "hc-body hc-body--lg"
          },
          "elements": []
@@ -18747,7 +18787,7 @@
          "elType": "widget",
          "widgetType": "text-editor",
          "settings": {
-          "editor": "<p><strong>Ko smo mi.</strong> Hotel Central Sarajevo, Ćumurija 8, 71000 Sarajevo, Bosna i Hercegovina. E-mail: info@hotelcentral.ba, telefon +387 33 561 800.</p><p><strong>Šta ova stranica prikuplja.</strong> Stranica nema kontakt formu niti korisničke račune za goste. Kada nam pišete ili nas pozovete, vaše podatke koristimo samo da vam odgovorimo i obradimo rezervaciju.</p><p><strong>Rezervacije.</strong> Sobe se rezervišu u sigurnom sistemu našeg partnera eZee (letsbook.me), a spa tretmani u sistemu Lime Booking. Za podatke koje tamo unosite važe njihovi uslovi privatnosti.</p><p><strong>Ugrađeni sadržaj.</strong> Mapu na našim stranicama prikazuje Google Maps; Google može postaviti kolačiće kada se mapa učita. Linkovi na Facebook i Instagram otvaraju te servise.</p><p><strong>Vaša prava.</strong> Možete tražiti informaciju koje vaše lične podatke imamo te njihovu ispravku ili brisanje, pišući na info@hotelcentral.ba.</p>",
+          "editor": "<p><strong>Ko smo mi.</strong> Hotel Central Sarajevo, Ćumurija 8, 71000 Sarajevo, Bosna i Hercegovina. E-mail: info@hotelcentral.ba, telefon +387 33 561 800.</p><p><strong>Šta ova stranica prikuplja.</strong> Stranica nema korisničke račune za goste, a stranica Kontakt nema formu: tamo nas možete pozvati ili nam pisati e-mailom. Jedina forma na stranici je forma za upit na stranici Sastanci i događaji. Kada nam pišete e-mailom ili nas pozovete, vaše podatke koristimo samo da vam odgovorimo i obradimo rezervaciju.</p><p><strong>Forma za upit (Sastanci i događaji).</strong> Forma traži vaše ime i adresu e-pošte (obavezno), a po želji broj telefona, vrstu događaja, željeni datum, broj gostiju, postavku sale, dodatne usluge i napomenu. Morate i označiti polje kojim potvrđujete saglasnost. Kada pošaljete formu, naša stranica prosljeđuje podatke servisu za slanje e-pošte (Resend), koji ih kao e-mail dostavlja hotelu na adresu info@hotelcentral.ba. Stranica ne pohranjuje vaš upit u bazu podataka. Podatke koristimo samo da odgovorimo na vaš upit i pripremimo ponudu. Radi zaštite od zloupotrebe, forma sadrži skriveno polje za automatske programe, a stranica ograničava koliko puta se forma može poslati s jedne internet adrese u kratkom periodu.</p><p><strong>Rezervacije.</strong> Sobe se rezervišu u sigurnom sistemu našeg partnera eZee (letsbook.me), a spa tretmani u sistemu Lime Booking. Za podatke koje tamo unosite važe njihovi uslovi privatnosti.</p><p><strong>Ugrađeni sadržaj.</strong> Mapu na našim stranicama prikazuje Google Maps; Google može postaviti kolačiće kada se mapa učita. Linkovi na Facebook i Instagram otvaraju te servise.</p><p><strong>Vaša prava.</strong> Možete tražiti informaciju koje vaše lične podatke imamo te njihovu ispravku ili brisanje, pišući na info@hotelcentral.ba.</p>",
           "_css_classes": "hc-body hc-body--lg"
          },
          "elements": []
@@ -30021,7 +30061,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Pool & spa zona",
+            "title": "Bazen i spa zona",
             "header_size": "p",
             "_css_classes": "cfc-eyebrow"
            },

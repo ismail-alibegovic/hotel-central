@@ -61,7 +61,7 @@ Data is separated from presentation: every string and fact lives in `src/content
 The hotel uses eZee / ipms247 (hotel id `hotelcentralsarajevo`).
 
 - **Book now** links go to `https://live.ipms247.com/booking/book-rooms-hotelcentralsarajevo` (the target of the hotel's own menu).
-- **The hero booking bar** posts (new tab) to that URL with exactly the fields of the hotel's official widget (`resui_resbookingbox.js` on /book-now/): `eZ_chkin`, `eZ_chkout` (dd-mm-yyyy), `eZ_Nights`, `eZ_adult`, `eZ_child`, `eZ_room`, `calformat=dd-mm-yy`, `hidBodyLanguage`. Without dates it opens the calendar instead of submitting. Note: the hotel's live widget has the adults/children/rooms selectors switched off, so whether eZee applies those three values should be confirmed with one test search on the live engine.
+- **The hero booking bar** opens `https://letsbook.me/booking/hotelcentralsarajevo?checkin=YYYY-MM-DD&checkout=YYYY-MM-DD&adults=N&children=N` in a new tab (`src/lib/booking.ts`, unit-tested in `tests/int/booking-url.int.spec.ts`). These are the only guest/date parameters the engine's own URL parser reads (checked in its client code, 2026-12-08; it also reads `childAges`, `roomtype`, `rateplan`, `raterule`). **There is no parameter for the number of rooms** (the old `live.ipms247.com` form POST was redirected with a `rooms=` the engine ignores), so the widget has no rooms selector: the number of rooms is chosen in the booking system. Without dates the bar opens the calendar instead.
 - **Room pages / carousel** use the room-specific `roomwisedata.php?hid=…&roomtypeunkid=…` links copied from each room page.
 
 ## Contact form
@@ -70,13 +70,13 @@ The hotel uses eZee / ipms247 (hotel id `hotelcentralsarajevo`).
 
 ## Content provenance & open items
 
-All copy, room sizes, amenities, facilities, capacities, transport info and contact details come from hotelcentral.ba (EN and BS, retrieved 2026-10-14). Nothing was invented: no prices, ratings, testimonials, menus, opening hours or walking distances.
+All copy, room sizes, amenities, facilities, capacities, transport info and contact details come from hotelcentral.ba (EN and BS, retrieved 2026-10-14). Nothing was invented: no prices, ratings, testimonials, menus, opening hours or walking distances. Room sizes follow the hotel's live booking system (Standard Twin/Double 25 m², Superior Double 28 m²; the hotelcentral.ba pages still say 26 m² for both) and come from `sizeM2` in `src/content/rooms.ts` only.
 
 To resolve with the hotel:
 1. **Image resolution** — most room photos are 890–1200 px wide and restaurant photos 570 px; they look soft in full-bleed heroes on large/retina screens. Higher-resolution originals are needed (and ideally new shoots).
 2. **Missing photography** — no gym photography (the site's only fitness image looks like stock, so it is not used) and no authentic Sarajevo city imagery; the location section uses the hotel façade and the map instead.
 3. **Taxi price discrepancy** — EN page says ~15 € / 30 KM from the airport; BS page says ~18 € / 35 KM (and 15 € / 30 KM to the airport). Each language currently shows its own source.
-4. **Booking guests/rooms parameters** — confirm with a test search (see above).
+4. **Booking room count** — letsbook.me has no URL parameter for it (see above); if eZee adds one, `bookingSearchUrl` is the single place to extend.
 5. **Presidential suite** source slug is `presidental-suite`; the new site uses `presidential-suite`. Add a redirect at launch if the old URLs are kept.
 
 ## Quality gates, CMS and operations

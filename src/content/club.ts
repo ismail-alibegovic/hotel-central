@@ -191,7 +191,7 @@ const copy = {
       ],
     },
     pool: {
-      eyebrow: "Pool & spa zona",
+      eyebrow: "Bazen i spa zona",
       title: "Poslije treninga, ili umjesto njega",
       body: "Plivajte u grijanom bazenu od 25 metara s hidromasažnim mlazovima, a zatim se prepustite sauni, parnom kupatilu i bazenu za hlađenje. Tretmani su odmah do, u Central Day Spa.",
       zones: [

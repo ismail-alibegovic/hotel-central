@@ -11,8 +11,10 @@
  */
 const OFFICIAL = "https://www.hotelcentral.ba";
 
-const configured = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
 const vercelEnv = process.env.VERCEL_ENV; // "production" | "preview" | "development" (Vercel only)
+// A Vercel preview never takes the official domain, even if the variable is set for every environment: its canonical,
+// hreflang, sitemap and robots then use the preview's own origin and stay noindex.
+const configured = vercelEnv === "preview" ? undefined : process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
 const vercelHost =
   vercelEnv === "production"
     ? (process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL)
@@ -20,4 +22,4 @@ const vercelHost =
 
 export const siteUrl = configured ?? (vercelEnv && vercelHost ? `https://${vercelHost}` : OFFICIAL);
 
-export const indexable = Boolean(configured) && vercelEnv !== "preview";
+export const indexable = Boolean(configured);
