@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { clientCopy } from "@/content/clientCopy";
 import type { Dictionary } from "@/content/dictionary";
 import { validateContact, type ContactErrors } from "@/lib/contact";
-import type { Locale } from "@/lib/i18n";
+import { href, type Locale } from "@/lib/i18n";
 import { Arrow } from "./ui";
 
 type Status = "idle" | "sending" | "sent" | "unavailable" | "error";
@@ -157,7 +158,13 @@ export function EventEnquiry({ locale, dict }: { locale: Locale; dict: Dictionar
           <div className="sm:col-span-2">
             <label className="flex cursor-pointer items-start gap-3 text-[12px] leading-[1.5]">
               <input name="consent" type="checkbox" className="mt-[3px] h-3.5 w-3.5 accent-[var(--deep)]" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? "ee-err-consent" : undefined} />
-              <span>{c.consent}</span>
+              <span>
+                {f.consent}{" "}
+                <Link href={href(locale, "/privacy-policy")} target="_blank" rel="noopener" className="link-line">
+                  {f.privacy}
+                </Link>
+                .
+              </span>
             </label>
             {err("consent")}
           </div>

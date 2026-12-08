@@ -21,6 +21,14 @@ export type Room = {
   images: RoomImage[];
 };
 
+/**
+ * Single source for room sizes: every size shown anywhere (carousel, room list, room pages, other-room
+ * cards, metadata) is derived from `sizeM2`. Sizes follow the hotel's live booking system (checked 2026-12-08):
+ * Single 15, Standard Twin/Double 25, Superior Double 28, Family 50, Junior Suite 37, Presidential 53 m².
+ */
+const sizeLabel = (m2: number, kind: "room" | "apartment" = "room"): Localized =>
+  kind === "room" ? { en: `Room size ${m2} m²`, bs: `Veličina sobe ${m2} m²` } : { en: `Apartment size ${m2} m²`, bs: `Veličina apartmana ${m2} m²` };
+
 const img = (src: string, en: string, bs: string, position?: string): RoomImage => ({
   src: `/images/${src}`,
   alt: { en, bs },
@@ -36,7 +44,7 @@ export const rooms: Room[] = [
     slug: "single-room",
     roomTypeId: "1801900000000000003",
     sizeM2: 15,
-    sizeLabel: { en: "Room size 15 m²", bs: "Veličina sobe 15 m²" },
+    sizeLabel: sizeLabel(15),
     name: { en: "Single Room", bs: "Jednokrevetna soba" },
     titleLines: { en: ["Single", "Room"], bs: ["Jednokrevetna", "soba"] },
     feature: { en: "High large bed", bs: "Visoki krevet" },
@@ -60,7 +68,7 @@ export const rooms: Room[] = [
     },
     amenities: {
       en: ["Safety deposit box", "Tea/coffee maker", "TV flat screen", "Cable channels", "Air conditioning", "Hairdryer", "Iron & ironing board", "Bathrobe and slippers", "Desk and chair", "Free toiletries", "Private bathroom with shower/tub", "Wake-up service", "Free WiFi"],
-      bs: ["Sef", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Ogrtač i papuče", "Radni stol", "Besplatan toaletni pribor", "Vlastita kupaonica – tuš/kada", "Usluga buđenja", "Kuhalo za vodu – kafa/čaj", "Besplatan WiFi"],
+      bs: ["Sef", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Ogrtač i papuče", "Radni stol i stolica", "Besplatan toaletni pribor", "Vlastita kupaonica – tuš/kada", "Usluga buđenja", "Kuhalo za vodu – kafa/čaj", "Besplatan WiFi"],
     },
     images: [
       img("single-room.jpg", "Single room with a high bed and textured headboard", "Jednokrevetna soba sa visokim krevetom", "50% 60%"),
@@ -70,8 +78,8 @@ export const rooms: Room[] = [
   {
     slug: "standard-twin-double",
     roomTypeId: "1801900000000000009",
-    sizeM2: 26,
-    sizeLabel: { en: "Room size 26 m²", bs: "Veličina sobe 26 m²" },
+    sizeM2: 25,
+    sizeLabel: sizeLabel(25),
     name: { en: "Standard Twin/Double", bs: "Standardna dvokrevetna soba" },
     titleLines: { en: ["Standard", "Twin/Double"], bs: ["Standardna", "dvokrevetna"] },
     feature: { en: "Seating area", bs: "Prostor za sjedenje" },
@@ -94,7 +102,7 @@ export const rooms: Room[] = [
       bs: ["Prostor za sjedenje", "TV ravnog ekrana", "Kuhalo za kafu/čaj", "Sef", "Prostrana kupaonica", "Besplatan WiFi"],
     },
     amenities: {
-      en: ["Tea/Coffee maker", "Safety deposit box", "LCD flat screen TV", "Cable channels", "Air conditioning", "Hairdryer", "Iron", "Bathrobe & slippers", "Desk", "Seating area", "Free toiletries", "Private bathroom – shower/bath tub", "Wake-up service", "Free WiFi"],
+      en: ["Tea/Coffee maker", "Safety deposit box", "LCD flat screen TV", "Cable channels", "Air conditioning", "Hairdryer", "Iron and ironing board", "Bathrobe & slippers", "Desk", "Seating area", "Free toiletries", "Private bathroom – shower/bath tub", "Wake-up service", "Free WiFi"],
       bs: ["Kuhalo za pripremu kafe/čaja", "Sef", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Ogrtač i papuče", "Radni stol", "Prostor za sjedenje", "Besplatan toaletni pribor", "Vlastita kupaonica – tuš/kada", "Usluga buđenja", "Besplatan WiFi"],
     },
     images: [
@@ -108,14 +116,14 @@ export const rooms: Room[] = [
   {
     slug: "superior-double-room",
     roomTypeId: "1801900000000000004",
-    sizeM2: 26,
-    sizeLabel: { en: "Room size 26 m²", bs: "Veličina sobe 26 m²" },
+    sizeM2: 28,
+    sizeLabel: sizeLabel(28),
     name: { en: "Superior Double Room", bs: "Superior dvokrevetna soba" },
     titleLines: { en: ["Superior", "Double Room"], bs: ["Superior", "dvokrevetna"] },
     feature: { en: "Armchairs & sofa", bs: "Naslonjači i sofa" },
     summary: {
       en: "Carefully equipped and decorated with well chosen materials and colours, with comfortable armchairs and sofas.",
-      bs: "Pažljivo uređena i dekorisana odabranim materijalima i bojama, sa udobnim naslonjačima.",
+      bs: "Pažljivo uređena i dekorisana odabranim materijalima i bojama, sa udobnim naslonjačima i sofama.",
     },
     description: {
       en: [
@@ -123,7 +131,7 @@ export const rooms: Room[] = [
         "With a double bed or two separate beds.",
       ],
       bs: [
-        "Superior sobe su pažljivo uređene i dekorisane odabranim materijalima i bojama, sa udobnim naslonjačima, LCD TV, prostranom kupaonicom sa tuš kabinom, te raznim dodacima koji će vam omogućiti da se osjećate kao kod kuće.",
+        "Superior sobe su pažljivo uređene i dekorisane odabranim materijalima i bojama, sa udobnim naslonjačima i sofama, LCD TV, prostranom kupaonicom sa tuš kabinom, te raznim dodacima koji će vam omogućiti da se osjećate kao kod kuće.",
         "S bračnim krevetom ili sa 2 odvojena kreveta.",
       ],
     },
@@ -132,8 +140,8 @@ export const rooms: Room[] = [
       bs: ["Udobni naslonjači", "LCD TV", "Prostrana kupaonica s tušem", "Kuhalo za kafu/čaj", "Radni stol", "Besplatan WiFi"],
     },
     amenities: {
-      en: ["Tea/coffee maker", "Safety deposit box", "Flat TV screen", "Air conditioning", "Hairdryer", "Iron and ironing board", "Bathrobe/Slippers", "Writing desk", "Free toiletries", "Private bathroom with shower", "Wake-up service", "Free WiFi"],
-      bs: ["Sef", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Ogrtač i papuče", "Radni stol", "Besplatan toaletni pribor", "Vlastita kupaonica – tuš/kada", "Usluga buđenja", "Kuhalo za vodu – kafa/čaj", "Besplatan WiFi"],
+      en: ["Tea/coffee maker", "Safety deposit box", "Flat TV screen", "Cable channels", "Air conditioning", "Hairdryer", "Iron and ironing board", "Bathrobe/Slippers", "Writing desk", "Free toiletries", "Private bathroom with shower", "Wake-up service", "Free WiFi"],
+      bs: ["Sef", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Ogrtač i papuče", "Radni stol", "Besplatan toaletni pribor", "Vlastita kupaonica – tuš", "Usluga buđenja", "Kuhalo za vodu – kafa/čaj", "Besplatan WiFi"],
     },
     images: [
       img("img_9067.jpg", "Superior double room with damask wallpaper", "Superior dvokrevetna soba", "50% 60%"),
@@ -147,7 +155,7 @@ export const rooms: Room[] = [
     slug: "family-room",
     roomTypeId: "1801900000000000006",
     sizeM2: 50,
-    sizeLabel: { en: "Room size 50 m²", bs: "Veličina sobe 50 m²" },
+    sizeLabel: sizeLabel(50),
     name: { en: "Family Room", bs: "Obiteljska soba" },
     titleLines: { en: ["Family", "Room"], bs: ["Obiteljska", "soba"] },
     feature: { en: "Two double beds", bs: "Dva bračna kreveta" },
@@ -157,7 +165,7 @@ export const rooms: Room[] = [
     },
     description: {
       en: [
-        "Family room – four bedded room / quadruple is located in a modern, newly built part of the hotel. It offers a space of more than 50 square meters and is equipped with two comfortable high double beds or four single beds.",
+        "Family room – four bedded room / quadruple is located in a modern, newly built part of the hotel. It offers a space of more than 50 square meters and is equipped with two comfortable high double beds or four single beds. Two bathrooms.",
         "A perfect space for a family or a group of friends.",
       ],
       bs: [
@@ -166,12 +174,12 @@ export const rooms: Room[] = [
       ],
     },
     highlights: {
-      en: ["Over 50 m²", "Two double or four single beds", "Sofa bed", "LCD flat screen TV", "Tea/coffee maker", "Bathrobe & slippers", "Free WiFi"],
-      bs: ["Preko 50 m²", "2 bračna ili 4 odvojena kreveta", "Dva kupatila", "TV ravnog ekrana", "Kuhalo za kafu/čaj", "Ogrtač i papuče", "Besplatan WiFi"],
+      en: ["Over 50 m²", "Two double or four single beds", "Two bathrooms", "Sofa bed", "LCD flat screen TV", "Tea/coffee maker", "Bathrobe & slippers", "Free WiFi"],
+      bs: ["Preko 50 m²", "2 bračna ili 4 odvojena kreveta", "Dva kupatila", "Sofa na rasklapanje", "TV ravnog ekrana", "Kuhalo za kafu/čaj", "Ogrtač i papuče", "Besplatan WiFi"],
     },
     amenities: {
-      en: ["Safety deposit box", "LCD flat screen TV", "Tea/coffee maker", "Telephone", "Air conditioning", "Hairdryer", "Iron and ironing board", "Desk", "Free toiletries", "Private bathroom", "Bathrobe & slippers", "Wake-up service", "Sofa bed", "Free WiFi"],
-      bs: ["Sef", "TV ravnog ekrana", "Kablovski kanali", "Telefon", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Radni stol", "Vlastita kupaonica – tuš/kada", "Ogrtač i papuče", "Usluga buđenja", "Kuhalo za vodu – kafa/čaj", "Besplatan WiFi"],
+      en: ["Safety deposit box", "LCD flat screen TV", "Cable channels", "Tea/coffee maker", "Telephone", "Air conditioning", "Hairdryer", "Iron and ironing board", "Desk", "Free toiletries", "Two private bathrooms – shower/bath tub", "Bathrobe & slippers", "Wake-up service", "Sofa bed", "Free WiFi"],
+      bs: ["Sef", "TV ravnog ekrana", "Kablovski kanali", "Telefon", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Radni stol", "Besplatan toaletni pribor", "Dva vlastita kupatila – tuš/kada", "Ogrtač i papuče", "Usluga buđenja", "Kuhalo za vodu – kafa/čaj", "Sofa na rasklapanje", "Besplatan WiFi"],
     },
     images: [
       img("family1-new.jpg", "Family room with geometric wallpaper", "Obiteljska soba", "50% 60%"),
@@ -185,7 +193,7 @@ export const rooms: Room[] = [
     slug: "junior-suite",
     roomTypeId: "1801900000000000010",
     sizeM2: 37,
-    sizeLabel: { en: "Room size 37 m²", bs: "Veličina sobe 37 m²" },
+    sizeLabel: sizeLabel(37),
     name: { en: "Junior Suite", bs: "Junior Suite" },
     titleLines: { en: ["Junior", "Suite"], bs: ["Junior", "Suite"] },
     feature: { en: "King-size bed", bs: "King size krevet" },
@@ -209,7 +217,7 @@ export const rooms: Room[] = [
     },
     amenities: {
       en: ["Tea/Coffee maker", "Safety deposit box", "TV flat screen", "Cable channels", "Air conditioning", "Hairdryer", "Iron & ironing board", "Bathrobe & slippers", "Desk", "Seating area", "Free toiletries", "Private bathroom – shower/bath tub", "Queen/King size beds (> 2 metres)", "Sofa", "Wake-up service", "Free WiFi"],
-      bs: ["Kuhalo za pripremu kafe/čaja", "Kada/tuš", "Sef", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Ogrtač i papuče", "Radni stol", "Prostor za sjedenje", "Besplatan toaletni pribor", "Vlastita kupaonica – tuš/kada", "Visoki queen/king size krevet", "Usluga buđenja", "Sofa/kauč na rasklapanje", "Besplatan WiFi"],
+      bs: ["Kuhalo za pripremu kafe/čaja", "Sef", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Sušilo za kosu", "Pegla i daska za peglanje", "Ogrtač i papuče", "Radni stol", "Prostor za sjedenje", "Besplatan toaletni pribor", "Vlastita kupaonica – tuš/kada", "Visoki queen/king size krevet (preko 2 m)", "Usluga buđenja", "Sofa/kauč na rasklapanje", "Besplatan WiFi"],
     },
     images: [
       img("junior02.jpg", "Junior suite bedroom", "Spavaći dio Junior suite", "50% 55%"),
@@ -221,7 +229,7 @@ export const rooms: Room[] = [
     slug: "presidential-suite",
     roomTypeId: "1801900000000000005",
     sizeM2: 53,
-    sizeLabel: { en: "Apartment size 53 m²", bs: "Veličina apartmana 53 m²" },
+    sizeLabel: sizeLabel(53, "apartment"),
     name: { en: "Presidential Suite", bs: "Predsjednički apartman" },
     titleLines: { en: ["Presidential", "Suite"], bs: ["Predsjednički", "apartman"] },
     feature: { en: "Private terrace", bs: "Vlastita terasa" },
@@ -246,8 +254,8 @@ export const rooms: Room[] = [
       bs: ["Odvojeni dnevni boravak", "Visoki king size krevet", "Potpuno opremljena kuhinja", "Terasa", "Dva odvojena toaleta", "Kada", "Besplatan WiFi"],
     },
     amenities: {
-      en: ["Fully equipped kitchen", "Dining table", "LCD flat screen TV", "Air conditioning", "Safety deposit box", "Hairdryer", "Free toiletries", "Iron and ironing board", "Bathrobe and slippers", "Writing desk", "Private bathroom with bathtub", "Sofa – open couch (2 persons)", "Wake-up service", "Electric kettle and coffee machine", "Wardrobe – 2 closets", "Terrace", "Free WiFi"],
-      bs: ["Sef", "Potpuno opremljena kuhinja", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Kafe mašina za espresso kafu", "Stol za ručak", "Sušilo za kosu", "Pegla i daska za peglanje", "Radni stol", "Kauč/sofa (za 2 osobe)", "Vlastita kupaonica – kada", "Terasa", "Ogrtač i papuče", "Usluga buđenja", "Kuhalo za vodu – kafa/čaj", "Ormar", "Besplatan WiFi"],
+      en: ["Fully equipped kitchen", "Dining table", "LCD flat screen TV", "Cable channels", "Air conditioning", "Safety deposit box", "Hairdryer", "Free toiletries", "Iron and ironing board", "Bathrobe and slippers", "Writing desk", "Private bathroom with bathtub", "Sofa – open couch (2 persons)", "Wake-up service", "Electric kettle and coffee machine", "Wardrobe – 2 closets", "Terrace", "Free WiFi"],
+      bs: ["Sef", "Potpuno opremljena kuhinja", "TV ravnog ekrana", "Kablovski kanali", "Klima uređaj – grijanje/hlađenje", "Kafe mašina za espresso kafu", "Stol za ručak", "Sušilo za kosu", "Besplatan toaletni pribor", "Pegla i daska za peglanje", "Radni stol", "Kauč/sofa (za 2 osobe)", "Vlastita kupaonica – kada", "Terasa", "Ogrtač i papuče", "Usluga buđenja", "Kuhalo za vodu – kafa/čaj", "Garderoba – 2 ormara", "Besplatan WiFi"],
     },
     images: [
       img("p05.jpg", "Living room of the presidential suite", "Dnevni boravak predsjedničkog apartmana", "50% 55%"),

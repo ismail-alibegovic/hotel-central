@@ -10,7 +10,7 @@ test("a build and server with an unreachable database still serve the static sit
     ["/en/about", "Irish hospitality"],
     ["/bs/about", "Irsko gostoprimstvo"],
     ["/en/rooms/junior-suite", "Junior"],
-    ["/en", "ipms247"],
+    ["/en", "letsbook.me/booking/hotelcentralsarajevo"],
   ] as const) {
     const res = await request.get(path, { timeout: 20_000 });
     expect(res.status(), path).toBe(200);

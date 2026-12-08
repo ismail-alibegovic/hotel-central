@@ -4,15 +4,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { Dictionary } from "@/content/dictionary";
 import { booking } from "@/content/hotel";
+import { bookingSearchUrl } from "@/lib/booking";
 import type { Locale } from "@/lib/i18n";
 import { Arrow } from "../ui";
 import { RangeCalendar, type Range } from "./RangeCalendar";
 
-type Panel = "dates" | "rooms" | "guests" | null;
+type Panel = "dates" | "guests" | null;
 
-const pad = (n: number) => String(n).padStart(2, "0");
-/** jQuery-UI "dd-mm-yy" → 31-12-2026, the format the hotel's widget submits. */
-const ezDate = (d: Date) => `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
 const nightsBetween = (a: Date, b: Date) => Math.round((b.getTime() - a.getTime()) / 86_400_000);
 
 function useIsDesktop() {
@@ -126,8 +124,9 @@ function Field({
 
 /**
  * The hero booking interface: hairline fields, transparent ground, outlined pill.
- * Submits a POST to the hotel's eZee booking engine with the same field names as the
- * hotel's official widget, in a new tab. Without dates, it opens the date picker.
+ * Opens the hotel's eZee booking engine (letsbook.me) in a new tab with the dates and guests
+ * as URL parameters (see src/lib/booking.ts). The engine has no room-count parameter, so rooms
+ * are chosen there. Without dates, it opens the date picker.
  */
 export function BookingBar({
   locale,
@@ -142,13 +141,11 @@ export function BookingBar({
 }) {
   const b = dict.booking;
   const [range, setRange] = useState<Range>({ start: null, end: null });
-  const [rooms, setRooms] = useState(1);
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [panel, setPanel] = useState<Panel>(null);
   const [hint, setHint] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
   const desktop = useIsDesktop();
   const uid = useId();
 
@@ -187,7 +184,11 @@ export function BookingBar({
       setPanel("dates");
       return;
     }
-    formRef.current?.submit();
+    window.open(
+      bookingSearchUrl({ checkin: range.start, checkout: range.end, adults, children }),
+      "_blank",
+      "noopener",
+    );
   };
 
   const panelPos = desktop
@@ -196,17 +197,6 @@ export function BookingBar({
 
   return (
     <div ref={rootRef} className={`relative text-white ${className}`}>
-      <form ref={formRef} action={booking.formAction} method="post" target="_blank" className="contents">
-        <input type="hidden" name="eZ_chkin" value={range.start ? ezDate(range.start) : ""} />
-        <input type="hidden" name="eZ_chkout" value={range.end ? ezDate(range.end) : ""} />
-        <input type="hidden" name="eZ_Nights" value={nights || ""} />
-        <input type="hidden" name="eZ_adult" value={adults} />
-        <input type="hidden" name="eZ_child" value={children} />
-        <input type="hidden" name="eZ_room" value={rooms} />
-        <input type="hidden" name="calformat" value={booking.calFormat} />
-        <input type="hidden" name="hidBodyLanguage" value="en" />
-      </form>
-
       <div className="grid grid-cols-2 items-end gap-x-4 gap-y-3 md:flex md:gap-[clamp(12px,1.5vw,22px)]">
         <Field
           id="dates"
@@ -216,15 +206,6 @@ export function BookingBar({
           label={b.dates}
           value={datesValue}
           className="col-span-2 md:w-[clamp(150px,11.6vw,200px)]"
-        />
-        <Field
-          id="rooms"
-          panel={panel}
-          setPanel={setPanel}
-          uid={uid}
-          label={b.rooms}
-          value={`${rooms} ${rooms === 1 ? b.room : b.roomsPlural}`}
-          className="md:w-[clamp(130px,11.6vw,200px)]"
         />
         <Field
           id="guests"
@@ -268,9 +249,9 @@ export function BookingBar({
               key={panel}
               id={`${uid}-${panel}`}
               role="dialog"
-              aria-label={panel === "dates" ? b.dates : panel === "rooms" ? b.rooms : b.guests}
+              aria-label={panel === "dates" ? b.dates : b.guests}
               className={`${panelPos} border border-white/15 bg-deep/95 p-6 text-white shadow-[0_30px_80px_-30px_rgba(2,13,16,0.6)] backdrop-blur-xl ${
-                panel === "dates" ? "left-0 md:w-[620px]" : panel === "rooms" ? "md:left-[25%] md:w-[300px]" : "md:left-[40%] md:w-[340px]"
+                panel === "dates" ? "left-0 md:w-[620px]" : "md:left-[25%] md:w-[340px]"
               }`}
               initial={{ opacity: 0, y: desktop ? (dropUp ? -8 : 8) : 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -304,9 +285,6 @@ export function BookingBar({
                     labels={{ weekdays: b.weekdays, months: b.months, prevMonth: b.prevMonth, nextMonth: b.nextMonth }}
                   />
                 </>
-              )}
-              {panel === "rooms" && (
-                <Stepper label={b.rooms} value={rooms} min={1} max={booking.maxRooms} onChange={setRooms} />
               )}
               {panel === "guests" && (
                 <div className="divide-y divide-white/10">

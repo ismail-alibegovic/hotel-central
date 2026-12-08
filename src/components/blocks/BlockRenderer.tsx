@@ -61,7 +61,7 @@ function SplitExtras({ b }: { b: SplitBlock }): ReactNode {
   // CH-028: both buttons share the same outlined pill with an arrow.
   if (b.primary && b.secondary)
     parts.push(
-      <div key="cta" className="flex flex-wrap items-center gap-4">
+      <div key="cta" className={`flex flex-wrap items-center gap-4 ${b.bullets?.items.length ? "mt-6" : ""}`}>
         <Pill cta={b.primary} dark={dark} />
         <Pill cta={b.secondary} dark={dark} />
       </div>,

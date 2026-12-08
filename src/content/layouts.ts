@@ -104,7 +104,7 @@ export function staticLayout(page: PageKey, locale: Locale): PageLayout {
         meta: r.meta,
         ogImage: "/images/hc26-restaurant.jpg",
         blocks: [
-          { type: "hero", variant: "warm", image: img("hc26-restaurant.jpg", "Restaurant Central: black tables, orange chairs and tall arched windows", "50% 62%"), eyebrow: r.hero.eyebrow, title: r.hero.title, intro: r.hero.intro, meta: ["Hotel Central", "(Restaurant)", dict.home.restaurant.metaRight] },
+          { type: "hero", variant: "warm", image: img("hc26-restaurant.jpg", "Restaurant Central: black tables, orange chairs and tall arched windows", "50% 62%"), eyebrow: r.hero.eyebrow, title: r.hero.title, intro: r.hero.intro, meta: ["Hotel Central", locale === "bs" ? "(Restoran)" : "(Restaurant)", dict.home.restaurant.metaRight] },
           split({ label: r.breakfast.label, title: r.breakfast.title, body: r.breakfast.body, line: "restaurant", images: [img("hc-comfort-2.jpg", "Breakfast tray with tea and croissants"), img("dorucak6.jpg", "Bosnian coffee in a copper džezva")] }),
           { type: "gallery", tone: "deep", images: [img("dorucak4.jpg", "Breakfast buffet"), img("dorucak1.jpg", "Fresh fruit platter at breakfast"), img("breakfast2.jpg", "Fried eggs served at breakfast"), img("dorucak2.jpg", "Cheese selection at the buffet"), img("breakfast3.jpg", "Eggs with asparagus")] },
           split({ tone: "olive", reverse: true, label: r.catering.label, title: r.catering.title, body: r.catering.body, line: "spa", images: [img("breakfast1.jpg", "Omelette served at breakfast"), img("dorucak3.jpg", "Cheese and cold cuts at the buffet")], primary: { label: r.catering.cta, link: internal(locale, "/contact") } }),
@@ -118,8 +118,13 @@ export function staticLayout(page: PageKey, locale: Locale): PageLayout {
         meta: k.meta,
         ogImage: "/images/hc26-cafe-corner.jpg",
         blocks: [
-          { type: "hero", variant: "warm", image: img("hc26-cafe-corner.jpg", "Armchairs with pink cushions by the café's tall windows on Ćumurija street", "50% 78%"), eyebrow: "Hotel Central · Ćumurija 8", title: k.hero.title, intro: k.hero.intro, meta: ["Hotel Central", "(Café)", "Ćumurija 8"] },
-          split({ label: k.cafe.label, title: k.cafe.title, body: k.cafe.body, bullets: { title: k.cafe.offerTitle, items: k.cafe.offer }, line: "restaurant", images: [img("hc26-cafe-guest.jpg", "A guest with a laptop at a café table with orange chairs", "50% 55%")] }),
+          { type: "hero", variant: "warm", image: img("hc26-cafe-corner.jpg", "Armchairs with pink cushions by the café's tall windows on Ćumurija street", "50% 78%"), eyebrow: "Hotel Central · Ćumurija 8", title: k.hero.title, intro: k.hero.intro, meta: ["Hotel Central", locale === "bs" ? "(Kafić)" : "(Café)", "Ćumurija 8"] },
+          split({ label: k.cafe.label, title: k.cafe.title, body: k.cafe.body, bullets: { title: k.cafe.offerTitle, items: k.cafe.offer }, line: "restaurant", images: [img("hc26-cafe-guest.jpg", "A guest with a laptop at a café table with orange chairs", "50% 55%")],
+            // CH-007: no confirmed café hours are published yet, so the note points to reception (phone and e-mail) instead of inventing any.
+            facts: [{ k: clientCopy.cafe[locale].hoursTitle, v: clientCopy.cafe[locale].hoursNote }],
+            primary: { label: hotel.phoneDisplay, link: { kind: "phone", href: hotel.phoneHref, external: false } },
+            secondary: { label: hotel.email, link: { kind: "email", href: `mailto:${hotel.email}`, external: false } },
+          }),
           // CH-022: the hotel runs the café, not a restaurant; catering for guests and corporate events is on request.
           split({
             tone: "olive",
@@ -145,7 +150,7 @@ export function staticLayout(page: PageKey, locale: Locale): PageLayout {
         meta: e.meta,
         ogImage: "/images/hc26-conference.jpg",
         blocks: [
-          { type: "hero", image: img("hc26-conference.jpg", "The conference room set up in a U shape with two projection screens", "50% 55%"), eyebrow: e.hero.eyebrow, title: e.hero.title, intro: e.hero.intro, meta: ["60–70", "(Meetings & events)", dict.home.events.metaRight] },
+          { type: "hero", image: img("hc26-conference.jpg", "The conference room set up in a U shape with two projection screens", "50% 55%"), eyebrow: e.hero.eyebrow, title: e.hero.title, intro: e.hero.intro, meta: ["60–70", locale === "bs" ? "(Sastanci i događaji)" : "(Meetings & events)", dict.home.events.metaRight] },
           split({ tone: "deep", label: e.room.label, title: e.room.title, body: e.room.body, line: "rooms", images: [img("hc26-conference-u.jpg", "The conference room with its patterned wallpaper"), img("hc26-conference-foyer.jpg", "The bar in the conference foyer")], facts: e.facts }),
           { type: "gallery", tone: "ivory", images: [img("img_9226.jpg", "Conference chairs in soft focus"), img("img_9235.jpg", "Projector detail"), img("img_9216.jpg", "Seating with delegate microphones"), img("img_9180.jpg", "Reception counter in the conference area"), img("img_9271.jpg", "Rows of conference chairs")] },
           split({
@@ -191,7 +196,7 @@ export function staticLayout(page: PageKey, locale: Locale): PageLayout {
         meta: l.meta,
         ogImage: "/images/3064.jpg",
         blocks: [
-          { type: "hero", image: img("hc26-facade-sky.jpg", "The CENTRAL letters on the hotel's façade under a summer sky", "50% 45%"), eyebrow: l.hero.eyebrow, title: l.hero.title, intro: l.hero.intro, meta: [hotel.street, "(Location)", `${hotel.postalCode} ${hotel.city}`] },
+          { type: "hero", image: img("hc26-facade-sky.jpg", "The CENTRAL letters on the hotel's façade under a summer sky", "50% 45%"), eyebrow: l.hero.eyebrow, title: l.hero.title, intro: l.hero.intro, meta: [hotel.street, locale === "bs" ? "(Lokacija)" : "(Location)", `${hotel.postalCode} ${hotel.city}`] },
           { type: "arrival", label: l.arrive, transport: clientCopy.transport[locale] }, // CH-015: approximate wording, parking per the FAQ
           split({ tone: "deep", label: l.walk.label, title: l.walk.title, body: l.walk.body, line: "rooms", images: [img("hc26-street-view.jpg", "The view from the hotel's door: a red Austro-Hungarian building and the cathedral's spire", "50% 60%"), img("hc26-cafe-window.jpg", "A guest working by the café window on Ćumurija street")], bullets: { title: l.nearby, items: l.landmarks } }),
           { type: "finalBooking" },
@@ -204,7 +209,7 @@ export function staticLayout(page: PageKey, locale: Locale): PageLayout {
         meta: c.meta,
         ogImage: "/images/3075.jpg",
         blocks: [
-          { type: "hero", image: img("hc26-reception.jpg", "A guest at the reception desk of Hotel Central", "50% 40%"), eyebrow: c.hero.eyebrow, title: clientCopy.contact[locale].title, intro: clientCopy.contact[locale].intro, meta: [hotel.phoneDisplay, "(Contact)", hotel.email] },
+          { type: "hero", image: img("hc26-reception.jpg", "A guest at the reception desk of Hotel Central", "50% 40%"), eyebrow: c.hero.eyebrow, title: clientCopy.contact[locale].title, intro: clientCopy.contact[locale].intro, meta: [hotel.phoneDisplay, locale === "bs" ? "(Kontakt)" : "(Contact)", hotel.email] },
           { type: "contact", office: { label: c.office, body: c.officeBody }, reservations: { label: c.reservations, body: c.reservationsBody }, write: { label: c.write }, social: { label: c.social, body: c.socialBody } },
         ],
       };

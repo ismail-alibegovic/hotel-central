@@ -132,16 +132,13 @@ test("existing contact API and booking links still work with the CMS on", async 
   const res = await request.post("/api/contact", { data: { name: "x", email: "bad", message: "short", consent: false } });
   expect(res.status()).toBe(422);
   const html = await (await request.get("/en")).text();
-  expect(html).toContain("live.ipms247.com");
+  expect(html).toContain("letsbook.me/booking/hotelcentralsarajevo");
 });
 
-test("booking engine integration is identical with the CMS on (home form, room link, hidden fields)", async ({ page }) => {
+test("booking engine integration is identical with the CMS on (home booking bar, room link)", async ({ page }) => {
   await page.goto("/en");
-  const form = page.locator('form[action*="ipms247"]').first();
-  await expect(form).toHaveAttribute("action", "https://live.ipms247.com/booking/book-rooms-hotelcentralsarajevo");
-  for (const name of ["eZ_chkin", "eZ_chkout", "eZ_Nights", "eZ_adult", "eZ_child", "eZ_room", "hidBodyLanguage"]) {
-    await expect(form.locator(`input[name="${name}"]`)).toHaveCount(1);
-  }
+  await expect(page.locator('form[action*="ipms247"], input[name^="eZ_"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Adults \/ Children/ })).toBeVisible();
   await page.goto("/bs/rooms/junior-suite");
   const book = page.locator(`a[href="${booking.roomUrl(juniorId)}"]`).first();
   await expect(book).toHaveAttribute("target", "_blank");

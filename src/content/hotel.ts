@@ -25,24 +25,23 @@ export const hotel = {
 } as const;
 
 /**
- * Booking engine: eZee / ipms247, hotel id "hotelcentralsarajevo".
+ * Booking engine: eZee, hotel id "hotelcentralsarajevo", served at letsbook.me.
  * - bookingUrl: the official "Book now" target linked from the hotel's own menu.
- * - The parameterised search is a form POST with the exact field names used by the
- *   hotel's own booking widget (resui_resbookingbox.js on /book-now/):
- *   eZ_chkin, eZ_chkout, eZ_Nights, eZ_adult, eZ_child, eZ_room, calformat, hidBodyLanguage.
- * - Room links: eZee moved the engine to letsbook.me (the old live.ipms247.com addresses redirect
- *   there but drop the room). `?roomtype=<roomTypeUnkid>` opens the engine filtered to that room;
- *   the ids are the public roomTypeUnkid values the engine itself loads (checked 2026-11-20).
+ * - Search parameters: verified in the engine's own client code (the URL parser of
+ *   letsbook.me/booking, checked 2026-12-08). It reads exactly: `checkin`, `checkout` (YYYY-MM-DD),
+ *   `adults`, `children`, `childAges` (comma-separated), `roomtype`, `rateplan`, `raterule` and the
+ *   Book-on-Google flags. There is NO parameter for the number of rooms (the legacy ipms247 redirect
+ *   appends `rooms=`, which the engine ignores), so the room count is chosen inside the booking
+ *   system and our widget does not offer it. See src/lib/booking.ts.
+ * - Room links: `?roomtype=<roomTypeUnkid>` opens the engine filtered to that room; the ids are the
+ *   public roomTypeUnkid values the engine itself loads (checked 2026-11-20).
  */
 export const booking = {
   hotelId: "hotelcentralsarajevo",
   bookingUrl: "https://letsbook.me/booking/hotelcentralsarajevo",
-  formAction: "https://live.ipms247.com/booking/book-rooms-hotelcentralsarajevo",
-  /** jQuery-UI format used by the hotel's widget config ("dd-mm-yy" = 31-12-2026). */
-  calFormat: "dd-mm-yy",
+  /** Limits enforced by the engine's URL parser (adults 0-50, children 0-30). */
   maxAdults: 10,
   maxChildren: 10,
-  maxRooms: 16,
   roomUrl: (roomTypeId: string) =>
     `https://letsbook.me/booking/hotelcentralsarajevo?roomtype=${roomTypeId}`,
 } as const;
