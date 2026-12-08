@@ -49,12 +49,12 @@ Data is separated from presentation: every string and fact lives in `src/content
 
 ## Design system
 
-- **Colours** (`globals.css` tokens): olive `#2B6942`, white, ink `#020D10`, sage `#A4C992`, deep `#124023` (warm emerald, CH-064; earlier versions: `#50563F`/`#363A2A`/`#A1AA82`, then `#3E6A48`/`#22402C`/`#A3BF8F`), warm ivory `#F4F0EC` (paper tone only). The Central Fitness Club greens live in `brands.css`, the Day Spa palette (wine and lilac) is separate.
+- **Colours** (`globals.css` tokens): olive `#1D5A2E`, white, ink `#020D10`, sage `#A4C992`, deep `#001F03` (forest green suggested by the hotel, CH-064; before that `#124023` / `#2B6942`; earlier versions: `#50563F`/`#363A2A`/`#A1AA82`, then `#3E6A48`/`#22402C`/`#A3BF8F`), warm ivory `#F4F0EC` (paper tone only). The Central Fitness Club greens live in `brands.css`, the Day Spa palette (wine and lilac) is separate.
 - **Display type**: Balkind is a commercial font and no licensed file was supplied, so the site uses **Gilda Display** (OFL, via `next/font`), the closest high-contrast, wedge-serif match among the candidates tested (Italiana, Cormorant, Bodoni Moda, Bellefair, Prata…). To switch to Balkind, add the licensed files with `next/font/local` in `src/app/[locale]/layout.tsx` and point `--font-gilda` at it.
 - **Interface type**: Helvetica Neue → Inter fallback; 9–12 px tracked uppercase labels.
 - **Compositions**: the first three homepage sections are container-query artboards measured from the reference (1025×640). Frames are positioned in % and type in `cqw`, so the composition scales exactly. Where titles cross a photograph, an identical title layer is clipped to the photo rect (`.clip-rect`) — plain white on dark frames, `mix-blend-mode: difference` in the rooms carousel (the silvery "KING-SIZE BED" effect of the reference).
 - **Photography**: the archive photos are very saturated; a restrained CSS grade (`.grade`, `.grade-dark`, hero filter) pulls them into the reference's muted palette without altering content.
-- **Motion**: masked line reveals, clip-path image reveals with settle-scale, gentle parallax, hairline path drawing, cinematic carousel (clip-path wipe + title line swaps), menu clip reveal. `prefers-reduced-motion` zeroes all durations (hydration-safe hook `useReducedMotionSafe`). No scroll hijacking.
+- **Motion**: masked line reveals, clip-path image reveals with settle-scale, gentle parallax, hairline path drawing, cinematic carousel (clip-path wipe + title line swaps), menu side panel (slides in from the left, 50vw on desktop, full width below 1024 px, with a discreet overlay; CH-065). `prefers-reduced-motion` zeroes all durations (hydration-safe hook `useReducedMotionSafe`). No scroll hijacking.
 
 ## Booking integration
 

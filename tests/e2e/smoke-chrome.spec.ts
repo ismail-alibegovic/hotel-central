@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-/** Header, full-screen menu and footer behaviour — the part of the site the navigation/footer CMS must never break. */
+/** Header, side-panel menu (CH-065) and footer behaviour — the part of the site the navigation/footer CMS must never break. */
 for (const locale of ["en", "bs"] as const) {
   test(`menu ${locale}: opens, traps focus, closes with Escape, navigates`, async ({ page }) => {
     await page.goto(`/${locale}`, { waitUntil: "networkidle" });
@@ -24,6 +24,18 @@ for (const locale of ["en", "bs"] as const) {
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
     await toggle.click();
+    await expect(menu).toBeVisible();
+    // CH-065: a text-only side panel (no photograph), the page behind cannot scroll, a click on the overlay closes it
+    await expect(menu.locator("img, picture, video")).toHaveCount(0);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
+    const vw = page.viewportSize()!.width;
+    const width = (await menu.boundingBox())!.width;
+    if (vw >= 1024) {
+      expect(Math.abs(width - vw / 2)).toBeLessThan(2);
+      await page.mouse.click(vw - 60, 400); // outside the panel
+      await expect(menu).toBeHidden();
+      await toggle.click();
+    } else expect(width).toBeGreaterThanOrEqual(vw - 1);
     await menu.locator("button[aria-expanded]").first().click();
     await menu.locator(`nav a[href="/${locale}/about/cafe"]`).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/about/cafe$`));

@@ -5,13 +5,15 @@
    CH-025 (26.11.2026): the greens became richer and brighter than the first greyish olive (#50563f / #363a2a / #a1aa82).
    CH-064 (07.12.2026): deeper and richer still, with more saturation but no neon and no grey: a warm emerald.
      olive (mid)   #3e6a48 → #2b6942   deep (dark)   #22402c → #124023   sage (light)   #a3bf8f → #a4c992
+  CH-064 follow-up (the hotel suggested #001f03, a dark forest green): deep is now exactly #001f03 and olive moved down with it so the
+     two stay related (#2b6942 → #1d5a2e); sage is unchanged. White text on olive is 8.2:1, on deep 17.5:1.
    Every green on the site comes from these three tokens (Tailwind: olive / deep / sage), so this is the only place to change them. */
 :root {
-  --olive: #2b6942;
+  --olive: #1d5a2e;
   --white: #ffffff;
   --ink: #020d10;
   --sage: #a4c992;
-  --deep: #124023;
+  --deep: #001f03;
   --ivory: #f4f0ec;
 
   --hairline-light: rgb(255 255 255 / 0.28);

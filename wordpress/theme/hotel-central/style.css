@@ -12,8 +12,8 @@ Text Domain:  hotel-central
 /* ═════════════════════════ Tokens ═════════════════════════ */
 :root {
   /* Hotel Central — brighter than the dark first version (CH-001): ivory and sage carry most sections. */
-  --hc-olive: #2b6942; /* CH-064: warm emerald, deeper and richer (was #3e6a48 / #22402c / #a3bf8f) */
-  --hc-deep: #124023;
+  --hc-olive: #1d5a2e; /* CH-064: deeper forest green; deep is the hotel's #001f03 (was #2b6942 / #124023, earlier #3e6a48 / #22402c) */
+  --hc-deep: #001f03;
   --hc-ink: #1d211b;
   --hc-sage: #a4c992;
   --hc-sage-light: #e7e9de;
@@ -124,7 +124,7 @@ body.brand-club { background: var(--cfc-cream); color: var(--cfc-ink); font: 400
 
 /* ═════════════════════════ HOTEL ═════════════════════════ */
 .hc-header { position: fixed; inset: 0 0 auto; z-index: 100; color: #fff; transition: background-color 0.5s, box-shadow 0.5s; }
-.hc-header.is-scrolled, .hc-header.is-open { background: rgb(18 64 35 / 0.96); backdrop-filter: blur(8px); }
+.hc-header.is-scrolled, .hc-header.is-open { background: rgb(0 31 3 / 0.96); backdrop-filter: blur(8px); }
 .admin-bar .hc-header, .admin-bar .ds-header, .admin-bar .cfc-header { top: 32px; }
 .hc-header__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; padding: 0 var(--gutter); border-bottom: 1px solid rgb(255 255 255 / 0.22); transition: height 0.5s; }
 .hc-header.is-scrolled .hc-header__bar { height: 66px; border-color: transparent; }
