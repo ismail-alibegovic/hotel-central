@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: ["node_modules/**", ".next*/**", "out/**", "build/**", "next-env.d.ts", "src/migrations/**"],
+    ignores: ["node_modules/**", ".next*/**", "out/**", "build/**", "next-env.d.ts", "src/migrations/**", "wordpress/theme/**/assets/js/**", "wordpress/dist/**"],
   },
 ];
 
