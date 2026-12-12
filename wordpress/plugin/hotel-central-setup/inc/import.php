@@ -68,6 +68,10 @@ function hc_site_import( string $media_base = '' ): array {
 	update_option( 'elementor_cpt_support', array( 'page', 'post' ) );
 	// Lazy-loaded backgrounds only appear once Elementor's script marks each section as seen; the photos are part of the design, so load them at once.
 	update_option( 'elementor_experiment-e_lazyload', 'inactive' );
+	// Flexbox containers (the pages are built from them), and page styles as files the theme can put in a CSS layer.
+	update_option( 'elementor_experiment-container', 'active' );
+	update_option( 'elementor_css_print_method', 'external' );
+	update_option( 'elementor_disable_global_styles', 'yes' );
 
 	// 3. Languages (Polylang): English is the default (no prefix, like the current site), Bosnian under /bs/.
 	$langs = array();
@@ -156,6 +160,9 @@ function hc_site_import( string $media_base = '' ): array {
 			update_post_meta( $id, '_elementor_version', $elementor_version );
 			update_post_meta( $id, '_wp_page_template', 'elementor_header_footer' );
 			update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+			if ( ! empty( $p['translations'][ $lang ]['next_path'] ) ) {
+				update_post_meta( $id, 'hc_next_path', $p['translations'][ $lang ]['next_path'] );
+			}
 			// A plain-text copy in post_content keeps the page searchable and readable without Elementor.
 			wp_update_post( array( 'ID' => $id, 'post_content' => hc_plain_text( $data ) ) );
 		}
@@ -204,6 +211,45 @@ function hc_site_import( string $media_base = '' ): array {
 	}
 
 	update_option( 'wp_page_for_privacy_policy', $ids['privacy']['en'] ?? 0 );
+
+	// 8. Header, wrapper and footer of each brand (from the Next.js layouts). Footers become Elementor templates.
+	update_option( 'hc_routes', $site['routes'] ?? array() );
+	update_option( 'hc_html_class', $site['html_class'] ?? '' );
+	$chrome  = array();
+	$footers = array();
+	foreach ( (array) ( $site['chrome'] ?? array() ) as $brand => $by_lang ) {
+		foreach ( $by_lang as $lang => $c ) {
+			if ( ! in_array( $lang, $langs, true ) ) {
+				continue;
+			}
+			$footer = $c['footer'] ?? array();
+			unset( $c['footer'] );
+			$chrome[ $brand ][ $lang ] = $c;
+			if ( $footer ) {
+				$names = array( 'hotel' => 'Hotel Central', 'spa' => 'Central Day Spa', 'club' => 'Central Fitness Club' );
+				$tid   = wp_insert_post(
+					array(
+						'post_type'   => 'elementor_library',
+						'post_status' => 'publish',
+						'post_title'  => sprintf( 'Footer — %s (%s)', $names[ $brand ] ?? $brand, strtoupper( $lang ) ),
+					)
+				);
+				if ( $tid && ! is_wp_error( $tid ) ) {
+					$fdata = hc_resolve( $footer, $lang, $ids, $media );
+					wp_set_object_terms( $tid, 'section', 'elementor_library_type' );
+					update_post_meta( $tid, '_elementor_edit_mode', 'builder' );
+					update_post_meta( $tid, '_elementor_template_type', 'section' );
+					update_post_meta( $tid, '_elementor_version', $elementor_version );
+					update_post_meta( $tid, '_elementor_data', wp_slash( wp_json_encode( $fdata ) ) );
+					$footers[ $brand ][ $lang ] = $tid;
+				}
+			}
+		}
+	}
+	update_option( 'hc_chrome', $chrome, false );
+	update_option( 'hc_footer_templates', $footers, false );
+	delete_transient( 'hc_routes' );
+	hc_import_log( sprintf( 'Headers and footers: %d brands.', count( $chrome ) ) );
 
 	flush_rewrite_rules( false );
 	if ( class_exists( '\Elementor\Plugin' ) ) {
@@ -259,24 +305,49 @@ function hc_resolve( $node, string $lang, array $ids, array $media ) {
 		if ( isset( $node['url'] ) && is_string( $node['url'] ) && str_starts_with( $node['url'], 'hc-media://' ) ) {
 			$path = substr( $node['url'], strlen( 'hc-media://' ) );
 			$id   = $media[ $path ] ?? 0;
-			return array( 'url' => $id ? wp_get_attachment_url( $id ) : '', 'id' => $id ) + ( $id ? array( 'alt' => get_post_meta( $id, '_wp_attachment_image_alt', true ), 'source' => 'library' ) : array() );
+			if ( ! $id ) {
+				return array( 'url' => hc_resolve_string( 'hc-media://' . $path, $lang, $ids, $media ), 'id' => '' );
+			}
+			return array( 'url' => wp_get_attachment_url( $id ), 'id' => $id ) + ( $id ? array( 'alt' => get_post_meta( $id, '_wp_attachment_image_alt', true ), 'source' => 'library' ) : array() );
 		}
 		foreach ( $node as $k => $v ) {
 			$node[ $k ] = hc_resolve( $v, $lang, $ids, $media );
 		}
 		return $node;
 	}
-	if ( is_string( $node ) && str_contains( $node, 'hc-page://' ) ) {
-		return preg_replace_callback(
-			'#hc-page://([a-z0-9-]+)(\#[a-z0-9-]+)?#',
+	if ( is_string( $node ) ) {
+		return hc_resolve_string( $node, $lang, $ids, $media );
+	}
+	return $node;
+}
+
+/** hc-page://key#hash and hc-media://images/… inside text or HTML → this site's addresses. */
+function hc_resolve_string( string $s, string $lang, array $ids, array $media ): string {
+	if ( str_contains( $s, 'hc-page://' ) ) {
+		$s = preg_replace_callback(
+			'#hc-page://([a-z0-9-]+)(\#[A-Za-z0-9_-]+)?#',
 			function ( $m ) use ( $ids, $lang ) {
 				$id = $ids[ $m[1] ][ $lang ] ?? 0;
 				return ( $id ? get_permalink( $id ) : home_url( '/' ) ) . ( $m[2] ?? '' );
 			},
-			$node
+			$s
 		);
 	}
-	return $node;
+	if ( str_contains( $s, 'hc-media://' ) ) {
+		$s = preg_replace_callback(
+			'#hc-media://([A-Za-z0-9_./-]+)#',
+			function ( $m ) use ( $media ) {
+				$path = $m[1];
+				if ( str_starts_with( $path, 'brand/' ) ) {
+					return get_stylesheet_directory_uri() . '/assets/' . $path;
+				}
+				$id = $media[ $path ] ?? 0;
+				return $id ? (string) wp_get_attachment_url( $id ) : HC_MEDIA_BASE_DEFAULT . $path;
+			},
+			$s
+		);
+	}
+	return $s;
 }
 
 /** Headings and texts of an Elementor tree as simple HTML (search, feeds, and a fallback if Elementor is switched off). */

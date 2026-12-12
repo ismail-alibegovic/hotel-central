@@ -1,11 +1,11 @@
 <?php
 /**
- * Header: one of three, by the page's brand (see functions.php → hc_brand()).
+ * Header: the Next.js layout of the page's brand (hotel, Day Spa or Fitness Club): its wrapper, skip link and header.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$brand = hc_brand();
+$hc_chrome = hc_chrome();
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -16,6 +16,11 @@ $brand = hc_brand();
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link screen-reader-text" href="#content"><?php echo esc_html( hc_tr( 'Skip to content', 'Preskoči na sadržaj' ) ); ?></a>
-<?php get_template_part( 'template-parts/header', $brand ); ?>
-<main id="content" class="hc-main">
+<?php if ( ! empty( $hc_chrome['wrap'] ) ) : ?>
+<div class="<?php echo esc_attr( $hc_chrome['wrap'] ); ?>">
+<?php endif; ?>
+<?php
+echo wp_kses_post( $hc_chrome['skip'] ?? '' );
+echo hc_render_header( $hc_chrome ); // phpcs:ignore WordPress.Security.EscapeOutput -- the import's own markup and JSON.
+?>
+<main id="content">
