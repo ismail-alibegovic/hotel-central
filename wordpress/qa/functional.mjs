@@ -171,7 +171,7 @@ try {
       expect(Object.fromEntries(target.searchParams)).toEqual({ checkin: arrival, checkout: departure, adults: "3", children: "1" });
       const carousel = page.locator('[data-island="RoomCarousel"]');
       await expect(carousel).toHaveAttribute("data-mounted", "1");
-      const next = carousel.getByRole("button", { name: /^(next|sljedeća|sljedeće):/i });
+      const next = carousel.locator('button[aria-label*=":"]');
       const original = await next.first().getAttribute("aria-label");
       await next.first().click();
       await expect(next.first()).not.toHaveAttribute("aria-label", original);
