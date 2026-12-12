@@ -157,9 +157,12 @@ abstract class HC_Island_Widget extends Widget_Base {
 			foreach ( $settings[ $prefix . 'items' ] ?? array() as $row ) {
 				$item = array();
 				foreach ( array( 'name', 'duration', 'price', 'note' ) as $field ) {
-					$item[ $field ] = sanitize_text_field( $row[ $field ] ?? '' );
+					$value = sanitize_text_field( $row[ $field ] ?? '' );
+					if ( '' !== $value ) {
+						$item[ $field ] = $value;
+					}
 				}
-				if ( '' !== $item['name'] && '' !== $item['price'] ) {
+				if ( isset( $item['name'], $item['price'] ) ) {
 					$items[] = $item;
 				}
 			}
