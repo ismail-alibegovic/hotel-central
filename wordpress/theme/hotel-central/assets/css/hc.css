@@ -1,0 +1,111 @@
+/*
+ * Hotel Central: what lets the Next.js site's own CSS (next.css, Tailwind) draw Elementor's markup exactly.
+ * The layer order is declared first in <head> (functions.php):
+ *   @layer elementor, hc-reset, theme, base, components, utilities;
+ * Elementor's stylesheets are loaded into "elementor", so the site's Tailwind layers always win over them, and the
+ * reset below takes Elementor's own spacing, flex and widths off its wrappers.
+ */
+
+@layer hc-reset {
+  .elementor,
+  .elementor-element,
+  .e-con,
+  .e-con-inner,
+  .elementor-widget,
+  .elementor-widget-container,
+  .elementor-widget-text-editor,
+  .elementor-widget-html,
+  .elementor-widget-image {
+    all: revert;
+  }
+  /* In the editor Elementor draws its handles from each element. */
+  .elementor-editor-active .elementor-element {
+    position: relative;
+  }
+}
+
+/* Text, HTML and island widgets: the widget's own wrappers disappear, so the content sits in the layout exactly as on Next.js. */
+body:not(.elementor-editor-active) .hc-c,
+body:not(.elementor-editor-active) .hc-c > .elementor-widget-container,
+body:not(.elementor-editor-active) .hc-c > .elementor-widget-container > .elementor-text-editor {
+  display: contents;
+}
+/* Paragraphs WordPress adds around inline text in a text widget. */
+.hc-c > .elementor-widget-container > p:not([class]),
+.hc-c > p:not([class]) {
+  display: contents;
+}
+
+/* Image widgets: the photo itself carries the classes (functions.php moves them onto the <img>). */
+body:not(.elementor-editor-active) .hc-img,
+body:not(.elementor-editor-active) .hc-img > .elementor-widget-container {
+  display: contents;
+}
+/* In the editor the widget box stands in for the photo. */
+.elementor-editor-active .hc-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Islands: React's container adds no box. */
+.hc-island {
+  display: contents;
+}
+
+/* ── Reveal animations (same timings as the Next.js site's motion) ── */
+.hc-anim .hc-a-fade:not(.hc-in) {
+  opacity: 0;
+  transform: translateY(var(--hc-y, 14px));
+}
+.hc-anim .hc-a-line:not(.hc-in) {
+  transform: translateY(var(--hc-y, 108%));
+}
+.hc-anim .hc-a-o:not(.hc-in) {
+  opacity: 0;
+}
+.hc-anim .hc-a-zoom:not(.hc-in) {
+  transform: translateY(var(--hc-y, 0)) scale(var(--hc-s, 1.12));
+}
+.hc-anim .hc-a-clip:not(.hc-in) {
+  clip-path: var(--hc-clip);
+}
+.hc-anim .hc-a-draw path:not(.hc-in) {
+  stroke-dasharray: 0 1;
+}
+.hc-a-fade.hc-in {
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--hc-d, 0s), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--hc-d, 0s);
+}
+.hc-a-line.hc-in {
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--hc-d, 0s);
+}
+.hc-a-zoom.hc-in,
+.hc-a-o.hc-in {
+  transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1) var(--hc-d, 0s), transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) var(--hc-d, 0s);
+}
+.hc-a-zoom.hc-a-o.hc-in {
+  transition-duration: 2.8s;
+}
+.hc-a-clip.hc-in {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1) var(--hc-d, 0s);
+}
+.hc-a-draw path {
+  stroke-dasharray: 1 1;
+}
+.hc-a-draw path.hc-in {
+  transition: stroke-dasharray 3.2s cubic-bezier(0.65, 0, 0.35, 1) var(--hc-d, 0.2s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-anim [class*="hc-a-"],
+  .hc-anim [class*="hc-a-"] path {
+    transition: none !important;
+  }
+}
+
+/* Signed-in editors see the WordPress toolbar; keep the fixed site header below it. */
+body.admin-bar header.fixed.top-0 { top: 32px; }
+@media screen and (max-width: 782px) {
+  body.admin-bar header.fixed.top-0 { top: 46px; }
+}
