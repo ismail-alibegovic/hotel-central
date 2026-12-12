@@ -292,7 +292,7 @@ function hc_menu_items( string $location ): array {
 		} else {
 			$href = $item->url;
 		}
-		$out[] = array( 'href' => $href, 'label' => $item->title );
+		$out[] = array( 'href' => $href, 'label' => html_entity_decode( wp_strip_all_tags( $item->title ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 	}
 	return $out;
 }
