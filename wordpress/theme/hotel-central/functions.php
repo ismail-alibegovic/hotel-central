@@ -314,7 +314,7 @@ function hc_render_header( array $chrome ): string {
 		'<div class="hc-island" data-island="%s"><script type="application/json">%s</script>%s</div>',
 		esc_attr( $chrome['header']['name'] ),
 		$props,
-		hc_fix_urls( (string) ( $chrome['header_html'] ?? '' ) )
+		hc_fix_urls( (string) ( $chrome['skip'] ?? '' ) . (string) ( $chrome['header_html'] ?? '' ) )
 	);
 }
 

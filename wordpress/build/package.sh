@@ -15,7 +15,7 @@ npx esbuild wordpress/islands/entry.tsx --bundle --minify --format=iife --target
   --alias:next/link=./wordpress/islands/shims/next-link.tsx \
   --alias:next/image=./wordpress/islands/shims/next-image.tsx \
   --alias:next/navigation=./wordpress/islands/shims/next-navigation.ts \
-  --define:process.env.NODE_ENV='"production"' \
+  --define:process.env.NODE_ENV='"production"' --define:process.env='{}' \
   --outfile=wordpress/theme/hotel-central/assets/js/islands.js
 mkdir -p wordpress/dist
 rm -f wordpress/dist/hotel-central-theme.zip wordpress/dist/hotel-central-setup.zip
