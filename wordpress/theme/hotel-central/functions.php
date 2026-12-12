@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HC_THEME_VERSION', '2.0.0' );
+define( 'HC_THEME_VERSION', '2.1.0' );
 
 add_action(
 	'after_setup_theme',
@@ -198,6 +198,7 @@ add_action(
 					'media'    => hc_media_urls(),
 					'brandUrl' => $dir . '/brand/',
 					'restUrl'  => esc_url_raw( rest_url() ),
+					'preview'  => class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->preview->is_preview_mode(),
 					'alt'      => hc_alternates(),
 				),
 				JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
@@ -268,7 +269,7 @@ add_filter(
  * The hotel menu's entries as the Next.js header expects them ({href: "/about", label}), from Appearance → Menus.
  * A page from the import keeps its Next.js path (so the menu marks the current page); any other link keeps its address.
  */
-function hc_menu_items( string $location ): array {
+function hc_menu_items( string $location, bool $with_locale = false ): array {
 	$locations = get_nav_menu_locations();
 	if ( empty( $locations[ $location ] ) ) {
 		return array();
@@ -284,7 +285,7 @@ function hc_menu_items( string $location ): array {
 		if ( 'post_type' === $item->type ) {
 			$next = get_post_meta( (int) $item->object_id, 'hc_next_path', true );
 			if ( $next ) {
-				$href = preg_replace( '#^/' . $lang . '(?=/|$)#', '', $next );
+				$href = $with_locale ? $next : preg_replace( '#^/' . $lang . '(?=/|$)#', '', $next );
 				$href = '' === $href ? '/' : $href;
 			} else {
 				$path = wp_parse_url( get_permalink( (int) $item->object_id ), PHP_URL_PATH ) ?: '/';
@@ -293,7 +294,11 @@ function hc_menu_items( string $location ): array {
 		} else {
 			$href = $item->url;
 		}
-		$out[] = array( 'href' => $href, 'label' => html_entity_decode( wp_strip_all_tags( $item->title ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		$out[] = array(
+			'href'  => $href,
+			'label' => html_entity_decode( wp_strip_all_tags( $item->title ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
+			'page'  => 'post_type' === $item->type,
+		);
 	}
 	return $out;
 }
@@ -304,11 +309,53 @@ function hc_render_header( array $chrome ): string {
 		return '';
 	}
 	$props = $chrome['header']['props'];
-	if ( 'Header' === $chrome['header']['name'] ) {
-		$items = hc_menu_items( 'hotel_menu' );
-		if ( $items ) {
-			$props['dict']['nav']['items'] = $items;
-		}
+	$name = $chrome['header']['name'];
+	$setting = static fn( $key ) => function_exists( 'hc_setting' ) ? hc_setting( $key ) : '';
+	switch ( $name ) {
+		case 'Header':
+			$items = hc_menu_items( 'hotel_menu' );
+			if ( $items ) {
+				$props['dict']['nav']['items'] = $items;
+			}
+			foreach ( array( 'book' => 'hotel_book_label', 'rooms' => 'hotel_rooms_label' ) as $key => $option ) {
+				$props['dict']['nav'][ $key ] = $setting( $option ) ?: $props['dict']['nav'][ $key ];
+			}
+			$props['bookingUrl'] = $setting( 'booking_url' ) ?: null;
+			if ( $setting( 'phone' ) && isset( $props['contact'] ) ) {
+				$props['contact']['phone'] = array( 'display' => $setting( 'phone' ), 'href' => hc_tel( $setting( 'phone' ) ) );
+				$props['contact']['email'] = $setting( 'email' ) ?: $props['contact']['email'];
+			}
+			if ( null === $props['bookingUrl'] ) {
+				unset( $props['bookingUrl'] );
+			}
+			break;
+		case 'DaySpaHeader':
+			$items = hc_menu_items( 'spa_menu', true );
+			if ( $items ) {
+				$props['navigationLinks'] = $items;
+			}
+			$props['bookingUrl'] = $setting( 'spa_booking_url' ) ?: $props['bookingUrl'];
+			$props['c']['book'] = $setting( 'spa_book_label' ) ?: $props['c']['book'];
+			if ( $setting( 'spa_phone' ) ) {
+				$props['phone'] = array( 'display' => $setting( 'spa_phone' ), 'href' => hc_tel( $setting( 'spa_phone' ) ) );
+			}
+			if ( $setting( 'instagram_spa' ) ) {
+				$props['instagramUrl'] = $setting( 'instagram_spa' );
+			}
+			break;
+		case 'ClubHeader':
+			$items = hc_menu_items( 'club_menu', true );
+			if ( $items ) {
+				$props['navigationLinks'] = $items;
+			}
+			$props['c']['join'] = $setting( 'club_join_label' ) ?: $props['c']['join'];
+			if ( $setting( 'club_join_url' ) ) {
+				$props['joinUrl'] = $setting( 'club_join_url' );
+			}
+			if ( $setting( 'instagram_club' ) ) {
+				$props['instagramUrl'] = $setting( 'instagram_club' );
+			}
+			break;
 	}
 	$props = wp_json_encode( $props, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 	return sprintf(

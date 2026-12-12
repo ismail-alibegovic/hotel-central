@@ -25,7 +25,15 @@ add_action(
 );
 
 function hc_contact_submit( WP_REST_Request $req ) {
-	$p = (array) $req->get_json_params();
+	$p = $req->get_json_params();
+	if ( ! is_array( $p ) || strlen( $req->get_body() ) > 16 * 1024 ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'validation' ), 422 );
+	}
+	foreach ( array( 'name', 'email', 'phone', 'subject', 'message', 'company', 'locale' ) as $field ) {
+		if ( isset( $p[ $field ] ) && ! is_string( $p[ $field ] ) ) {
+			return new WP_REST_Response( array( 'ok' => false, 'error' => 'validation' ), 422 );
+		}
+	}
 	if ( ! empty( $p['company'] ) ) { // Bots fill the hidden field; accept silently without sending.
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}
@@ -42,7 +50,7 @@ function hc_contact_submit( WP_REST_Request $req ) {
 	if ( strlen( $message ) < 10 || strlen( $message ) > 5000 ) {
 		$errors['message'] = true;
 	}
-	if ( empty( $p['consent'] ) ) {
+	if ( true !== ( $p['consent'] ?? false ) ) {
 		$errors['consent'] = true;
 	}
 	if ( $errors ) {
@@ -57,9 +65,12 @@ function hc_contact_submit( WP_REST_Request $req ) {
 	}
 	set_transient( $ip_key, $count + 1, 10 * MINUTE_IN_SECONDS );
 
-	$to = function_exists( 'hc_setting' ) ? hc_setting( 'email' ) : '';
-	if ( ! $to ) {
-		$to = get_option( 'admin_email' );
+	$to = defined( 'HC_ENQUIRY_RECIPIENT' ) ? sanitize_email( HC_ENQUIRY_RECIPIENT ) : '';
+	if ( ! $to && 'production' === wp_get_environment_type() ) {
+		$to = function_exists( 'hc_setting' ) ? hc_setting( 'email' ) : '';
+	}
+	if ( ! is_email( $to ) ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'unavailable' ), 503 );
 	}
 	$subject = sanitize_text_field( (string) ( $p['subject'] ?? 'Enquiry' ) );
 	$body    = sprintf(
@@ -71,7 +82,14 @@ function hc_contact_submit( WP_REST_Request $req ) {
 		sanitize_text_field( (string) ( $p['locale'] ?? '' ) ),
 		sanitize_textarea_field( $message )
 	);
-	$sent = wp_mail( $to, '[hotelcentral.ba] ' . $subject . ' — ' . sanitize_text_field( $name ), $body, array( 'Reply-To: ' . sanitize_text_field( $name ) . ' <' . sanitize_email( $email ) . '>' ) );
+	$headers = array( 'Reply-To: ' . sanitize_email( $email ) );
+	$from = defined( 'HC_ENQUIRY_FROM' ) ? sanitize_email( HC_ENQUIRY_FROM ) : '';
+	if ( is_email( $from ) ) {
+		$headers[] = 'From: Hotel Central Website <' . $from . '>';
+	} elseif ( 'production' === wp_get_environment_type() ) {
+		return new WP_REST_Response( array( 'ok' => false, 'error' => 'unavailable' ), 503 );
+	}
+	$sent = wp_mail( $to, '[hotelcentral.ba] ' . $subject . ' — ' . sanitize_text_field( $name ), $body, $headers );
 	if ( ! $sent ) {
 		return new WP_REST_Response( array( 'ok' => false, 'error' => 'unavailable' ), 503 );
 	}

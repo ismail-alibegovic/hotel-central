@@ -24,6 +24,11 @@ function hc_setting_fields(): array {
 		'instagram_hotel' => array( 'Instagram — Hotel Central', false ),
 		'instagram_club'  => array( 'Instagram — Central Fitness Club', false ),
 		'instagram_spa'   => array( 'Instagram — Central Day Spa', false ),
+		'hotel_book_label' => array( 'Hotel header — book button', true ),
+		'hotel_rooms_label' => array( 'Hotel header — rooms link', true ),
+		'spa_book_label'  => array( 'Spa header — book button', true ),
+		'club_join_label' => array( 'Fitness Club header — join button', true ),
+		'club_join_url'   => array( 'Fitness Club header — join button link', true ),
 		'hours_spa'       => array( 'Opening hours — Day Spa', true ),
 		'hours_club'      => array( 'Opening hours — Fitness Club', true ),
 		'hours_cafe'      => array( 'Opening hours — Central Café', true ),
@@ -65,8 +70,8 @@ add_action(
 		foreach ( hc_setting_fields() as $key => list( $label, $translated ) ) {
 			foreach ( $translated ? array( 'en', 'bs' ) : array( '' ) as $lang ) {
 				$id = $lang ? "{$key}_{$lang}" : $key;
-				$c->add_setting( "hc_settings[$id]", array( 'type' => 'option', 'sanitize_callback' => str_contains( $key, 'url' ) || str_starts_with( $key, 'instagram' ) || 'facebook' === $key ? 'esc_url_raw' : 'sanitize_text_field' ) );
-				$c->add_control( "hc_settings[$id]", array( 'section' => 'hotel_central', 'label' => $label . ( $lang ? ' (' . strtoupper( $lang ) . ')' : '' ), 'type' => 'text' ) );
+				$c->add_setting( "hc_settings[$id]", array( 'type' => 'option', 'sanitize_callback' => match ( true ) { str_contains( $key, 'url' ), str_starts_with( $key, 'instagram' ), 'facebook' === $key => 'esc_url_raw', str_starts_with( $key, 'hours_' ) => 'sanitize_textarea_field', str_ends_with( $key, 'email' ) => 'sanitize_email', default => 'sanitize_text_field' } ) );
+				$c->add_control( "hc_settings[$id]", array( 'section' => 'hotel_central', 'label' => $label . ( $lang ? ' (' . strtoupper( $lang ) . ')' : '' ), 'type' => str_starts_with( $key, 'hours_' ) ? 'textarea' : 'text' ) );
 			}
 		}
 	}

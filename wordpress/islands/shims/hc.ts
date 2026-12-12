@@ -6,6 +6,7 @@ export type HC = {
   media: Record<string, string>;
   brandUrl: string;
   restUrl: string;
+  preview?: boolean;
   alt?: Record<string, string | null> | null;
 };
 export const hc = (): HC =>

@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { Window } from "happy-dom";
 import type { Element as HElement } from "happy-dom";
 import { Flight } from "./next/flight.mts";
+import { clientCopy } from "../../src/content/clientCopy";
 import { census, convertChildren, convertElement, resetIds, type ConvertContext, type ElNode, type Island } from "./next/convert.mts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -115,7 +116,7 @@ function makeCtx(seed: string, flight: Flight, dict: Record<string, unknown> | u
       }
       if (tag === "section" && el.getAttribute("data-block") === "eventEnquiry") {
         const props = first("EventEnquiry");
-        if (props) return { name: "EventEnquiry", props };
+        if (props) return { name: "EventEnquiry", props: { ...props, eventCopy: clientCopy.eventForm[locale] } };
       }
       if (tag === "div" && /^relative text-(white|ink)\b/.test(cls) && el.querySelector('button[aria-controls$="-dates"]')) {
         const extra = cls.replace(/^relative text-(white|ink)\s*/, "").trim();
@@ -143,7 +144,7 @@ const cssFiles: string[] = [];
 const pageReport: string[] = [];
 let htmlClass = "";
 
-for (const page of site.pages as { key: string; brand: string; translations: Record<Lang, { elementor: unknown; next_path?: string }> }[]) {
+for (const page of site.pages as { key: string; brand: string; translations: Record<Lang, { elementor: unknown; next_path?: string; seo_title?: string; seo_description?: string; og_image?: string }> }[]) {
   const route = ROUTES[page.key];
   if (!route) {
     warnings.push(`no Next.js route for page ${page.key}`);
@@ -178,6 +179,18 @@ for (const page of site.pages as { key: string; brand: string; translations: Rec
     const elementor: ElNode[] = convertChildren(ctx, main);
     page.translations[lang].elementor = elementor;
     page.translations[lang].next_path = `/${lang}${route === "/" ? "" : route}`;
+    const translation = page.translations[lang];
+    translation.seo_title = doc.title || undefined;
+    translation.seo_description = doc.querySelector('meta[name="description"]')?.getAttribute("content") ?? undefined;
+    const og = doc.querySelector('meta[property="og:image"]')?.getAttribute("content");
+    if (og) {
+      const image = new URL(og, "https://www.hotelcentral.ba").pathname.slice(1);
+      if (image.startsWith("images/") && existsSync(join(ROOT, "public", image))) {
+        translation.og_image = image;
+        if (!media.has(image)) media.set(image, "");
+      }
+    }
+
     pageReport.push(`${page.key}/${lang}: ${JSON.stringify(census(elementor))}`);
 
     // Chrome (header, footer, brand wrapper) once per brand and language.

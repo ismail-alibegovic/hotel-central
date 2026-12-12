@@ -17,7 +17,10 @@ export type BookingSearch = {
  * (checkin, checkout, adults, children); the number of rooms is not supported by the engine
  * and is chosen there. Values are clamped to the engine's limits.
  */
-export function bookingSearchUrl({ checkin, checkout, adults, children }: BookingSearch): string {
+export function bookingSearchUrl(
+  { checkin, checkout, adults, children }: BookingSearch,
+  destination: string = booking.bookingUrl,
+): string {
   const clamp = (n: number, min: number, max: number) => Math.min(Math.max(Math.floor(n) || 0, min), max);
   const q = new URLSearchParams({
     checkin: isoDate(checkin),
@@ -25,5 +28,7 @@ export function bookingSearchUrl({ checkin, checkout, adults, children }: Bookin
     adults: String(clamp(adults, 1, booking.maxAdults)),
     children: String(clamp(children, 0, booking.maxChildren)),
   });
-  return `${booking.bookingUrl}?${q.toString()}`;
+  const target = new URL(destination);
+  for (const [key, value] of q) target.searchParams.set(key, value);
+  return target.href;
 }

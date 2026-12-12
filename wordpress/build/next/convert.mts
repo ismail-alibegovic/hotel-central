@@ -233,10 +233,10 @@ export function convertElement(ctx: ConvertContext, el: HElement, inner = true):
   if (tag === "img") return imageWidget(ctx, el);
   // SVG drawings (the spa's circular seal) only work as SVG, never as Elementor containers.
   if (tag === "svg") return widget(ctx, "html", { html: cleanHtml(ctx, el), _css_classes: "hc-c" });
-  // Tables (the club timetable) and accordions (the FAQ) keep their own markup, so the table stays a table and the
+  // Tables, definition lists and accordions keep their own markup, so their child semantics survive and the
   // questions still open and close. A list made only of questions is one text block, so the lines between them stay.
   const kids = (Array.from(el.children) as unknown as HElement[]).filter((k) => !["script", "template", "noscript"].includes(k.tagName.toLowerCase()));
-  if (tag === "table" || tag === "details" || (kids.length > 0 && kids.every((k) => k.tagName.toLowerCase() === "details")))
+  if (tag === "table" || tag === "dl" || tag === "details" || (kids.length > 0 && kids.every((k) => k.tagName.toLowerCase() === "details")))
     return widget(ctx, "text-editor", { editor: cleanHtml(ctx, el), _css_classes: "hc-c" });
   if (isDecoration(el)) return widget(ctx, "html", { html: cleanHtml(ctx, el), _css_classes: "hc-c" });
   if (isTextBlock(el)) return widget(ctx, "text-editor", { editor: cleanHtml(ctx, el), _css_classes: "hc-c" });

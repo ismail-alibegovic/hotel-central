@@ -24,7 +24,12 @@ function serifSize(lines: string[], measure: number, max: number) {
   return Math.min(max, measure / (longest * 0.7));
 }
 
-function TitleLayer({ room, locale, idx, dir }: { room: Room; locale: Locale; idx: number; dir: number }) {
+type CarouselRoom = Pick<Room, "slug" | "roomTypeId" | "name" | "titleLines" | "sizeLabel" | "highlights" | "images"> & {
+  detailsUrl?: string;
+  bookingUrl?: string;
+};
+
+function TitleLayer({ room, locale, idx, dir }: { room: CarouselRoom; locale: Locale; idx: number; dir: number }) {
   const lines = room.titleLines[locale];
   const vars = {
     "--fs-d": `${serifSize(lines, 42, 7.15)}cqw`,
@@ -52,7 +57,7 @@ function TitleLayer({ room, locale, idx, dir }: { room: Room; locale: Locale; id
   );
 }
 
-export function RoomCarousel({ locale, dict, rooms }: { locale: Locale; dict: Dictionary; rooms: Room[] }) {
+export function RoomCarousel({ locale, dict, rooms }: { locale: Locale; dict: Dictionary; rooms: CarouselRoom[] }) {
   const [[index, dir], setState] = useState<[number, number]>([0, 0]);
   const reduce = useReducedMotionSafe();
   const room = rooms[index];
@@ -79,8 +84,8 @@ export function RoomCarousel({ locale, dict, rooms }: { locale: Locale; dict: Di
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
   };
 
-  const roomHref = href(locale, `/rooms/${room.slug}`);
-  const bookHref = booking.roomUrl(room.roomTypeId);
+  const roomHref = room.detailsUrl || href(locale, `/rooms/${room.slug}`);
+  const bookHref = room.bookingUrl || (room.roomTypeId ? booking.roomUrl(room.roomTypeId) : booking.bookingUrl);
 
   const nextButton = (
     <button
