@@ -15,7 +15,7 @@ import { EventEnquiry } from "@/components/EventEnquiry";
 import { PriceList } from "@/components/dayspa/PriceList";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { altStore } from "@/lib/altLocales";
-import { hc } from "./shims/hc";
+import { hc, wpHref } from "./shims/hc";
 
 const islands: Record<string, ComponentType<never>> = {
   Header,
@@ -35,6 +35,16 @@ window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
   return nativeFetch(input, init);
 };
 
+// Some components write plain <a href="/en/…"> links (the spa and club headers); point them at this site's pages.
+function fixLinks(root: HTMLElement) {
+  root.querySelectorAll<HTMLAnchorElement>('a[href^="/en"], a[href^="/bs"]').forEach((a) => {
+    const from = a.getAttribute("href") ?? "";
+    if (!/^\/(en|bs)(\/|#|$)/.test(from)) return;
+    const to = wpHref(from);
+    if (to !== from) a.setAttribute("href", to);
+  });
+}
+
 function mount(el: HTMLElement) {
   if (el.dataset.mounted) return;
   const C = islands[el.dataset.island ?? ""];
@@ -50,6 +60,7 @@ function mount(el: HTMLElement) {
   const P = C as unknown as ComponentType<Record<string, unknown>>;
   // React draws the same markup as the server HTML it replaces.
   createRoot(el).render(<P {...props} />);
+  new MutationObserver(() => fixLinks(el)).observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["href"] });
 }
 
 function start() {

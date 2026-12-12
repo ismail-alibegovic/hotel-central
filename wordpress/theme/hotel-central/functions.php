@@ -104,16 +104,17 @@ function hc_routes(): array {
 	$routes = get_option( 'hc_routes', array() );
 	$map    = get_option( 'hc_page_map', array() );
 	$out    = array();
+	$link   = fn( $id, $lang ) => function_exists( 'hc_page_link' ) ? hc_page_link( (int) $id, (string) $lang ) : get_permalink( $id );
 	foreach ( $routes as $key => $route ) {
 		foreach ( (array) ( $map[ $key ] ?? array() ) as $lang => $id ) {
-			$out[ '/' . $lang . ( '/' === $route ? '' : $route ) ] = get_permalink( $id );
+			$out[ '/' . $lang . ( '/' === $route ? '' : $route ) ] = $link( $id, $lang );
 		}
 	}
 	// Short addresses the Next.js site redirects (/en/spa → the club, /en/restaurant → the café…).
 	$aliases = array( '/spa' => 'club', '/club-spa' => 'club', '/day-spa' => 'dayspa', '/restaurant' => 'cafe', '/cafe' => 'cafe' );
 	foreach ( $aliases as $path => $key ) {
 		foreach ( (array) ( $map[ $key ] ?? array() ) as $lang => $id ) {
-			$out[ '/' . $lang . $path ] = get_permalink( $id );
+			$out[ '/' . $lang . $path ] = $link( $id, $lang );
 		}
 	}
 	set_transient( 'hc_routes', $out, DAY_IN_SECONDS );

@@ -191,7 +191,7 @@ function hc_site_import( string $media_base = '' ): array {
 				list( $key, $hash ) = array_pad( explode( '#', $item['target'], 2 ), 2, '' );
 				$post_id            = $ids[ $key ][ $lang ] ?? 0;
 				$args               = $hash || ! $post_id
-					? array( 'menu-item-title' => $item['label'], 'menu-item-url' => ( $post_id ? get_permalink( $post_id ) : home_url( '/' ) ) . ( $hash ? "#$hash" : '' ), 'menu-item-type' => 'custom' )
+					? array( 'menu-item-title' => $item['label'], 'menu-item-url' => ( $post_id ? hc_page_link( (int) $post_id, $lang ) : home_url( '/' ) ) . ( $hash ? "#$hash" : '' ), 'menu-item-type' => 'custom' )
 					: array( 'menu-item-title' => $item['label'], 'menu-item-object' => 'page', 'menu-item-object-id' => $post_id, 'menu-item-type' => 'post_type' );
 				$parent_id                   = ! empty( $item['parent'] ) ? ( $item_ids[ $item['parent'] ] ?? 0 ) : 0;
 				$item_ids[ $item['target'] ] = wp_update_nav_menu_item( $menu_id, 0, $args + array( 'menu-item-status' => 'publish', 'menu-item-position' => $i + 1, 'menu-item-parent-id' => $parent_id ) );
@@ -321,6 +321,19 @@ function hc_resolve( $node, string $lang, array $ids, array $media ) {
 	return $node;
 }
 
+/**
+ * A page's address with its language folder (/bs/…). During the import Polylang has no languages loaded yet, so
+ * get_permalink() leaves the folder out; it is added here for every language but English.
+ */
+function hc_page_link( int $id, string $lang ): string {
+	$url  = (string) get_permalink( $id );
+	$home = trailingslashit( home_url() );
+	if ( 'en' === $lang || ! str_starts_with( $url, $home ) || str_starts_with( $url, $home . $lang . '/' ) ) {
+		return $url;
+	}
+	return $home . $lang . '/' . substr( $url, strlen( $home ) );
+}
+
 /** hc-page://key#hash and hc-media://images/… inside text or HTML → this site's addresses. */
 function hc_resolve_string( string $s, string $lang, array $ids, array $media ): string {
 	if ( str_contains( $s, 'hc-page://' ) ) {
@@ -328,7 +341,7 @@ function hc_resolve_string( string $s, string $lang, array $ids, array $media ):
 			'#hc-page://([a-z0-9-]+)(\#[A-Za-z0-9_-]+)?#',
 			function ( $m ) use ( $ids, $lang ) {
 				$id = $ids[ $m[1] ][ $lang ] ?? 0;
-				return ( $id ? get_permalink( $id ) : home_url( '/' ) ) . ( $m[2] ?? '' );
+				return ( $id ? hc_page_link( (int) $id, $lang ) : home_url( '/' ) ) . ( $m[2] ?? '' );
 			},
 			$s
 		);

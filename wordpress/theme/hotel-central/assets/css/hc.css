@@ -103,3 +103,9 @@ body:not(.elementor-editor-active) .hc-img > .elementor-widget-container {
     transition: none !important;
   }
 }
+
+/* Signed-in editors see the WordPress toolbar; keep the fixed site header below it. */
+body.admin-bar header.fixed.top-0 { top: 32px; }
+@media screen and (max-width: 782px) {
+  body.admin-bar header.fixed.top-0 { top: 46px; }
+}
