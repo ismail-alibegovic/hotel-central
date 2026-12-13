@@ -30,6 +30,10 @@ The Playwright scripts under `wordpress/qa/` expect a disposable local WordPress
 
 Two accessibility findings remain on purpose, because they are identical in the approved design and fixing them would change its look: low contrast of some small or faded text, and small link targets (footer contacts and navigation).
 
+## Host without shell access
+
+`bash wordpress/cutover/build.sh <release zip> <output dir> <admin email> <test recipient>` builds `web-root.zip` and `database.sql.gz` with production URLs in throwaway containers, verifies official checksums, imports the content and checks every legacy URL, all 38 pages and their assets before packaging. Upload through the hosting file manager and phpMyAdmin, then fill in the database values in `wp-config.php`. The output holds the database and the first admin password; keep it out of Git.
+
 ## Redirects and hardening
 
 `wordpress/qa/redirect-map.csv` records every known legacy URL with its decision; the plugin ships the 301 and 410 rules in `data/redirects.json`. The plugin also hides user names from the public (sitemap, author pages, REST users list) and turns XML-RPC publishing off.

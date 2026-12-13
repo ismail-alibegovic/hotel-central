@@ -1,0 +1,36 @@
+Options -Indexes
+
+# BEGIN canonical
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^www\.hotelcentral\.ba$ [NC]
+RewriteCond %{HTTP_HOST} hotelcentral\.ba$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://www.hotelcentral.ba%{REQUEST_URI} [R=301,L]
+</IfModule>
+# END canonical
+
+<FilesMatch "^(wp-config\.php|xmlrpc\.php|readme\.html|license\.txt|\.user\.ini)$">
+Require all denied
+</FilesMatch>
+
+# Old price lists and menu PDFs that are not carried over. 302 so they can still be changed.
+RedirectMatch 302 "^/wp-content/uploads/2016/05/wellness-day-spa-eng\.pdf$" "https://www.hotelcentral.ba/dayspa/"
+RedirectMatch 302 "^/wp-content/uploads/2016/05/wellness-day-spa-bos\.pdf$" "https://www.hotelcentral.ba/bs/day-spa/"
+RedirectMatch 302 "^/wp-content/uploads/2019/07/iris-katalog\.pdf$" "https://www.hotelcentral.ba/dayspa/"
+RedirectMatch 302 "^/wp-content/uploads/2019/07/HC-BISTRO-MENI-ISPAVKA\.pdf$" "https://www.hotelcentral.ba/about/cafe/"
+
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
+
+# The PHP version handler is added here by cPanel MultiPHP Manager.
