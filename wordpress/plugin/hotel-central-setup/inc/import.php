@@ -136,7 +136,7 @@ function hc_site_import( string $media_base = '' ): array {
 		}
 	}
 
-	// The approved site's icon (public/icon.svg as a 512px PNG; WordPress does not take SVG). An icon already chosen stays.
+	// The hotel's building symbol from its supplied logo, white on the brand green, 512px. An icon already chosen stays.
 	if ( ! get_option( 'site_icon' ) ) {
 		$icon = hc_import_photo( HC_SETUP_DIR . '/assets/site-icon.png', 'brand/site-icon.png', 'Hotel Central' );
 		if ( $icon ) {
