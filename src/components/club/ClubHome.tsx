@@ -64,16 +64,16 @@ export function ClubHome({ locale, c, images, contact }: { locale: Locale; c: Cl
         </div>
 
         {/* Stats bar */}
-        <dl className="relative border-t border-[var(--cfc-line-dark)] bg-[rgb(14_23_18/0.55)] backdrop-blur-md">
-          <div className="cfc-wrap cfc-max grid grid-cols-2 md:grid-cols-4">
+        <div className="relative border-t border-[var(--cfc-line-dark)] bg-[rgb(14_23_18/0.55)] backdrop-blur-md">
+          <dl className="cfc-wrap cfc-max grid grid-cols-2 md:grid-cols-4">
             {c.stats.map((s, i) => (
               <div key={s.label} className={`flex flex-col gap-1 py-5 md:flex-row md:items-baseline md:gap-4 md:py-7 ${i % 2 ? "pl-5 md:pl-8" : i ? "md:pl-8" : ""} ${i < 3 ? "md:border-r" : ""} ${i % 2 === 0 ? "max-md:border-r" : ""} ${i < 2 ? "max-md:border-b" : ""} border-[var(--cfc-line-dark)]`}>
                 <dt className="cfc-display cfc-num whitespace-nowrap text-[40px] text-white md:text-[56px]">{s.big}</dt>
                 <dd className="text-[12px] font-medium uppercase leading-[1.35] tracking-[0.12em] text-white/60">{s.label}</dd>
               </div>
             ))}
-          </div>
-        </dl>
+          </dl>
+        </div>
       </section>
 
       {/* ───────────── Our club ───────────── */}

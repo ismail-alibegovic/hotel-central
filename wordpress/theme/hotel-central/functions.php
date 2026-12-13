@@ -196,6 +196,7 @@ add_action(
 					'nextPath' => hc_next_path(),
 					'routes'   => hc_routes(),
 					'media'    => hc_media_urls(),
+					'variants' => function_exists( 'hc_variant_map' ) ? hc_variant_map() : array(),
 					'brandUrl' => $dir . '/brand/',
 					'restUrl'  => esc_url_raw( rest_url() ),
 					'preview'  => class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->preview->is_preview_mode(),
@@ -231,31 +232,66 @@ add_filter( 'run_wptexturize', '__return_false' );
 add_filter( 'hello_elementor_page_title', '__return_false' );
 add_filter( 'hello_elementor_header_footer', '__return_true' );
 
+/** How the Next.js site offers each photo (its `sizes`, or a fixed width), written by the build. */
+function hc_image_sizes( string $key ): ?array {
+	static $all = null;
+	if ( null === $all ) {
+		$file = get_stylesheet_directory() . '/assets/image-sizes.json';
+		$all  = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array();
+	}
+	return $all[ $key ] ?? null;
+}
+
+/** ` srcset="…" sizes="…"` for a photo, as next/image writes them; empty when the plugin has no copies of it. */
+function hc_srcset_attrs( string $url, string $key ): string {
+	$entry = hc_image_sizes( $key );
+	if ( ! $entry || ! function_exists( 'hc_srcset' ) ) {
+		return '';
+	}
+	$set = hc_srcset( $url, (string) $entry['sizes'], (int) $entry['width'] );
+	if ( ! $set ) {
+		return '';
+	}
+	// sizes goes first: the browser must know it before it reads the candidates.
+	return ( $entry['sizes'] ? ' sizes="' . esc_attr( $entry['sizes'] ) . '"' : '' ) . ' srcset="' . esc_attr( $set ) . '"';
+}
+
 /**
  * Image widgets: the classes set on the widget (Advanced → CSS Classes) go onto the photo itself, as on Next.js,
- * where the classes sit on the <img>. Elementor's size attributes and srcset stay out of the way.
+ * where the classes sit on the <img>. Elementor's size attributes and srcset make way for the site's own.
  */
 add_filter(
 	'elementor/widget/render_content',
 	function ( $content, $widget ) {
 		if ( 'image' !== $widget->get_name() ) {
-			return $content;
+			// Photos inside text and HTML widgets carry their key in data-hc-sizes.
+			return preg_replace_callback(
+				'/<img\b([^>]*?)\sdata-hc-sizes="([0-9a-f]{8})"([^>]*)>/',
+				static function ( $m ) {
+					$attrs = $m[1] . $m[3];
+					$set   = preg_match( '/\ssrc="([^"]+)"/', $attrs, $src ) ? hc_srcset_attrs( $src[1], $m[2] ) : '';
+					return '<img' . $set . $attrs . '>';
+				},
+				$content
+			);
 		}
 		$classes = (string) $widget->get_settings( '_css_classes' );
 		if ( ! str_contains( $classes, 'hc-img' ) ) {
 			return $content;
 		}
-		$extra = esc_attr( trim( str_replace( 'hc-img', '', $classes ) ) );
+		$key   = preg_match( '/\bhcz-([0-9a-f]{8})\b/', $classes, $k ) ? $k[1] : '';
+		$extra = esc_attr( trim( preg_replace( '/\bhc-img\b|\bhcz-[0-9a-f]{8}\b/', '', $classes ) ) );
 		return preg_replace_callback(
 			'/<img\b([^>]*)>/',
-			function ( $m ) use ( $extra ) {
+			function ( $m ) use ( $extra, $key ) {
 				$attrs = preg_replace( '/\s(srcset|sizes|width|height)="[^"]*"/', '', $m[1] );
 				if ( preg_match( '/\sclass="[^"]*"/', $attrs ) ) {
 					$attrs = preg_replace( '/\sclass="([^"]*)"/', ' class="$1 ' . $extra . '"', $attrs, 1 );
 				} else {
 					$attrs .= ' class="' . $extra . '"';
 				}
-				return '<img' . $attrs . '>';
+				$set = $key && preg_match( '/\ssrc="([^"]+)"/', $attrs, $src ) ? hc_srcset_attrs( $src[1], $key ) : '';
+				return '<img' . $set . $attrs . '>';
 			},
 			$content,
 			1

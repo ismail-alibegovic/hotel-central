@@ -8,7 +8,7 @@ The child theme preserves the design and interactive components of the Hotel Cen
 2. Install Hello Elementor, Elementor Free and Polylang Free from WordPress.org. Activate both plugins.
 3. Upload and activate `dist/hotel-central-theme.zip` as a theme and `dist/hotel-central-setup.zip` as a plugin.
 4. Place the media from the same build in a readable directory outside the web root. Preserve its `images/` hierarchy. In **Tools → Hotel Central import**, supply the absolute path to the media directory. Use a clean database. A failed media import stops before pages are created and can be retried after correcting media access.
-5. Save **Settings → Permalinks** with the post-name structure. Confirm the Hotel Central child theme is active in **Appearance → Themes**. Open both homepages after the first web request.
+5. Save **Settings → Permalinks** with the post-name structure. The import activates the Hotel Central child theme itself; confirm it in **Appearance → Themes**. Open both homepages after the first web request.
 6. Configure the approved mail transport and recipient before enabling delivery. Set `HC_ENQUIRY_FROM` to a sender authorized by the transport and `HC_ENQUIRY_RECIPIENT` to the official recipient. The form sends through `wp_mail` with the visitor’s address as Reply-To. Non-production requires an explicit recipient. Use a mail sink for automated tests. The privacy copy must identify the actual transport used at launch.
 
 The importer updates site configuration and removes three stock-content slugs. Use a fresh install for a full import and take a database snapshot before a replacement import.
@@ -17,13 +17,29 @@ The importer updates site configuration and removes three stock-content slugs. U
 
 - Open **Pages → Edit with Elementor** and use the widget Content tab for text, photos and links. Use Elementor’s Structure panel to reorder containers and duplicate styled sections.
 - The **Hotel Central** widgets expose reservation labels, room slides, SPA treatment prices and conference form copy.
-- Use **Appearance → Customize → Hotel Central** for shared contact values, selected header labels and booking links. Edit page-specific contact or hours copy in that page’s Elementor widgets.
+- Use **Appearance → Customize → Hotel Central** for shared contact values, selected header labels and booking links. A new phone number or email entered there replaces the imported one on every public page. Edit opening hours and other page-specific copy in that page’s Elementor widgets.
 - Use **Appearance → Menus** for brand menus and **Templates → Saved Templates** for translated footers.
+- Photos uploaded to the Media Library get smaller WebP copies automatically, so pages load the size the screen needs. This requires WebP support in the server’s image library (GD or Imagick); without it the original file is served.
+- Elementor may show an advert pop-up (“Angie”) in the editor. Close it; do not install it.
 
 ## Build and verify
 
 Run `bash wordpress/build/package.sh` from the checked-out commit. It builds the Next.js pages, generates the Elementor import and updates the theme and plugin ZIPs. The setup plugin’s `data/site.json` lists the required media relative to `public/`.
 
-The Playwright scripts under `wordpress/qa/` expect the local WordPress install to be running. Run `editor.mjs` first so its temporary content change is reversed before screenshots. Pass `HC_EDITOR_USER` and `HC_EDITOR_PASSWORD_FILE` through the local environment and keep that password file out of Git. `functional.mjs` also requires an isolated loopback instance and local mail sink. Run `visual.mjs` to capture the 38 pages at three widths. Set `HC_QA_OUTPUT` to write reports and screenshots to a chosen directory.
+The Playwright scripts under `wordpress/qa/` expect a disposable local WordPress install. `editor.mjs` and `editor-controls.mjs` change content (the latter does not restore it), so re-import before running `visual.mjs` or `functional.mjs`. Pass `HC_EDITOR_USER` and `HC_EDITOR_PASSWORD_FILE` through the local environment and keep that password file out of Git. `functional.mjs` also requires an isolated loopback instance and local mail sink. `visual.mjs` compares the 38 pages at three widths with the reference site. `axe.mjs` (path to `axe.min.js` in `HC_AXE_FILE`) checks them for accessibility; `HC_TARGET=reference` runs the same check on the Next.js site. Set `HC_QA_OUTPUT` to write reports and screenshots to a chosen directory.
 
-The CSV in `wordpress/qa/redirect-map.csv` records legacy URLs, reference aliases, current canonical paths and items awaiting a content decision. The plugin ships exact rules in `data/redirects.json`. Review the CSV before cutover.
+Two accessibility findings remain on purpose, because they are identical in the approved design and fixing them would change its look: low contrast of some small or faded text, and small link targets (footer contacts and navigation).
+
+## Redirects and hardening
+
+`wordpress/qa/redirect-map.csv` records every known legacy URL with its decision; the plugin ships the 301 and 410 rules in `data/redirects.json`. The plugin also hides user names from the public (sitemap, author pages, REST users list) and turns XML-RPC publishing off.
+
+## Check email delivery after the move
+
+The local tests only prove that the form hands a correct message to `wp_mail`. On the live host, after the approved mail transport is configured:
+
+1. Define `HC_ENQUIRY_FROM` (sender the transport may use) and `HC_ENQUIRY_RECIPIENT` set to the approved **test** address in `wp-config.php`.
+2. Submit the enquiry form on the English and the Bosnian conference page with obviously fictitious data and “TEST” in the message.
+3. In the received messages check: arrival within 5 minutes, not in spam, correct From and Reply-To, correct language, and `spf=pass`, `dkim=pass` and `dmarc` in the message headers.
+4. Change `HC_ENQUIRY_RECIPIENT` to the official hotel address only after that, with the hotel’s approval.
+5. If nothing arrives or a check fails, treat the form as not working: fix the transport before opening the site, or keep the old one.

@@ -14,7 +14,7 @@ source,action,wordpress_target,language,evidence,rationale
 /bs/centralfitnessclub/timetable,301,/bs/central-fitness-club/raspored/,bs,manual-discovery; vercel-reference,Reference path alias
 /bs/club-spa,301,/bs/central-fitness-club/,bs,manual-discovery; vercel-alias,Reference redirect
 /bs/contact,301,/bs/kontakt/,bs,manual-discovery; published-backup; vercel-reference,Relevant replacement
-/bs/covid-19-travel-info-and-safety-at-hotel-central-sarajevo-2,review,,bs,manual-discovery; published-backup,No approved equivalent; decide preservation or retirement
+/bs/covid-19-travel-info-and-safety-at-hotel-central-sarajevo-2,410,,bs,manual-discovery; published-backup,Outdated COVID-19 information
 /bs/day-spa,keep,/bs/day-spa/,bs,manual-discovery; vercel-alias,Reference redirect
 /bs/dayspa,301,/bs/day-spa/,bs,manual-discovery; vercel-reference,Reference path alias
 /bs/facilities,301,/bs/pocetna/,bs,manual-discovery; published-backup,Relevant replacement
@@ -26,9 +26,9 @@ source,action,wordpress_target,language,evidence,rationale
 /bs/location,301,/bs/lokacija/,bs,manual-discovery; vercel-reference,Reference path alias
 /bs/meetings-events,301,/bs/konferencije/,bs,manual-discovery; vercel-reference,Reference path alias
 /bs/nasa-lokacija,301,/bs/lokacija/,bs,manual-discovery; published-backup,Relevant replacement
-/bs/news/hotel-central-podrzava-29-sff,review,,bs,manual-discovery; published-backup,No approved equivalent; decide preservation or retirement
-/bs/news/jazz-fest-sarajevo-2,review,,bs,manual-discovery; published-backup,No approved equivalent; decide preservation or retirement
-/bs/news/the-international-theater-festival-mess,review,,bs,manual-discovery; published-backup,No approved equivalent; decide preservation or retirement
+/bs/news/hotel-central-podrzava-29-sff,410,,bs,manual-discovery; published-backup,Old news post; the new site has no news section
+/bs/news/jazz-fest-sarajevo-2,410,,bs,manual-discovery; published-backup,Old news post; the new site has no news section
+/bs/news/the-international-theater-festival-mess,410,,bs,manual-discovery; published-backup,Old news post; the new site has no news section
 /bs/privacy-policy,301,/bs/politika-privatnosti/,bs,manual-discovery; vercel-reference,Reference path alias
 /bs/restaurant,301,/bs/o-nama/central-cafe/,bs,manual-discovery; vercel-alias,Reference redirect
 /bs/rooms,301,/bs/sobe/,bs,manual-discovery; published-backup; vercel-reference,Relevant replacement
@@ -45,7 +45,7 @@ source,action,wordpress_target,language,evidence,rationale
 /bs/rooms/superior-double-room,301,/bs/sobe/superior-dvokrevetna-soba/,bs,manual-discovery; vercel-reference,Reference path alias
 /bs/rooms/superior-dvokrevetna-soba,301,/bs/sobe/superior-dvokrevetna-soba/,bs,manual-discovery; published-backup,Relevant replacement
 /bs/spa,301,/bs/central-fitness-club/,bs,manual-discovery; vercel-alias,Reference redirect
-/bs/specials,review,,bs,manual-discovery; published-backup,No approved equivalent; decide preservation or retirement
+/bs/specials,301,/bs/sobe/,bs,manual-discovery; published-backup,Offers page; the rooms page is where rates are booked
 /bs/westwood-club-spa,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
 /bs/westwood-club-spa/classes,301,/bs/central-fitness-club/raspored/,bs,manual-discovery; published-backup,Relevant replacement
 /bs/westwood-club-spa/gym,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
@@ -53,7 +53,7 @@ source,action,wordpress_target,language,evidence,rationale
 /bs/westwood-club-spa/pool-spa,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
 /bs/westwood-club-spa/results,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
 /bs/westwood-club-spa/staff,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
-/category/news,review,,en,live-sitemap; manual-discovery; repository-audit,No approved equivalent; decide preservation or retirement
+/category/news,410,,en,live-sitemap; manual-discovery; repository-audit,News archive; the new site has no news section
 /club-spa,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /club-spa/classes,301,/centralfitnessclub/timetable/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /club-spa/gym,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
@@ -62,9 +62,9 @@ source,action,wordpress_target,language,evidence,rationale
 /club-spa/results,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /club-spa/staff,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /contact,keep,/contact/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
-/covid-19-travel-info-and-safety-at-hotel-central-sarajevo,review,,en,live-sitemap; manual-discovery; published-backup; repository-audit,No approved equivalent; decide preservation or retirement
-/dflip_category/katalog,review,,en,live-sitemap; manual-discovery; repository-audit,No approved equivalent; decide preservation or retirement
-/element_category/elements,review,,en,live-sitemap; manual-discovery; repository-audit,No approved equivalent; decide preservation or retirement
+/covid-19-travel-info-and-safety-at-hotel-central-sarajevo,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Outdated COVID-19 information
+/dflip_category/katalog,410,,en,live-sitemap; manual-discovery; repository-audit,Plugin archive with no replacement
+/element_category/elements,410,,en,live-sitemap; manual-discovery; repository-audit,Theme demo archive
 /en,301,/,en,manual-discovery; vercel-reference,Reference path alias
 /en/about,301,/about/,en,manual-discovery; vercel-reference,Reference path alias
 /en/about/cafe,301,/about/cafe/,en,manual-discovery; vercel-reference,Reference path alias
@@ -97,9 +97,9 @@ source,action,wordpress_target,language,evidence,rationale
 /faq,301,/about/faq/,en,manual-discovery,Relevant replacement
 /galerija-slika,301,/rooms/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /home,301,/,en,manual-discovery; published-backup,Relevant replacement
-/news/hotel-central-supports-29th-sff,review,,en,live-sitemap; manual-discovery; published-backup,No approved equivalent; decide preservation or retirement
-/news/jazz-fest-sarajevo,review,,en,live-sitemap; manual-discovery; published-backup; repository-audit,No approved equivalent; decide preservation or retirement
-/news/the-international-theater-festival-mess-2,review,,en,manual-discovery; published-backup; repository-audit,No approved equivalent; decide preservation or retirement
+/news/hotel-central-supports-29th-sff,410,,en,live-sitemap; manual-discovery; published-backup,Old news post; the new site has no news section
+/news/jazz-fest-sarajevo,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Old news post; the new site has no news section
+/news/the-international-theater-festival-mess-2,410,,en,manual-discovery; published-backup; repository-audit,Old news post; the new site has no news section
 /our-location,301,/location/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /our-location-2,301,/location/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /portfolio-items/donec-pulvinar-molestie,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
@@ -114,10 +114,10 @@ source,action,wordpress_target,language,evidence,rationale
 /portfolio-items/suspendisse-lectus-lectus,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
 /portfolio-items/ut-consequat-augue-odio,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
 /portfolio-items/vestibulum-et-dolor-congue,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
-/portfolio_category/pool-and-beach,review,,en,live-sitemap; manual-discovery; repository-audit,No approved equivalent; decide preservation or retirement
-/portfolio_category/restaurants,review,,en,live-sitemap; manual-discovery; repository-audit,No approved equivalent; decide preservation or retirement
-/portfolio_category/rooms,review,,en,live-sitemap; manual-discovery; repository-audit,No approved equivalent; decide preservation or retirement
-/portfolio_category/spa,review,,en,live-sitemap; manual-discovery; repository-audit,No approved equivalent; decide preservation or retirement
+/portfolio_category/pool-and-beach,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; repository-audit,The pool is part of the Fitness Club
+/portfolio_category/restaurants,301,/about/cafe/,en,live-sitemap; manual-discovery; repository-audit,Replaced by the Central Café page
+/portfolio_category/rooms,301,/rooms/,en,live-sitemap; manual-discovery; repository-audit,Replaced by the rooms page
+/portfolio_category/spa,301,/dayspa/,en,live-sitemap; manual-discovery; repository-audit,Replaced by the Day Spa page
 /rooms,keep,/rooms/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /rooms/business-room-double-twin-single-use,301,/rooms/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /rooms/deluxe-superior-double-twin,301,/rooms/superior-double-room/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
@@ -126,5 +126,5 @@ source,action,wordpress_target,language,evidence,rationale
 /rooms/presidental-suite,301,/rooms/presidential-suite/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /rooms/single-room,keep,/rooms/single-room/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
 /rooms/standard-twin-double,keep,/rooms/standard-twin-double/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
-/uncategorized/hotel-central-supports-29th-sff,review,,en,manual-discovery; repository-audit,No approved equivalent; decide preservation or retirement
-/uncategorized/the-international-theater-festival-mess-2,review,,en,live-sitemap; manual-discovery,No approved equivalent; decide preservation or retirement
+/uncategorized/hotel-central-supports-29th-sff,410,,en,manual-discovery; repository-audit,Old news post; the new site has no news section
+/uncategorized/the-international-theater-festival-mess-2,410,,en,live-sitemap; manual-discovery,Old news post; the new site has no news section

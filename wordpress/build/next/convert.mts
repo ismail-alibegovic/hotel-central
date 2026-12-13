@@ -28,6 +28,8 @@ export type ConvertContext = {
   link: (href: string) => string | null;
   /** Called for every photo: returns the media path ("images/x.jpg") for a Next.js image URL. */
   media: (src: string, alt: string) => string | null;
+  /** Records how Next.js offers a photo (its `sizes`, or its fixed width) and returns the key of that record. */
+  imageSizes: (img: HElement) => string;
   /** Decides whether an element is the root of an interactive island, and with which props. */
   island: (el: HElement) => Island | null;
   /** Inline styles turned into classes are collected here (class → declarations). */
@@ -173,17 +175,20 @@ function cleanHtml(ctx: ConvertContext, el: HElement): string {
     if (e.tagName.toLowerCase() === "img") {
       const p = ctx.media(e.getAttribute("src") ?? "", e.getAttribute("alt") ?? "");
       if (p) e.setAttribute("src", `hc-media://${p}`);
+      if (e.getAttribute("srcset")) e.setAttribute("data-hc-sizes", ctx.imageSizes(e));
       e.removeAttribute("srcset");
       e.removeAttribute("sizes");
     }
+    // A paragraph of its own stays a box; hc.css unwraps only the bare ones WordPress adds around inline text.
+    if (e.tagName.toLowerCase() === "p" && !e.getAttribute("class")) e.setAttribute("class", "hc-p");
     // pathLength-drawn decorative lines start hidden in the prerender ("0 1"): the theme draws them in
     if (e.tagName.toLowerCase() === "path" && e.getAttribute("pathlength") === "1" && e.getAttribute("stroke-dasharray") === "0 1") {
       e.setAttribute("class", [e.getAttribute("class") ?? "", "hc-a-draw"].join(" ").trim());
     }
   }
   rewriteLinks(ctx, copy);
-  // empty comments React leaves between text nodes
-  return copy.outerHTML.replace(/<!--\s*-->/g, "").replace(/\n+/g, " ");
+  // React's empty comments between text nodes stay: they keep the text shaped (and wrapped) as on Next.js.
+  return copy.outerHTML.replace(/\n+/g, " ");
 }
 
 function isTextBlock(el: HElement): boolean {
@@ -212,7 +217,7 @@ function imageWidget(ctx: ConvertContext, img: HElement): ElNode {
   return widget(ctx, "image", {
     image: { url: path ? `hc-media://${path}` : src, id: "" },
     image_size: "full",
-    _css_classes: `hc-img ${elementClasses(ctx, img)}`.trim(),
+    _css_classes: `hc-img ${img.getAttribute("srcset") ? `hcz-${ctx.imageSizes(img)} ` : ""}${elementClasses(ctx, img)}`.trim(),
   });
 }
 

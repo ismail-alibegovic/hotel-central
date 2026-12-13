@@ -18,10 +18,12 @@ define( 'HC_SETUP_DIR', __DIR__ );
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/shortcodes.php';
 require_once __DIR__ . '/inc/seo.php';
+require_once __DIR__ . '/inc/images.php';
 require_once __DIR__ . '/inc/island-elements.php';
 require_once __DIR__ . '/inc/import.php';
 require_once __DIR__ . '/inc/contact.php';
 require_once __DIR__ . '/inc/redirects.php';
+require_once __DIR__ . '/inc/hardening.php';
 
 /*
  * Polylang only loads its API (PLL(), pll_*) in a context it recognises; a script that loads WordPress

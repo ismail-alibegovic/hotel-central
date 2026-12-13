@@ -59,6 +59,18 @@ function hc_site_import( string $media_base = '' ): array {
 		}
 	}
 	update_option( 'hc_settings', $flat );
+	// What the imported pages say: a later change in the Customizer replaces these everywhere (settings.php).
+	update_option( 'hc_settings_imported', $flat );
+
+	// The menus below are stored for the active theme, so it has to be ours (a new install may still run its starter theme).
+	if ( 'hotel-central' !== get_stylesheet() ) {
+		if ( ! wp_get_theme( 'hotel-central' )->exists() ) {
+			hc_import_log( 'Install the Hotel Central theme first (Appearance → Themes), then run the import again.' );
+			return $GLOBALS['hc_import_log'];
+		}
+		switch_theme( 'hotel-central' );
+		hc_import_log( 'Activated the Hotel Central theme.' );
+	}
 
 	// 2. Elementor: no default colours or fonts (the theme carries the three brands), Hello Elementor with our child theme.
 	update_option( 'elementor_disable_color_schemes', 'yes' );

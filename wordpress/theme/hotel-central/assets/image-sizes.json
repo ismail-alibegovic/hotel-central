@@ -1,0 +1,158 @@
+{
+ "43280aa1": {
+  "sizes": "100vw",
+  "width": 0
+ },
+ "67a7e2ae": {
+  "sizes": "(min-width: 1024px) 22vw, 34vw",
+  "width": 0
+ },
+ "5cbcc290": {
+  "sizes": "(min-width: 1024px) 32vw, 74vw",
+  "width": 0
+ },
+ "29806bab": {
+  "sizes": "(min-width: 1024px) 46vw, 92vw",
+  "width": 0
+ },
+ "479833dd": {
+  "sizes": "58vw",
+  "width": 0
+ },
+ "dc51a3a2": {
+  "sizes": "18vw",
+  "width": 0
+ },
+ "25175f4a": {
+  "sizes": "82vw",
+  "width": 0
+ },
+ "7e019435": {
+  "sizes": "30vw",
+  "width": 0
+ },
+ "e86338c4": {
+  "sizes": "(min-width: 768px) 48vw, 92vw",
+  "width": 0
+ },
+ "5d3f00fe": {
+  "sizes": "",
+  "width": 54
+ },
+ "bb525602": {
+  "sizes": "",
+  "width": 104
+ },
+ "598cdeb3": {
+  "sizes": "31vw",
+  "width": 0
+ },
+ "aac15c1e": {
+  "sizes": "20vw",
+  "width": 0
+ },
+ "00a251ff": {
+  "sizes": "17vw",
+  "width": 0
+ },
+ "c2dc3afb": {
+  "sizes": "40vw",
+  "width": 0
+ },
+ "3437d205": {
+  "sizes": "56vw",
+  "width": 0
+ },
+ "4b9bb046": {
+  "sizes": "50vw",
+  "width": 0
+ },
+ "827e604a": {
+  "sizes": "16vw",
+  "width": 0
+ },
+ "b36e24aa": {
+  "sizes": "(min-width: 1024px) 16vw, 42vw",
+  "width": 0
+ },
+ "f7edd2b9": {
+  "sizes": "(min-width: 768px) 200px, 150px",
+  "width": 0
+ },
+ "ca5c30d1": {
+  "sizes": "(min-width: 1024px) 50vw, 100vw",
+  "width": 0
+ },
+ "db207c9a": {
+  "sizes": "(min-width: 1024px) 20vw, 40vw",
+  "width": 0
+ },
+ "f7a11a6f": {
+  "sizes": "(min-width: 1024px) 40vw, 50vw",
+  "width": 0
+ },
+ "179a52f3": {
+  "sizes": "(min-width: 1024px) 46vw, 100vw",
+  "width": 0
+ },
+ "bdd67af9": {
+  "sizes": "(min-width: 768px) 30vw, 60vw",
+  "width": 0
+ },
+ "66fa0ab4": {
+  "sizes": "(min-width: 768px) 28vw, 55vw",
+  "width": 0
+ },
+ "747f586b": {
+  "sizes": "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  "width": 0
+ },
+ "4c910a80": {
+  "sizes": "(min-width: 1024px) 320px, 0px",
+  "width": 0
+ },
+ "07d178d4": {
+  "sizes": "(min-width: 768px) 24vw, 46vw",
+  "width": 0
+ },
+ "35b42410": {
+  "sizes": "340px",
+  "width": 0
+ },
+ "6f70e5c5": {
+  "sizes": "",
+  "width": 150
+ },
+ "db063879": {
+  "sizes": "(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 92vw",
+  "width": 0
+ },
+ "b3b7960f": {
+  "sizes": "(min-width: 768px) 44vw, 92vw",
+  "width": 0
+ },
+ "000c11e9": {
+  "sizes": "(min-width: 768px) 50vw, 100vw",
+  "width": 0
+ },
+ "8176c363": {
+  "sizes": "(min-width: 768px) 18vw, 40vw",
+  "width": 0
+ },
+ "f1de27f6": {
+  "sizes": "(min-width: 768px) 45vw, 100vw",
+  "width": 0
+ },
+ "5ac8b3f8": {
+  "sizes": "360px",
+  "width": 0
+ },
+ "16cb5a47": {
+  "sizes": "",
+  "width": 60
+ },
+ "1ad99b59": {
+  "sizes": "(min-width: 768px) 42vw, 100vw",
+  "width": 0
+ }
+}

@@ -20,7 +20,7 @@ const home = new URL("/", base).href;
 async function update(control, value, verify) {
   await control.fill(value);
   await control.press("Tab");
-  const publish = editor.locator("#elementor-panel-saver-button-publish:visible, [data-testid='editor-top-bar-publish-button']:visible, [data-testid='editor-top-bar-save-button']:visible").first();
+  const publish = editor.locator("#elementor-panel-saver-button-publish, [data-testid=editor-top-bar-publish-button], [data-testid=editor-top-bar-save-button]").filter({ visible: true }).first();
   if (await publish.count()) await publish.click();
   else await editor.getByRole("button", { name: /^(publish|update|save)$/i }).first().click();
   await expect.poll(async () => {

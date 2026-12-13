@@ -1,5 +1,5 @@
 import { forwardRef, type CSSProperties, type ImgHTMLAttributes } from "react";
-import { wpSrc } from "./hc";
+import { wpSrc, wpSrcSet } from "./hc";
 
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
   src: string | { src: string };
@@ -16,11 +16,14 @@ const fillStyle: CSSProperties = { position: "absolute", height: "100%", width: 
 /** next/image as a plain <img>, the way Next.js renders it, with the photo from WordPress. */
 const Image = forwardRef<HTMLImageElement, Props>(function Image({ src, fill, priority, quality: _q, placeholder: _ph, blurDataURL: _b, unoptimized: _u, sizes, style, ...rest }, ref) {
   const s = typeof src === "string" ? src : src.src;
+  const offered = fill ? sizes || "100vw" : sizes;
+  const image = wpSrcSet(wpSrc(s), offered, Number(rest.width) || 0);
   return (
     <img
       ref={ref}
-      src={wpSrc(s)}
-      sizes={fill ? sizes : undefined}
+      sizes={image.srcSet ? offered : undefined}
+      srcSet={image.srcSet}
+      src={image.src}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       style={fill ? { ...fillStyle, ...style } : { color: "transparent", ...style }}

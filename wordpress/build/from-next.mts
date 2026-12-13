@@ -12,10 +12,12 @@
  *     theme mounts with the very same React components (wordpress/islands);
  * and copies the compiled CSS and fonts of the Next.js build into the theme.
  */
+import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Window } from "happy-dom";
+import sharp from "sharp";
 import type { Element as HElement } from "happy-dom";
 import { Flight } from "./next/flight.mts";
 import { clientCopy } from "../../src/content/clientCopy";
@@ -63,6 +65,18 @@ const warnings: string[] = [];
 const media = new Map<string, string>(); // path → alt
 for (const m of site.media as { path: string; alt: string }[]) media.set(m.path, m.alt);
 const css = new Map<string, string>();
+/** How Next.js offers each photo: key → `sizes`, or the fixed width of its 1x/2x variant. */
+const imageSizes: Record<string, { sizes: string; width: number }> = {};
+
+function recordSizes(img: HElement): string {
+  const density = /\s2x\b/.test(img.getAttribute("srcset") ?? "") || /\s1x\b/.test(img.getAttribute("srcset") ?? "");
+  const entry = density
+    ? { sizes: "", width: Number(img.getAttribute("width")) }
+    : { sizes: img.getAttribute("sizes") ?? "", width: 0 };
+  const key = createHash("sha1").update(JSON.stringify(entry)).digest("hex").slice(0, 8);
+  imageSizes[key] = entry;
+  return key;
+}
 
 function mediaPath(src: string): string | null {
   let p = src;
@@ -100,6 +114,7 @@ function makeCtx(seed: string, flight: Flight, dict: Record<string, unknown> | u
   return {
     seed,
     css,
+    imageSizes: recordSizes,
     warnings,
     link: linkFor,
     media: (src, alt) => {
@@ -244,7 +259,20 @@ writeFileSync(join(cssOut, "generated.css"), gen);
 
 // Brand logos used by the headers and footers.
 mkdirSync(join(THEME, "assets", "brand"), { recursive: true });
-for (const f of readdirSync(join(ROOT, "public", "brand"))) copyFileSync(join(ROOT, "public", "brand", f), join(THEME, "assets", "brand", f));
+// Their smaller WebP copies, as next/image serves them (the media library's photos get theirs on upload, in PHP).
+const brandWidths: Record<string, number> = {};
+for (const f of readdirSync(join(ROOT, "public", "brand"))) {
+  const source = join(ROOT, "public", "brand", f);
+  copyFileSync(source, join(THEME, "assets", "brand", f));
+  if (!/\.png$/.test(f)) continue;
+  const original = (await sharp(source).metadata()).width!;
+  for (const width of [96, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048].filter((w) => w < original).concat(original)) {
+    await sharp(source).resize({ width }).webp({ quality: 75 }).toFile(join(THEME, "assets", "brand", f.replace(/\.png$/, `-hc${width}.webp`)));
+  }
+  brandWidths[f] = original;
+}
+writeFileSync(join(THEME, "assets", "brand", "variants.json"), JSON.stringify(brandWidths, null, 1));
+writeFileSync(join(THEME, "assets", "image-sizes.json"), JSON.stringify(imageSizes, null, 1));
 
 // ---- site.json -----------------------------------------------------------------------------------------------------
 site.generatedFrom = "Next.js prerender (wordpress/build/from-next.mts)";

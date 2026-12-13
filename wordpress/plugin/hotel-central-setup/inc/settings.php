@@ -56,6 +56,49 @@ function hc_tel( string $phone ): string {
 	return 'tel:' . preg_replace( '/[^0-9+]/', '', $phone );
 }
 
+/**
+ * The imported pages and footers carry the phone numbers and e-mails as ordinary text, so staff can see and edit them in
+ * place. When one is changed in the Customizer, the old value is replaced in every public page, including its tel: and
+ * mailto: links.
+ *
+ * @return array<string,string> old => new
+ */
+function hc_contact_replacements(): array {
+	$old = get_option( 'hc_settings_imported', array() );
+	$new = get_option( 'hc_settings', array() );
+	$out = array();
+	foreach ( array( 'phone', 'spa_phone', 'club_phone', 'email', 'spa_email' ) as $key ) {
+		$from = trim( (string) ( $old[ $key ] ?? '' ) );
+		$to   = trim( (string) ( $new[ $key ] ?? '' ) );
+		if ( '' === $from || '' === $to || $from === $to ) {
+			continue;
+		}
+		if ( str_ends_with( $key, 'email' ) ) {
+			if ( is_email( $to ) ) {
+				$out[ $from ] = $to;
+			}
+		} elseif ( preg_match( '~^\+?[0-9 ()/.-]{6,30}$~D', $to ) ) {
+			$out[ $from ]                          = $to;
+			$out[ substr( hc_tel( $from ), 4 ) ] = substr( hc_tel( $to ), 4 );
+		}
+	}
+	return $out;
+}
+
+add_action(
+	'template_redirect',
+	static function (): void {
+		if ( isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only.
+			return;
+		}
+		$replace = hc_contact_replacements();
+		if ( $replace ) {
+			ob_start( static fn( string $html ): string => strtr( $html, $replace ) );
+		}
+	},
+	0
+);
+
 add_action(
 	'customize_register',
 	function ( WP_Customize_Manager $c ) {
