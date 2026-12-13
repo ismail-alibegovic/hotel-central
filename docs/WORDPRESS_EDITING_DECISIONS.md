@@ -35,3 +35,6 @@ The hosting account shows no backups and no cron jobs (13 Dec). `wordpress/cutov
 backup to a folder outside the web root. It protects against mistakes and a damaged site, not against loss of the
 server: copies must also be downloaded elsewhere. The account has a 10 GB quota shared with e-mail (7.2 GB free on
 13 Dec), so the number of copies is chosen after the first one is measured.
+
+The script keeps a fixed number of copies and writes nothing unless 4 GB of the quota would stay free for e-mail
+(`wordpress/qa/backup.test.sh` covers both).

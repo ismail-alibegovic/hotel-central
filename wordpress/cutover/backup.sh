@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Daily backup of the WordPress database and files on the hotel's own hosting (no paid service).
 #
-#   backup.sh <wordpress-dir> <backup-dir> [days-to-keep]
+#   backup.sh <wordpress-dir> <backup-dir> [copies-to-keep]
 #
 # The backup directory must be outside the web root: the archives hold wp-config.php and personal data.
+# The account quota is shared with e-mail, so nothing is written unless HC_MIN_FREE_MB (4096) would still be free
+# afterwards, and only the newest copies are kept. If the quota cannot be read, nothing is written either.
 # cPanel → Cron Jobs, once a night:
-#   30 2 * * * /bin/bash $HOME/bin/hc-backup.sh $HOME/public_html $HOME/backups/hotelcentral 5
-# The account quota is also used by e-mail: choose the days to keep after measuring the first copy.
+#   30 2 * * * PATH=/usr/local/bin:$PATH /bin/bash $HOME/bin/hc-backup.sh $HOME/public_html $HOME/backups/hotelcentral 5
 # A non-zero exit and a message on stderr make cron e-mail the failure to the account's contact address.
 # These copies stay on the same server: download one to the hotel's own computer regularly.
 set -euo pipefail
@@ -14,13 +15,20 @@ umask 077
 
 site=${1:?WordPress directory}
 dest=${2:?backup directory}
-keep=${3:-14}
+keep=${3:-5}
+reserve=${HC_MIN_FREE_MB:-4096}
 [ -f "$site/wp-config.php" ] || { echo "No wp-config.php in $site" >&2; exit 1; }
-[[ "$keep" =~ ^[1-9][0-9]*$ ]] || { echo "Days to keep must be a whole number" >&2; exit 1; }
+[[ "$keep" =~ ^[1-9][0-9]*$ ]] || { echo "Copies to keep must be a whole number" >&2; exit 1; }
 mkdir -p "$dest"
 site=$(cd "$site" && pwd)
 dest=$(cd "$dest" && pwd)
 case "$dest/" in "$site"/*) echo "The backup directory must be outside the web root" >&2; exit 1 ;; esac
+
+# Uncompressed sizes are used as the estimate, so the archives come out smaller than this.
+free=$(uapi --output=json Quota get_quota_info 2>/dev/null | php -r '$j = json_decode(stream_get_contents(STDIN), true); $v = $j["result"]["data"]["megabytes_remain"] ?? null; if (is_numeric($v)) echo (int) $v;') || free=
+[ -n "$free" ] || { echo "Cannot read the account quota; no backup written" >&2; exit 1; }
+need=$(( $(du -smc "$site/wp-content" | tail -n 1 | cut -f1) + 200 ))
+[ $(( free - need )) -ge "$reserve" ] || { echo "Not enough free space: ${free} MB free, the copy needs up to ${need} MB and ${reserve} MB stays reserved for e-mail" >&2; exit 1; }
 
 work=$(mktemp -d "$dest/.part.XXXXXX")
 trap 'rm -rf "$work"' EXIT
@@ -52,6 +60,6 @@ rm "$work/db.cnf"
 (cd "$work" && sha256sum database.sql.gz files.tar.gz >SHA256SUMS)
 stamp=$(date +%Y-%m-%d_%H%M%S)
 mv "$work" "$dest/$stamp"
-# Old copies are removed only after a new good one exists.
-find "$dest" -mindepth 1 -maxdepth 1 -type d -name '20??-??-??_??????' -mtime +"$keep" -exec rm -rf {} +
+# Old copies are removed only after a new good one exists. The names sort by date.
+find "$dest" -mindepth 1 -maxdepth 1 -type d -name '20??-??-??_??????' | sort -r | tail -n +"$((keep + 1))" | while IFS= read -r old; do rm -rf -- "$old"; done
 echo "Backup written to $dest/$stamp"
