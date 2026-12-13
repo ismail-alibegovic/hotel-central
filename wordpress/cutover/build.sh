@@ -37,11 +37,14 @@ docker exec "$web" sh -c 'cp -a /usr/src/wordpress/. /build/site/ && rm -rf /bui
 docker cp "$stage/plugins/." "$web:/build/site/wp-content/plugins/"
 docker cp "$stage/themes/." "$web:/build/site/wp-content/themes/"
 
-wp() { docker exec "$web" php -d memory_limit=512M /build/wp-cli.phar --allow-root --path=/build/site "$@"; }
+# The command line has no TLS; without this, WordPress stores its own asset URLs as http://.
+docker exec "$web" sh -c 'echo "<?php \$_SERVER[\"HTTPS\"] = \"on\";" > /build/https.php'
+php_cli='php -d memory_limit=512M -d auto_prepend_file=/build/https.php'
+wp() { docker exec "$web" $php_cli /build/wp-cli.phar --allow-root --path=/build/site "$@"; }
 
 until docker exec "$db" healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1; do sleep 2; done
 wp config create --dbname=wp --dbuser=wp --dbpass="$db_pass" --dbhost="$db" --dbprefix="$prefix" >/dev/null
-printf '%s\n' "$admin_pass" | docker exec -i "$web" php /build/wp-cli.phar --allow-root --path=/build/site \
+printf '%s\n' "$admin_pass" | docker exec -i "$web" $php_cli /build/wp-cli.phar --allow-root --path=/build/site \
   core install --url="$url" --title='Hotel Central' --admin_user=hc-webadmin --admin_email="$admin_email" \
   --skip-email --prompt=admin_password >/dev/null
 # wp-cli guesses the address from the local folder name, so set it explicitly before the import.
@@ -95,6 +98,8 @@ docker exec "$db" sh -c "mariadb-dump --single-transaction --no-tablespaces -uwp
 sed -i.bak '1{/sandbox mode/d;}' "$out/database.sql" && rm "$out/database.sql.bak"
 
 if grep -qE '127\.0\.0\.1|localhost:|www\.hotelcentral\.ba\\?/site\\?/|/build/site' "$out/database.sql"; then echo 'local address left in database' >&2; exit 1; fi
+# Insecure own URLs (plain or JSON-escaped) cause mixed content once the site is served over HTTPS.
+if grep -qE 'http:(\\*/){2}www\.hotelcentral\.ba' "$out/database.sql"; then echo 'insecure site address left in database' >&2; exit 1; fi
 
 gzip -kf "$out/database.sql"
 

@@ -32,7 +32,9 @@ Two accessibility findings remain on purpose, because they are identical in the 
 
 ## Host without shell access
 
-`bash wordpress/cutover/build.sh <release zip> <output dir> <admin email> <test recipient>` builds `web-root.zip` and `database.sql.gz` with production URLs in throwaway containers, verifies official checksums, imports the content and checks every legacy URL, all 38 pages and their assets before packaging. Upload through the hosting file manager and phpMyAdmin, then fill in the database values in `wp-config.php`. The output holds the database and the first admin password; keep it out of Git.
+`bash wordpress/cutover/build.sh <release zip> <output dir> <admin email> <test recipient>` builds `web-root.zip` and `database.sql.gz` with production URLs in throwaway containers, verifies official checksums, imports the content and checks every legacy URL, all 38 pages and their assets before packaging. Upload through the hosting file manager and phpMyAdmin, then fill in the database values in `wp-config.php`. The output holds the database and the first admin password; keep it out of Git. WP-CLI runs as an HTTPS request so stored asset addresses are secure.
+
+After upload, `python3 wordpress/qa/live-check.py wordpress/qa/redirect-map.csv` checks the live site without changing it. The production record is in `docs/operations/MIGRATION_20261213_PRODUCTION.md` and the editor manual in `docs/PRIRUCNIK-BS-EN.md`.
 
 ## Redirects and hardening
 
