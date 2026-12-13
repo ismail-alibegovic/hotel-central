@@ -5,7 +5,7 @@ The child theme preserves the design and interactive components of the Hotel Cen
 ## Install on a clean WordPress site
 
 1. Use a clean WordPress install, its own database and database user, and a PHP version tested with the installed releases. The local candidate used PHP 8.5, WordPress 7.2, Elementor 4.4.3, Hello Elementor 3.5.2 and Polylang 3.9.3.
-2. Install Hello Elementor, Elementor Free and Polylang Free from WordPress.org. Activate both plugins.
+2. Install Hello Elementor, Elementor Free and Polylang Free from WordPress.org. Activate both plugins. Skip Polylang’s setup wizard and Elementor’s onboarding; the import creates the languages and settings.
 3. Upload and activate `dist/hotel-central-theme.zip` as a theme and `dist/hotel-central-setup.zip` as a plugin.
 4. Place the media from the same build in a readable directory outside the web root. Preserve its `images/` hierarchy. In **Tools → Hotel Central import**, supply the absolute path to the media directory. Use a clean database. A failed media import stops before pages are created and can be retried after correcting media access.
 5. Save **Settings → Permalinks** with the post-name structure. The import activates the Hotel Central child theme itself; confirm it in **Appearance → Themes**. Open both homepages after the first web request.
