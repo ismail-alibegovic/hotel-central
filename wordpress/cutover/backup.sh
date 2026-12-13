@@ -5,7 +5,8 @@
 #
 # The backup directory must be outside the web root: the archives hold wp-config.php and personal data.
 # cPanel → Cron Jobs, once a night:
-#   30 2 * * * /bin/bash $HOME/bin/hc-backup.sh $HOME/public_html $HOME/backups/hotelcentral 14
+#   30 2 * * * /bin/bash $HOME/bin/hc-backup.sh $HOME/public_html $HOME/backups/hotelcentral 5
+# The account quota is also used by e-mail: choose the days to keep after measuring the first copy.
 # A non-zero exit and a message on stderr make cron e-mail the failure to the account's contact address.
 # These copies stay on the same server: download one to the hotel's own computer regularly.
 set -euo pipefail

@@ -33,4 +33,5 @@ an ID is entered (the hotel's text to approve).
 ## Backups
 The hosting account shows no backups and no cron jobs (13 Dec). `wordpress/cutover/backup.sh` is a free nightly
 backup to a folder outside the web root. It protects against mistakes and a damaged site, not against loss of the
-server: copies must also be downloaded elsewhere.
+server: copies must also be downloaded elsewhere. The account has a 10 GB quota shared with e-mail (7.2 GB free on
+13 Dec), so the number of copies is chosen after the first one is measured.
