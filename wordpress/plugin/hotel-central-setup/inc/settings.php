@@ -46,6 +46,9 @@ function hc_lang(): string {
 function hc_setting( string $key, string $lang = '' ): string {
 	$all    = get_option( 'hc_settings', array() );
 	$fields = hc_setting_fields();
+	if ( 'club_phone' === $key && hc_club_phone_is_shared( get_option( 'hc_settings_imported', array() ) ) ) {
+		$key = 'phone';
+	}
 	if ( ! empty( $fields[ $key ][1] ) ) {
 		$key = $key . '_' . ( $lang ? $lang : hc_lang() );
 	}
@@ -54,6 +57,13 @@ function hc_setting( string $key, string $lang = '' ): string {
 
 function hc_tel( string $phone ): string {
 	return 'tel:' . preg_replace( '/[^0-9+]/', '', $phone );
+}
+
+/** An imported number shared by reception and the club has one global control. */
+function hc_club_phone_is_shared( array $imported ): bool {
+	$phone      = trim( (string) ( $imported['phone'] ?? '' ) );
+	$club_phone = trim( (string) ( $imported['club_phone'] ?? '' ) );
+	return '' !== $phone && '' !== $club_phone && hc_tel( $phone ) === hc_tel( $club_phone );
 }
 
 /**
@@ -67,7 +77,11 @@ function hc_contact_replacements(): array {
 	$old = get_option( 'hc_settings_imported', array() );
 	$new = get_option( 'hc_settings', array() );
 	$out = array();
-	foreach ( array( 'phone', 'spa_phone', 'club_phone', 'email', 'spa_email' ) as $key ) {
+	$keys = array( 'phone', 'spa_phone', 'email', 'spa_email' );
+	if ( ! hc_club_phone_is_shared( $old ) ) {
+		$keys[] = 'club_phone';
+	}
+	foreach ( $keys as $key ) {
 		$from = trim( (string) ( $old[ $key ] ?? '' ) );
 		$to   = trim( (string) ( $new[ $key ] ?? '' ) );
 		if ( '' === $from || '' === $to || $from === $to ) {
@@ -106,11 +120,14 @@ add_action(
 			'hotel_central',
 			array(
 				'title'       => 'Hotel Central',
-				'description' => 'Phone numbers, e-mail, booking links, social profiles and opening hours. Used on every page, in the headers and footers of the hotel, the Day Spa and the Fitness Club. Empty opening hours show “Call us for today’s hours”.',
+				'description' => 'Manage shared contacts, booking links and selected labels. If the club shares reception’s phone number, use the main phone field. Edit page-specific opening hours on the relevant page or footer in Elementor.',
 				'priority'    => 30,
 			)
 		);
 		foreach ( hc_setting_fields() as $key => list( $label, $translated ) ) {
+			if ( 'club_phone' === $key && hc_club_phone_is_shared( get_option( 'hc_settings_imported', array() ) ) ) {
+				continue;
+			}
 			foreach ( $translated ? array( 'en', 'bs' ) : array( '' ) as $lang ) {
 				$id = $lang ? "{$key}_{$lang}" : $key;
 				$c->add_setting( "hc_settings[$id]", array( 'type' => 'option', 'sanitize_callback' => match ( true ) { str_contains( $key, 'url' ), str_starts_with( $key, 'instagram' ), 'facebook' === $key => 'esc_url_raw', str_starts_with( $key, 'hours_' ) => 'sanitize_textarea_field', str_ends_with( $key, 'email' ) => 'sanitize_email', default => 'sanitize_text_field' } ) );

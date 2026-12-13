@@ -204,6 +204,7 @@ try {
     await editor.goto(new URL("/wp-admin/customize.php?autofocus[section]=hotel_central", base).href);
     const field = editor.getByRole("textbox", { name: "Main phone (reception)" });
     await field.waitFor({ timeout: 30000 });
+    await expect(editor.getByRole("textbox", { name: "Central Fitness Club phone" })).toHaveCount(0);
     const old = await field.inputValue();
     await field.fill("+387 33 000 111");
     const save = editor.locator("#save");
@@ -212,10 +213,12 @@ try {
     await expect(save).toBeDisabled({ timeout: 30000 });
     await expect.poll(async () => (await publicHtml(routes["/en"])).includes("+387 33 000 111"), { timeout: 30000 }).toBe(true);
     let checked = 0;
-    for (const path of ["/en", "/bs", "/en/contact", "/bs/contact", "/en/privacy-policy", "/en/rooms/single-room"]) {
+    for (const path of ["/en", "/bs", "/en/contact", "/bs/contact", "/en/privacy-policy", "/en/rooms/single-room", "/en/centralfitnessclub", "/bs/centralfitnessclub"]) {
       const html = await publicHtml(routes[path]);
       expect(html.includes(old) || html.includes(old.replace(/ /g, "")), `old number still on ${path}`).toBe(false);
-      if (path === "/en" || path === "/bs" || path.endsWith("/contact")) expect(html.includes("+387 33 000 111"), path).toBe(true);
+      if (path === "/en" || path === "/bs" || path.endsWith("/contact") || path.endsWith("/centralfitnessclub")) {
+        expect(html.includes("+387 33 000 111"), path).toBe(true);
+      }
       checked++;
     }
     return { pages: checked };
