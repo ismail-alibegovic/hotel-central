@@ -17,6 +17,7 @@ function hc_setting_fields(): array {
 		'spa_email'       => array( 'Central Day Spa e-mail', false ),
 		'club_phone'      => array( 'Central Fitness Club phone', false ),
 		'address'         => array( 'Address (one line)', false ),
+		'geo'             => array( 'Map coordinates for search engines (latitude, longitude)', false ),
 		'booking_url'     => array( 'Room booking address (eZee)', false ),
 		'spa_booking_url' => array( 'Spa booking address (Lime Booking)', false ),
 		'club_booking_url' => array( 'Club class booking address (Lime Booking)', false ),

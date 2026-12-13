@@ -163,6 +163,110 @@ section( 'seo', function () use ( $editor, $admin, $map ) {
 	check( 'administrator edits SEO of a live page directly', true === hc_seo_save( $page, array( 'title' => (string) $old[0], 'description' => (string) $old[1], 'alts' => array( $photo => $alt ) ) ) && get_post_meta( $photo, '_wp_attachment_image_alt', true ) === $alt );
 } );
 
+section( 'prepared SEO texts', function () use ( $map ) {
+	$recommended = json_decode( file_get_contents( HC_SETUP_DIR . '/data/seo-recommended.json' ), true );
+	$titles      = array();
+	foreach ( $map as $key => $langs ) {
+		foreach ( $langs as $lang => $id ) {
+			$new = $recommended[ $key ][ $lang ] ?? array( 'title' => '', 'description' => '' );
+			check( "$key/$lang has a title of at most 60 and a description of at most 155 characters", $new['title'] && $new['description'] && mb_strlen( $new['title'] ) <= 60 && mb_strlen( $new['description'] ) <= 155 );
+			$titles[] = $new['title'];
+		}
+	}
+	check( 'every title is different', count( $titles ) === count( array_unique( $titles ) ) );
+
+	$meta   = static function () use ( $map ): array {
+		$out = array();
+		foreach ( $map as $langs ) {
+			foreach ( $langs as $id ) {
+				$out[ $id ] = array( get_post_meta( $id, 'hc_seo_title', true ), get_post_meta( $id, 'hc_description', true ) );
+			}
+		}
+		return $out;
+	};
+	$kept_backup = get_option( HC_SEO_BACKUP );
+	delete_option( HC_SEO_BACKUP );
+	// Start from the imported texts, whatever the site holds now; the site's own values come back at the end.
+	$found = $meta();
+	foreach ( $map as $key => $langs ) {
+		foreach ( $langs as $lang => $id ) {
+			update_post_meta( $id, 'hc_seo_title', wp_slash( $recommended[ $key ][ $lang ]['old_title'] ) );
+			update_post_meta( $id, 'hc_description', wp_slash( $recommended[ $key ][ $lang ]['old_description'] ) );
+		}
+	}
+	$before = $meta();
+	$staff  = (int) $map['location']['en'];
+	update_post_meta( $staff, 'hc_seo_title', 'Written by staff' );
+	$changed = hc_seo_apply();
+	check( 'prepared texts are applied', $changed > 0 && get_post_meta( (int) $map['home']['en'], 'hc_seo_title', true ) === $recommended['home']['en']['title'] );
+	check( 'a title staff wrote is kept', 'Written by staff' === get_post_meta( $staff, 'hc_seo_title', true ) );
+	check( 'applying twice changes nothing', 0 === hc_seo_apply() );
+	update_post_meta( $staff, 'hc_seo_title', wp_slash( (string) $before[ $staff ][0] ) );
+	check( 'they can be put back', hc_seo_rollback() === $changed );
+	check( 'putting back gives exactly the old values', $meta() === $before );
+	foreach ( $found as $id => list( $title, $description ) ) {
+		update_post_meta( $id, 'hc_seo_title', wp_slash( $title ) );
+		update_post_meta( $id, 'hc_description', wp_slash( $description ) );
+	}
+	if ( false !== $kept_backup ) {
+		update_option( HC_SEO_BACKUP, $kept_backup, false );
+	}
+} );
+
+section( 'photo descriptions', function () {
+	$missing = array();
+	foreach ( get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'post_mime_type' => 'image', 'numberposts' => -1, 'lang' => '' ) ) as $photo ) {
+		$file = (string) get_attached_file( $photo->ID );
+		if ( ! str_contains( $file, 'site-icon' ) && str_starts_with( wp_basename( $file ), 'images-' ) && ! isset( hc_alt_defaults()[ hc_alt_key( $file ) ] ) ) {
+			$missing[] = wp_basename( $file );
+		}
+	}
+	check( 'every delivered photo has a description in both languages: ' . implode( ' ', $missing ), ! $missing );
+	foreach ( hc_alt_library() as $name => $id ) {
+		if ( isset( hc_alt_defaults()[ hc_alt_key( (string) get_attached_file( $id ) ) ] ) ) {
+			break;
+		}
+	}
+	$en   = hc_alt_defaults()[ hc_alt_key( (string) get_attached_file( $id ) ) ]['en'];
+	$img  = '<img src="' . esc_url( wp_get_attachment_url( $id ) ) . '" alt="' . esc_attr( $en ) . '">';
+	$own  = '<img src="' . esc_url( wp_get_attachment_url( $id ) ) . '" alt="Napisano na stranici">';
+	$none = '<img src="' . esc_url( wp_get_attachment_url( $id ) ) . '" alt="">';
+	check( 'an English description on a Bosnian page is replaced', str_contains( hc_alt_translate( $img ), esc_attr( hc_alt_for( $id, 'bs' ) ) ) );
+	check( 'a description written on the page is kept', hc_alt_translate( $own ) === $own );
+	check( 'a decorative photo stays without one', hc_alt_translate( $none ) === $none );
+} );
+
+section( 'structured data', function () use ( $map ) {
+	$hours = hc_schema_hours( "Monday – Friday: 06:00 – 22:00\nSaturday – Sunday: 8:00 – 22:00\nPublic holidays: ask us" );
+	check( 'opening hours are read, other lines left out', 2 === count( $hours ) && 5 === count( $hours[0]['dayOfWeek'] ) && '08:00' === $hours[1]['opens'] );
+	$expected = array( 'dayspa' => 'DaySpa', 'cafe' => 'CafeOrCoffeeShop', 'room-single-room' => 'HotelRoom' );
+	foreach ( $map as $key => $langs ) {
+		foreach ( $langs as $lang => $id ) {
+			$graph = hc_schema_graph( (int) $id );
+			$types = array_column( $graph, '@type' );
+			$json  = wp_json_encode( $graph );
+			check( "$key/$lang describes the hotel and the page", in_array( 'Hotel', $types, true ) && in_array( 'WebPage', $types, true ) );
+			check( "$key/$lang has breadcrumbs unless it is the home page", in_array( 'BreadcrumbList', $types, true ) === ( 'home' !== $key ) );
+			check( "$key/$lang states no ratings or prices", ! str_contains( $json, 'aggregateRating' ) && ! str_contains( $json, '"price' ) );
+			if ( isset( $expected[ $key ] ) ) {
+				check( "$key/$lang has $expected[$key]", in_array( $expected[ $key ], $types, true ) );
+			}
+			if ( str_starts_with( $key, 'room-' ) ) {
+				check( "$key/$lang states the room size", str_contains( $json, '"floorSize"' ) );
+			}
+		}
+	}
+} );
+
+section( 'internal links', function () use ( $map ) {
+	$addresses = hc_link_addresses();
+	$rooms     = hc_page_link( (int) $map['rooms']['en'], 'en' );
+	$html      = hc_clean_links( '<a class="x" href="' . home_url( '/rooms' ) . '">a</a><a href="/rooms#top">b</a><a href="https://example.com/rooms">c</a><link href="/rooms">', $addresses );
+	check( 'links to a page point straight at its address', 2 === substr_count( $html, $rooms ) );
+	check( 'the anchor stays', str_contains( $html, $rooms . '#top' ) );
+	check( 'other sites and other tags are left alone', str_contains( $html, 'https://example.com/rooms"' ) && str_contains( $html, '<link href="/rooms">' ) );
+} );
+
 section( 'cafe menu', function () {
 	$rows = array(
 		array( 'kind' => 'category', 'name' => 'Coffee' ),
