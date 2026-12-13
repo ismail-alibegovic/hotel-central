@@ -2,7 +2,7 @@
 /**
  * The meetings & events enquiry form (the same React form as on Next.js) posts here: POST /wp-json/hc/v1/contact.
  * Same checks as the Next.js API route (src/app/api/contact/route.ts); the message goes to the hotel's email address
- * (Hotel Central settings) with wp_mail, with Reply-To set to the visitor.
+ * (explicit delivery configuration) with wp_mail, with Reply-To set to the visitor.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -66,9 +66,6 @@ function hc_contact_submit( WP_REST_Request $req ) {
 	set_transient( $ip_key, $count + 1, 10 * MINUTE_IN_SECONDS );
 
 	$to = defined( 'HC_ENQUIRY_RECIPIENT' ) ? sanitize_email( HC_ENQUIRY_RECIPIENT ) : '';
-	if ( ! $to && 'production' === wp_get_environment_type() ) {
-		$to = function_exists( 'hc_setting' ) ? hc_setting( 'email' ) : '';
-	}
 	if ( ! is_email( $to ) ) {
 		return new WP_REST_Response( array( 'ok' => false, 'error' => 'unavailable' ), 503 );
 	}

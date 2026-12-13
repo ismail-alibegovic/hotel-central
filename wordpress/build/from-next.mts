@@ -32,6 +32,18 @@ const THEME = join(ROOT, "wordpress", "theme", "hotel-central");
 type Lang = "en" | "bs";
 const LANGS: Lang[] = ["en", "bs"];
 
+// The reference Next.js deployment uses Resend. WordPress uses the hotel's Microsoft 365 mailbox.
+const WORDPRESS_PRIVACY_TRANSPORT = {
+  en: [
+    "When you send the form, the details are passed by our website to an e-mail delivery service (Resend), which delivers them as an e-mail to the hotel at info@hotelcentral.ba.",
+    "When you send the form, WordPress sends the details by email to the hotel's Microsoft 365 mailbox at info@hotelcentral.ba. The hotel replies to the email address you provide.",
+  ],
+  bs: [
+    "Kada pošaljete formu, naša stranica prosljeđuje podatke servisu za slanje e-pošte (Resend), koji ih kao e-mail dostavlja hotelu na adresu info@hotelcentral.ba.",
+    "Kada pošaljete formu, WordPress šalje podatke e-poštom na hotelski Microsoft 365 sandučić info@hotelcentral.ba. Hotel odgovara na adresu e-pošte koju unesete u formu.",
+  ],
+} as const;
+
 /** Next.js route (without locale) of each WordPress page key. */
 const ROUTES: Record<string, string> = {
   home: "/",
@@ -188,6 +200,13 @@ for (const page of site.pages as { key: string; brand: string; translations: Rec
     if (!main) {
       warnings.push(`no <main> in ${file}`);
       continue;
+    }
+    if (page.key === "privacy") {
+      const [before, after] = WORDPRESS_PRIVACY_TRANSPORT[lang];
+      if (!main.innerHTML.includes(before)) {
+        throw new Error(`Review changed reference privacy text before generating the ${lang} WordPress page`);
+      }
+      main.innerHTML = main.innerHTML.replace(before, after);
     }
     resetIds();
     const ctx = makeCtx(`${page.key}:${lang}`, flight, dictSource, lang);

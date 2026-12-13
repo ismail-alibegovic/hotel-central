@@ -9,7 +9,7 @@ The child theme preserves the design and interactive components of the Hotel Cen
 3. Upload and activate `dist/hotel-central-theme.zip` as a theme and `dist/hotel-central-setup.zip` as a plugin.
 4. Place the media from the same build in a readable directory outside the web root. Preserve its `images/` hierarchy. In **Tools → Hotel Central import**, supply the absolute path to the media directory. Use a clean database. A failed media import stops before pages are created and can be retried after correcting media access.
 5. Save **Settings → Permalinks** with the post-name structure. The import activates the Hotel Central child theme itself; confirm it in **Appearance → Themes**. Open both homepages after the first web request.
-6. Configure the approved mail transport and recipient before enabling delivery. Set `HC_ENQUIRY_FROM` to a sender authorized by the transport and `HC_ENQUIRY_RECIPIENT` to the official recipient. The form sends through `wp_mail` with the visitor’s address as Reply-To. Non-production requires an explicit recipient. Use a mail sink for automated tests. The privacy copy must identify the actual transport used at launch.
+6. Configure the approved mail transport and recipient before enabling delivery. Set `HC_ENQUIRY_FROM` to a sender authorized by the transport and `HC_ENQUIRY_RECIPIENT` to the official recipient. The form sends through `wp_mail` with the visitor’s address as Reply-To. Delivery requires an explicit recipient in every environment. Choose the hotel's existing authenticated Microsoft 365 transport and a sender it authorizes. WordPress privacy copy names the hotel's Microsoft 365 mailbox. Use a mail sink for automated tests.
 
 The importer updates site configuration and removes three stock-content slugs. Use a fresh install for a full import and take a database snapshot before a replacement import.
 
@@ -36,7 +36,9 @@ Two accessibility findings remain on purpose, because they are identical in the 
 
 ## Check email delivery after the move
 
-The local tests only prove that the form hands a correct message to `wp_mail`. On the live host, after the approved mail transport is configured:
+The local tests only prove that the form hands a correct message to `wp_mail`. Before launch, use an existing approved Microsoft 365 authenticated SMTP transport (OAuth and TLS, typically port 587) or an existing approved mail relay on the hosting account. Confirm that the transport accepts the configured sender and can deliver to external recipients. Microsoft 365 MX records alone do not provide this capability. Direct Send does not support the external test mailbox. Keep authentication material outside these packages. See the [Microsoft 365 mail flow guide](https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-office-3).
+
+On the live host, after the approved transport is configured:
 
 1. Define `HC_ENQUIRY_FROM` (sender the transport may use) and `HC_ENQUIRY_RECIPIENT` set to the approved **test** address in `wp-config.php`.
 2. Submit the enquiry form on the English and the Bosnian conference page with obviously fictitious data and “TEST” in the message.
