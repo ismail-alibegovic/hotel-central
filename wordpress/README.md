@@ -15,7 +15,7 @@ The importer updates site configuration and removes three stock-content slugs. U
 
 ## What staff edit
 
-- Open **Pages → Edit with Elementor** and use the widget Content tab for text, photos and links. Use Elementor’s Structure panel to reorder containers and duplicate styled sections.
+- Open **Pages → Edit with Elementor** and use the widget Content tab for text, photos and links. Use Elementor’s Structure panel to reorder containers and duplicate styled sections. On the Café pages, use **Hotel Central · Café opening hours** for the heading and hours or reception note.
 - The **Hotel Central** widgets expose reservation labels, room slides, SPA treatment prices and conference form copy.
 - Use **Appearance → Customize → Hotel Central** for shared contact values, selected header labels and booking links. A new phone number or email entered there replaces the imported one on public pages. Reception and the Fitness Club currently share the main phone control. To publish a dedicated club phone, edit the visible number and its link in the Fitness Club pages and the club card on the Contact page in both languages. Edit opening hours and other page-specific copy in that page’s Elementor widgets.
 - Use **Appearance → Menus** for brand menus and **Templates → Saved Templates** for translated footers.

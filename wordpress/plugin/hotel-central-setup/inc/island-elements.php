@@ -126,8 +126,10 @@ add_action(
 	'elementor/widgets/register',
 	static function ( $manager ): void {
 		require_once __DIR__ . '/island-widget.php';
+		require_once __DIR__ . '/cafe-hours-widget.php';
 		foreach ( array( HC_Booking_Widget::class, HC_Carousel_Widget::class, HC_Prices_Widget::class, HC_Event_Widget::class ) as $widget ) {
 			$manager->register( new $widget() );
 		}
+		$manager->register( new HC_Cafe_Hours_Widget() );
 	}
 );

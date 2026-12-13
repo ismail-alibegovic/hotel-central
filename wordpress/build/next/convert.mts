@@ -236,6 +236,23 @@ export function convertElement(ctx: ConvertContext, el: HElement, inner = true):
   if (isl) return islandWidget(ctx, el, isl);
   const tag = el.tagName.toLowerCase();
   if (tag === "img") return imageWidget(ctx, el);
+  if (tag === "dl" && ctx.seed.startsWith("cafe:")) {
+    const row = el.firstElementChild;
+    const label = row?.querySelector("dt");
+    const hours = row?.querySelector("dd");
+    if (!row || !label || !hours || el.children.length !== 1 || row.children.length !== 2 || label.children.length || hours.children.length) {
+      throw new Error(`Unexpected café opening hours markup on ${ctx.seed}`);
+    }
+    return widget(ctx, "hc_cafe_hours", {
+      hours_label: textOf(label),
+      hours_text: textOf(hours),
+      list_classes: elementClasses(ctx, el),
+      row_classes: elementClasses(ctx, row as unknown as HElement),
+      label_classes: elementClasses(ctx, label as unknown as HElement),
+      hours_classes: elementClasses(ctx, hours as unknown as HElement),
+      _css_classes: "hc-c",
+    });
+  }
   // SVG drawings (the spa's circular seal) only work as SVG, never as Elementor containers.
   if (tag === "svg") return widget(ctx, "html", { html: cleanHtml(ctx, el), _css_classes: "hc-c" });
   // Tables, definition lists and accordions keep their own markup, so their child semantics survive and the

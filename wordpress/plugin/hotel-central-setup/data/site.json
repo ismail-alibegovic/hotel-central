@@ -7462,9 +7462,14 @@
                   {
                    "id": "22fe89a",
                    "elType": "widget",
-                   "widgetType": "text-editor",
+                   "widgetType": "hc_cafe_hours",
                    "settings": {
-                    "editor": "<dl class=\"label divide-y border-y border-ink/20 divide-ink/20\"><div class=\"grid grid-cols-[1fr_1.4fr] gap-6 py-[0.9em]\"><dt class=\"opacity-60\">Opening hours</dt><dd>For current opening hours, please contact reception.</dd></div></dl>",
+                    "hours_label": "Opening hours",
+                    "hours_text": "For current opening hours, please contact reception.",
+                    "list_classes": "label divide-y border-y border-ink/20 divide-ink/20",
+                    "row_classes": "grid grid-cols-[1fr_1.4fr] gap-6 py-[0.9em]",
+                    "label_classes": "opacity-60",
+                    "hours_classes": "",
                     "_css_classes": "hc-c"
                    },
                    "elements": []
@@ -8205,9 +8210,14 @@
                   {
                    "id": "9cdb164",
                    "elType": "widget",
-                   "widgetType": "text-editor",
+                   "widgetType": "hc_cafe_hours",
                    "settings": {
-                    "editor": "<dl class=\"label divide-y border-y border-ink/20 divide-ink/20\"><div class=\"grid grid-cols-[1fr_1.4fr] gap-6 py-[0.9em]\"><dt class=\"opacity-60\">Radno vrijeme</dt><dd>Za aktuelno radno vrijeme obratite se recepciji.</dd></div></dl>",
+                    "hours_label": "Radno vrijeme",
+                    "hours_text": "Za aktuelno radno vrijeme obratite se recepciji.",
+                    "list_classes": "label divide-y border-y border-ink/20 divide-ink/20",
+                    "row_classes": "grid grid-cols-[1fr_1.4fr] gap-6 py-[0.9em]",
+                    "label_classes": "opacity-60",
+                    "hours_classes": "",
                     "_css_classes": "hc-c"
                    },
                    "elements": []

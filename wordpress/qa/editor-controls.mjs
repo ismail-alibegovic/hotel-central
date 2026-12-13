@@ -198,6 +198,25 @@ try {
       expect(await shape()).toEqual(before);
       return { elements: before.length };
     });
+
+    await check(`Café opening hours save without changing the definition list ${language}`, async () => {
+      const path = `/${language}/about/cafe`;
+      const preview = await openEditor(await pageId(path));
+      await openWidget(preview.locator('[data-widget_type="hc_cafe_hours.default"]'));
+      const field = editor.locator('input[data-setting="hours_text"]');
+      const original = await field.inputValue();
+      await field.fill("QA 08:00");
+      await field.press("Tab");
+      await publish();
+      await guest.goto(routes[path]);
+      const hours = guest.locator(".elementor-widget-hc_cafe_hours dl > div > dd");
+      await expect(hours).toHaveText("QA 08:00");
+      await field.fill(original);
+      await field.press("Tab");
+      await publish();
+      await guest.goto(routes[path]);
+      await expect(hours).toHaveText(original);
+    });
   }
 
   await check("Phone changed in the Customizer replaces the old number on every public page", async () => {

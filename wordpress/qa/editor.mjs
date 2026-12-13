@@ -10,6 +10,10 @@ await mkdir(output, { recursive: true });
 
 const browser = await chromium.launch();
 const editor = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+await editor.addLocatorHandler(
+  editor.getByRole("dialog").filter({ hasText: /angie/i }),
+  async () => editor.keyboard.press("Escape"),
+);
 const visitor = await browser.newPage();
 const checks = [];
 const pauseExternal = (route) => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort();
