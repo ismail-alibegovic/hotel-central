@@ -59,6 +59,18 @@ function hc_site_import( string $media_base = '' ): array {
 		}
 	}
 	update_option( 'hc_settings', $flat );
+	// What the imported pages say: a later change in the Customizer replaces these everywhere (settings.php).
+	update_option( 'hc_settings_imported', $flat );
+
+	// The menus below are stored for the active theme, so it has to be ours (a new install may still run its starter theme).
+	if ( 'hotel-central' !== get_stylesheet() ) {
+		if ( ! wp_get_theme( 'hotel-central' )->exists() ) {
+			hc_import_log( 'Install the Hotel Central theme first (Appearance → Themes), then run the import again.' );
+			return $GLOBALS['hc_import_log'];
+		}
+		switch_theme( 'hotel-central' );
+		hc_import_log( 'Activated the Hotel Central theme.' );
+	}
 
 	// 2. Elementor: no default colours or fonts (the theme carries the three brands), Hello Elementor with our child theme.
 	update_option( 'elementor_disable_color_schemes', 'yes' );
@@ -110,6 +122,10 @@ function hc_site_import( string $media_base = '' ): array {
 	}
 	update_option( 'hc_media_map', $media, false );
 	hc_import_log( sprintf( 'Photos: %d of %d imported.', count( $media ), count( $site['media'] ) ) );
+	if ( count( $media ) !== count( $site['media'] ) ) {
+		hc_import_log( 'Import stopped before creating pages. Fix the media errors and run the import again.' );
+		return $GLOBALS['hc_import_log'];
+	}
 
 	// The default content WordPress ships with goes first, so it does not hold our slugs (privacy-policy).
 	foreach ( array( 'hello-world', 'sample-page', 'privacy-policy' ) as $slug ) {
@@ -117,6 +133,14 @@ function hc_site_import( string $media_base = '' ): array {
 			if ( ! get_post_meta( $old->ID, 'hc_key', true ) ) {
 				wp_delete_post( $old->ID, true );
 			}
+		}
+	}
+
+	// The hotel's building symbol from its supplied logo, white on the brand green, 512px. An icon already chosen stays.
+	if ( ! get_option( 'site_icon' ) ) {
+		$icon = hc_import_photo( HC_SETUP_DIR . '/assets/site-icon.png', 'brand/site-icon.png', 'Hotel Central' );
+		if ( $icon ) {
+			update_option( 'site_icon', $icon );
 		}
 	}
 
@@ -142,7 +166,9 @@ function hc_site_import( string $media_base = '' ): array {
 			}
 			update_post_meta( $id, 'hc_brand', $p['brand'] );
 			update_post_meta( $id, 'hc_key', $p['key'] );
-			update_post_meta( $id, 'hc_description', $t['description'] );
+			update_post_meta( $id, 'hc_description', $t['seo_description'] ?? $t['description'] );
+			update_post_meta( $id, 'hc_seo_title', $t['seo_title'] ?? '' );
+			update_post_meta( $id, 'hc_og_image', $media[ $t['og_image'] ?? '' ] ?? 0 );
 		}
 		if ( function_exists( 'pll_save_post_translations' ) && count( $langs ) > 1 ) {
 			pll_save_post_translations( $ids[ $p['key'] ] );
@@ -150,11 +176,18 @@ function hc_site_import( string $media_base = '' ): array {
 	}
 	update_option( 'hc_page_map', $ids, false );
 
+	// Content links are resolved below, so the language front pages must already be selected.
+	if ( isset( $ids['home']['en'] ) ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $ids['home']['en'] );
+	}
+
 	$elementor_version = defined( 'ELEMENTOR_VERSION' ) ? ELEMENTOR_VERSION : '3.0.0';
 	foreach ( $site['pages'] as $p ) {
 		foreach ( $langs as $lang ) {
 			$id   = $ids[ $p['key'] ][ $lang ];
-			$data = hc_resolve( $p['translations'][ $lang ]['elementor'], $lang, $ids, $media );
+			$elements = hc_import_island_elements( $p['translations'][ $lang ]['elementor'], $lang );
+			$data = hc_resolve( $elements, $lang, $ids, $media );
 			update_post_meta( $id, '_elementor_edit_mode', 'builder' );
 			update_post_meta( $id, '_elementor_template_type', 'wp-page' );
 			update_post_meta( $id, '_elementor_version', $elementor_version );
@@ -168,14 +201,6 @@ function hc_site_import( string $media_base = '' ): array {
 		}
 	}
 	hc_import_log( sprintf( 'Pages: %d × %d languages.', count( $site['pages'] ), count( $langs ) ) );
-
-	// 6. Front page (Polylang serves the Bosnian translation at /bs/).
-	foreach ( $site['pages'] as $p ) {
-		if ( ! empty( $p['front'] ) ) {
-			update_option( 'show_on_front', 'page' );
-			update_option( 'page_on_front', $ids[ $p['key'] ]['en'] );
-		}
-	}
 
 	// 7. Menus, one per brand and language, assigned to the theme's locations.
 	$locations = array( 'hotel' => 'hotel_menu', 'spa' => 'spa_menu', 'club' => 'club_menu', 'legal' => 'legal_menu' );
@@ -326,12 +351,16 @@ function hc_resolve( $node, string $lang, array $ids, array $media ) {
  * get_permalink() leaves the folder out; it is added here for every language but English.
  */
 function hc_page_link( int $id, string $lang ): string {
-	$url  = (string) get_permalink( $id );
-	$home = trailingslashit( home_url() );
-	if ( 'en' === $lang || ! str_starts_with( $url, $home ) || str_starts_with( $url, $home . $lang . '/' ) ) {
-		return $url;
+	if ( 'home' === get_post_meta( $id, 'hc_key', true ) && 'en' === $lang ) {
+		return home_url( '/' );
 	}
-	return $home . $lang . '/' . substr( $url, strlen( $home ) );
+	if ( get_post_meta( $id, 'hc_key', true ) && '/%postname%/' === get_option( 'permalink_structure' ) ) {
+		$uri = get_page_uri( $id );
+		if ( $uri ) {
+			return home_url( user_trailingslashit( ( 'bs' === $lang ? '/bs/' : '/' ) . $uri, 'page' ) );
+		}
+	}
+	return (string) get_permalink( $id );
 }
 
 /** hc-page://key#hash and hc-media://images/… inside text or HTML → this site's addresses. */
@@ -352,7 +381,7 @@ function hc_resolve_string( string $s, string $lang, array $ids, array $media ):
 			function ( $m ) use ( $media ) {
 				$path = $m[1];
 				if ( str_starts_with( $path, 'brand/' ) ) {
-					return get_stylesheet_directory_uri() . '/assets/' . $path;
+					return wp_get_theme( 'hotel-central' )->get_stylesheet_directory_uri() . '/assets/' . $path;
 				}
 				$id = $media[ $path ] ?? 0;
 				return $id ? (string) wp_get_attachment_url( $id ) : HC_MEDIA_BASE_DEFAULT . $path;

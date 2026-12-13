@@ -12,12 +12,15 @@
  *     theme mounts with the very same React components (wordpress/islands);
  * and copies the compiled CSS and fonts of the Next.js build into the theme.
  */
+import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Window } from "happy-dom";
+import sharp from "sharp";
 import type { Element as HElement } from "happy-dom";
 import { Flight } from "./next/flight.mts";
+import { clientCopy } from "../../src/content/clientCopy";
 import { census, convertChildren, convertElement, resetIds, type ConvertContext, type ElNode, type Island } from "./next/convert.mts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -28,6 +31,18 @@ const THEME = join(ROOT, "wordpress", "theme", "hotel-central");
 
 type Lang = "en" | "bs";
 const LANGS: Lang[] = ["en", "bs"];
+
+// The reference Next.js deployment uses Resend. WordPress uses the hotel's Microsoft 365 mailbox.
+const WORDPRESS_PRIVACY_TRANSPORT = {
+  en: [
+    "When you send the form, the details are passed by our website to an e-mail delivery service (Resend), which delivers them as an e-mail to the hotel at info@hotelcentral.ba.",
+    "When you send the form, WordPress sends the details by email to the hotel's Microsoft 365 mailbox at info@hotelcentral.ba. The hotel replies to the email address you provide.",
+  ],
+  bs: [
+    "Kada pošaljete formu, naša stranica prosljeđuje podatke servisu za slanje e-pošte (Resend), koji ih kao e-mail dostavlja hotelu na adresu info@hotelcentral.ba.",
+    "Kada pošaljete formu, WordPress šalje podatke e-poštom na hotelski Microsoft 365 sandučić info@hotelcentral.ba. Hotel odgovara na adresu e-pošte koju unesete u formu.",
+  ],
+} as const;
 
 /** Next.js route (without locale) of each WordPress page key. */
 const ROUTES: Record<string, string> = {
@@ -62,6 +77,18 @@ const warnings: string[] = [];
 const media = new Map<string, string>(); // path → alt
 for (const m of site.media as { path: string; alt: string }[]) media.set(m.path, m.alt);
 const css = new Map<string, string>();
+/** How Next.js offers each photo: key → `sizes`, or the fixed width of its 1x/2x variant. */
+const imageSizes: Record<string, { sizes: string; width: number }> = {};
+
+function recordSizes(img: HElement): string {
+  const density = /\s2x\b/.test(img.getAttribute("srcset") ?? "") || /\s1x\b/.test(img.getAttribute("srcset") ?? "");
+  const entry = density
+    ? { sizes: "", width: Number(img.getAttribute("width")) }
+    : { sizes: img.getAttribute("sizes") ?? "", width: 0 };
+  const key = createHash("sha1").update(JSON.stringify(entry)).digest("hex").slice(0, 8);
+  imageSizes[key] = entry;
+  return key;
+}
 
 function mediaPath(src: string): string | null {
   let p = src;
@@ -99,6 +126,7 @@ function makeCtx(seed: string, flight: Flight, dict: Record<string, unknown> | u
   return {
     seed,
     css,
+    imageSizes: recordSizes,
     warnings,
     link: linkFor,
     media: (src, alt) => {
@@ -115,7 +143,7 @@ function makeCtx(seed: string, flight: Flight, dict: Record<string, unknown> | u
       }
       if (tag === "section" && el.getAttribute("data-block") === "eventEnquiry") {
         const props = first("EventEnquiry");
-        if (props) return { name: "EventEnquiry", props };
+        if (props) return { name: "EventEnquiry", props: { ...props, eventCopy: clientCopy.eventForm[locale] } };
       }
       if (tag === "div" && /^relative text-(white|ink)\b/.test(cls) && el.querySelector('button[aria-controls$="-dates"]')) {
         const extra = cls.replace(/^relative text-(white|ink)\s*/, "").trim();
@@ -143,7 +171,7 @@ const cssFiles: string[] = [];
 const pageReport: string[] = [];
 let htmlClass = "";
 
-for (const page of site.pages as { key: string; brand: string; translations: Record<Lang, { elementor: unknown; next_path?: string }> }[]) {
+for (const page of site.pages as { key: string; brand: string; translations: Record<Lang, { elementor: unknown; next_path?: string; seo_title?: string; seo_description?: string; og_image?: string }> }[]) {
   const route = ROUTES[page.key];
   if (!route) {
     warnings.push(`no Next.js route for page ${page.key}`);
@@ -173,11 +201,30 @@ for (const page of site.pages as { key: string; brand: string; translations: Rec
       warnings.push(`no <main> in ${file}`);
       continue;
     }
+    if (page.key === "privacy") {
+      const [before, after] = WORDPRESS_PRIVACY_TRANSPORT[lang];
+      if (!main.innerHTML.includes(before)) {
+        throw new Error(`Review changed reference privacy text before generating the ${lang} WordPress page`);
+      }
+      main.innerHTML = main.innerHTML.replace(before, after);
+    }
     resetIds();
     const ctx = makeCtx(`${page.key}:${lang}`, flight, dictSource, lang);
     const elementor: ElNode[] = convertChildren(ctx, main);
     page.translations[lang].elementor = elementor;
     page.translations[lang].next_path = `/${lang}${route === "/" ? "" : route}`;
+    const translation = page.translations[lang];
+    translation.seo_title = doc.title || undefined;
+    translation.seo_description = doc.querySelector('meta[name="description"]')?.getAttribute("content") ?? undefined;
+    const og = doc.querySelector('meta[property="og:image"]')?.getAttribute("content");
+    if (og) {
+      const image = new URL(og, "https://www.hotelcentral.ba").pathname.slice(1);
+      if (image.startsWith("images/") && existsSync(join(ROOT, "public", image))) {
+        translation.og_image = image;
+        if (!media.has(image)) media.set(image, "");
+      }
+    }
+
     pageReport.push(`${page.key}/${lang}: ${JSON.stringify(census(elementor))}`);
 
     // Chrome (header, footer, brand wrapper) once per brand and language.
@@ -231,7 +278,20 @@ writeFileSync(join(cssOut, "generated.css"), gen);
 
 // Brand logos used by the headers and footers.
 mkdirSync(join(THEME, "assets", "brand"), { recursive: true });
-for (const f of readdirSync(join(ROOT, "public", "brand"))) copyFileSync(join(ROOT, "public", "brand", f), join(THEME, "assets", "brand", f));
+// Their smaller WebP copies, as next/image serves them (the media library's photos get theirs on upload, in PHP).
+const brandWidths: Record<string, number> = {};
+for (const f of readdirSync(join(ROOT, "public", "brand"))) {
+  const source = join(ROOT, "public", "brand", f);
+  copyFileSync(source, join(THEME, "assets", "brand", f));
+  if (!/\.png$/.test(f)) continue;
+  const original = (await sharp(source).metadata()).width!;
+  for (const width of [96, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048].filter((w) => w < original).concat(original)) {
+    await sharp(source).resize({ width }).webp({ quality: 75 }).toFile(join(THEME, "assets", "brand", f.replace(/\.png$/, `-hc${width}.webp`)));
+  }
+  brandWidths[f] = original;
+}
+writeFileSync(join(THEME, "assets", "brand", "variants.json"), JSON.stringify(brandWidths, null, 1));
+writeFileSync(join(THEME, "assets", "image-sizes.json"), JSON.stringify(imageSizes, null, 1));
 
 // ---- site.json -----------------------------------------------------------------------------------------------------
 site.generatedFrom = "Next.js prerender (wordpress/build/from-next.mts)";

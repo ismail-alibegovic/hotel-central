@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Hotel Central — site settings & content import
  * Description:       Contact details, opening hours and social links for Hotel Central, Central Day Spa and Central Fitness Club (Appearance → Customize → Hotel Central), the shortcodes the pages use, and a one-time import of all pages (Elementor, English + Bosnian), menus and photos.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Hotel Central Sarajevo
@@ -18,8 +18,12 @@ define( 'HC_SETUP_DIR', __DIR__ );
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/shortcodes.php';
 require_once __DIR__ . '/inc/seo.php';
+require_once __DIR__ . '/inc/images.php';
+require_once __DIR__ . '/inc/island-elements.php';
 require_once __DIR__ . '/inc/import.php';
 require_once __DIR__ . '/inc/contact.php';
+require_once __DIR__ . '/inc/redirects.php';
+require_once __DIR__ . '/inc/hardening.php';
 
 /*
  * Polylang only loads its API (PLL(), pll_*) in a context it recognises; a script that loads WordPress

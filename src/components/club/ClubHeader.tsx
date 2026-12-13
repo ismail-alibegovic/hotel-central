@@ -10,7 +10,15 @@ import { CLUB_INSTAGRAM, type ClubCopy } from "@/content/club";
 import { href, type Locale } from "@/lib/i18n";
 
 /** Club header: dark, transparent over the hero and solid once the page scrolls; white logo, the club's pages and "Become a member". */
-export function ClubHeader({ locale, c }: { locale: Locale; c: ClubCopy["nav"] }) {
+export function ClubHeader({
+  locale, c, navigationLinks, joinUrl, instagramUrl = CLUB_INSTAGRAM,
+}: {
+  locale: Locale;
+  c: ClubCopy["nav"];
+  navigationLinks?: { href: string; label: string; page?: boolean }[];
+  joinUrl?: string;
+  instagramUrl?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -39,7 +47,7 @@ export function ClubHeader({ locale, c }: { locale: Locale; c: ClubCopy["nav"] }
   }, [open, close]);
 
   const base = href(locale, "/centralfitnessclub");
-  const links = [
+  const links = navigationLinks ?? [
     { href: `${base}#club`, label: c.club },
     { href: `${base}#pool`, label: c.pool },
     // CH-043: the timetable lives under "Classes" (one menu entry: the classes and their timetable).
@@ -92,7 +100,7 @@ export function ClubHeader({ locale, c }: { locale: Locale; c: ClubCopy["nav"] }
           </nav>
           <div className="col-start-3 flex items-center justify-end gap-4 whitespace-nowrap 2xl:gap-6">
             <LanguageSwitcher locale={locale} label={c.language} className="hidden !text-[11px] text-white sm:flex" />
-            <Link href={`${base}/membership`} className="cfc-btn cfc-btn--volt hidden !min-h-[42px] !px-5 !text-[12px] md:inline-flex">
+            <Link href={joinUrl ?? `${base}/membership`} className="cfc-btn cfc-btn--volt hidden !min-h-[42px] !px-5 !text-[12px] md:inline-flex">
               {c.join} <span className="cfc-arrow" aria-hidden>→</span>
             </Link>
             <button
@@ -119,11 +127,11 @@ export function ClubHeader({ locale, c }: { locale: Locale; c: ClubCopy["nav"] }
               <span className="cfc-display text-[40px]">{l.label}</span>
             </Link>
           ))}
-          <Link href={`${base}/membership`} onClick={close} className="cfc-btn cfc-btn--volt mt-8 self-start">
+          <Link href={joinUrl ?? `${base}/membership`} onClick={close} className="cfc-btn cfc-btn--volt mt-8 self-start">
             {c.join} <span aria-hidden>→</span>
           </Link>
-          {CLUB_INSTAGRAM && (
-            <a href={CLUB_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="mt-6 text-[14px] text-white">
+          {instagramUrl && (
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="mt-6 text-[14px] text-white">
               Instagram<ArrowUpRight />
             </a>
           )}

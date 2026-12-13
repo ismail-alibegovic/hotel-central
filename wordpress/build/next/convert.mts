@@ -28,6 +28,8 @@ export type ConvertContext = {
   link: (href: string) => string | null;
   /** Called for every photo: returns the media path ("images/x.jpg") for a Next.js image URL. */
   media: (src: string, alt: string) => string | null;
+  /** Records how Next.js offers a photo (its `sizes`, or its fixed width) and returns the key of that record. */
+  imageSizes: (img: HElement) => string;
   /** Decides whether an element is the root of an interactive island, and with which props. */
   island: (el: HElement) => Island | null;
   /** Inline styles turned into classes are collected here (class → declarations). */
@@ -173,17 +175,20 @@ function cleanHtml(ctx: ConvertContext, el: HElement): string {
     if (e.tagName.toLowerCase() === "img") {
       const p = ctx.media(e.getAttribute("src") ?? "", e.getAttribute("alt") ?? "");
       if (p) e.setAttribute("src", `hc-media://${p}`);
+      if (e.getAttribute("srcset")) e.setAttribute("data-hc-sizes", ctx.imageSizes(e));
       e.removeAttribute("srcset");
       e.removeAttribute("sizes");
     }
+    // A paragraph of its own stays a box; hc.css unwraps only the bare ones WordPress adds around inline text.
+    if (e.tagName.toLowerCase() === "p" && !e.getAttribute("class")) e.setAttribute("class", "hc-p");
     // pathLength-drawn decorative lines start hidden in the prerender ("0 1"): the theme draws them in
     if (e.tagName.toLowerCase() === "path" && e.getAttribute("pathlength") === "1" && e.getAttribute("stroke-dasharray") === "0 1") {
       e.setAttribute("class", [e.getAttribute("class") ?? "", "hc-a-draw"].join(" ").trim());
     }
   }
   rewriteLinks(ctx, copy);
-  // empty comments React leaves between text nodes
-  return copy.outerHTML.replace(/<!--\s*-->/g, "").replace(/\n+/g, " ");
+  // React's empty comments between text nodes stay: they keep the text shaped (and wrapped) as on Next.js.
+  return copy.outerHTML.replace(/\n+/g, " ");
 }
 
 function isTextBlock(el: HElement): boolean {
@@ -212,7 +217,7 @@ function imageWidget(ctx: ConvertContext, img: HElement): ElNode {
   return widget(ctx, "image", {
     image: { url: path ? `hc-media://${path}` : src, id: "" },
     image_size: "full",
-    _css_classes: `hc-img ${elementClasses(ctx, img)}`.trim(),
+    _css_classes: `hc-img ${img.getAttribute("srcset") ? `hcz-${ctx.imageSizes(img)} ` : ""}${elementClasses(ctx, img)}`.trim(),
   });
 }
 
@@ -231,12 +236,29 @@ export function convertElement(ctx: ConvertContext, el: HElement, inner = true):
   if (isl) return islandWidget(ctx, el, isl);
   const tag = el.tagName.toLowerCase();
   if (tag === "img") return imageWidget(ctx, el);
+  if (tag === "dl" && ctx.seed.startsWith("cafe:")) {
+    const row = el.firstElementChild;
+    const label = row?.querySelector("dt");
+    const hours = row?.querySelector("dd");
+    if (!row || !label || !hours || el.children.length !== 1 || row.children.length !== 2 || label.children.length || hours.children.length) {
+      throw new Error(`Unexpected café opening hours markup on ${ctx.seed}`);
+    }
+    return widget(ctx, "hc_cafe_hours", {
+      hours_label: textOf(label),
+      hours_text: textOf(hours),
+      list_classes: elementClasses(ctx, el),
+      row_classes: elementClasses(ctx, row as unknown as HElement),
+      label_classes: elementClasses(ctx, label as unknown as HElement),
+      hours_classes: elementClasses(ctx, hours as unknown as HElement),
+      _css_classes: "hc-c",
+    });
+  }
   // SVG drawings (the spa's circular seal) only work as SVG, never as Elementor containers.
   if (tag === "svg") return widget(ctx, "html", { html: cleanHtml(ctx, el), _css_classes: "hc-c" });
-  // Tables (the club timetable) and accordions (the FAQ) keep their own markup, so the table stays a table and the
+  // Tables, definition lists and accordions keep their own markup, so their child semantics survive and the
   // questions still open and close. A list made only of questions is one text block, so the lines between them stay.
   const kids = (Array.from(el.children) as unknown as HElement[]).filter((k) => !["script", "template", "noscript"].includes(k.tagName.toLowerCase()));
-  if (tag === "table" || tag === "details" || (kids.length > 0 && kids.every((k) => k.tagName.toLowerCase() === "details")))
+  if (tag === "table" || tag === "dl" || tag === "details" || (kids.length > 0 && kids.every((k) => k.tagName.toLowerCase() === "details")))
     return widget(ctx, "text-editor", { editor: cleanHtml(ctx, el), _css_classes: "hc-c" });
   if (isDecoration(el)) return widget(ctx, "html", { html: cleanHtml(ctx, el), _css_classes: "hc-c" });
   if (isTextBlock(el)) return widget(ctx, "text-editor", { editor: cleanHtml(ctx, el), _css_classes: "hc-c" });

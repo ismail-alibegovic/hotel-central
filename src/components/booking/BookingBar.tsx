@@ -133,11 +133,15 @@ export function BookingBar({
   dict,
   className = "",
   dropUp = false,
+  bookingUrl,
+  preview = false,
 }: {
   locale: Locale;
   dict: Dictionary;
   className?: string;
   dropUp?: boolean;
+  bookingUrl?: string;
+  preview?: boolean;
 }) {
   const b = dict.booking;
   const [range, setRange] = useState<Range>({ start: null, end: null });
@@ -184,8 +188,9 @@ export function BookingBar({
       setPanel("dates");
       return;
     }
+    if (preview) return;
     window.open(
-      bookingSearchUrl({ checkin: range.start, checkout: range.end, adults, children }),
+      bookingSearchUrl({ checkin: range.start, checkout: range.end, adults, children }, bookingUrl),
       "_blank",
       "noopener",
     );

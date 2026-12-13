@@ -9,10 +9,17 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DAYSPA_INSTAGRAM, type DaySpaCopy } from "@/content/dayspa";
 import { href, type Locale } from "@/lib/i18n";
 
-type Props = { locale: Locale; c: DaySpaCopy["nav"]; bookingUrl: string; phone: { display: string; href: string } };
+type Props = {
+  locale: Locale;
+  c: DaySpaCopy["nav"];
+  bookingUrl: string;
+  phone: { display: string; href: string };
+  navigationLinks?: { href: string; label: string }[];
+  instagramUrl?: string;
+};
 
 /** Day Spa header: links either side of a centred logo; transparent over the hero, cream with the wine logo once the page scrolls. */
-export function DaySpaHeader({ locale, c, bookingUrl, phone }: Props) {
+export function DaySpaHeader({ locale, c, bookingUrl, phone, navigationLinks, instagramUrl = DAYSPA_INSTAGRAM }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -43,7 +50,7 @@ export function DaySpaHeader({ locale, c, bookingUrl, phone }: Props) {
 
   const solid = scrolled || open;
   const base = href(locale, "/dayspa");
-  const links = [
+  const links = navigationLinks ?? [
     { href: `${base}#treatments`, label: c.treatments },
     { href: `${base}#prices`, label: c.prices },
     { href: `${base}#packages`, label: c.packages },
@@ -133,7 +140,7 @@ export function DaySpaHeader({ locale, c, bookingUrl, phone }: Props) {
           <a href={phone.href} className="pt-5 text-[15px]">
             ✆ {phone.display}
           </a>
-          <a href={DAYSPA_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="py-3 text-[15px]">
+          <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="py-3 text-[15px]">
             Instagram<ArrowUpRight />
           </a>
           <Link href={href(locale)} onClick={close} className="pb-5 text-[15px] opacity-75">

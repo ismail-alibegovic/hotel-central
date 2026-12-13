@@ -1,0 +1,130 @@
+source,action,wordpress_target,language,evidence,rationale
+/,keep,/,en,live-sitemap; manual-discovery; repository-audit,Relevant replacement
+/about,keep,/about/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/about/faq,keep,/about/faq/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/book-now,301,/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Existing booking panel on homepage
+/bs,301,/bs/pocetna/,bs,manual-discovery; vercel-reference,Relevant replacement
+/bs/about,301,/bs/o-nama/,bs,manual-discovery; published-backup; vercel-reference,Relevant replacement
+/bs/about/cafe,301,/bs/o-nama/central-cafe/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/about/faq,301,/bs/o-nama/cesta-pitanja/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/book-now,301,/bs/pocetna/,bs,manual-discovery; published-backup,Existing booking panel on homepage
+/bs/cafe,301,/bs/o-nama/central-cafe/,bs,manual-discovery; vercel-alias,Reference redirect
+/bs/centralfitnessclub,301,/bs/central-fitness-club/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/centralfitnessclub/membership,301,/bs/central-fitness-club/clanarine/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/centralfitnessclub/timetable,301,/bs/central-fitness-club/raspored/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/club-spa,301,/bs/central-fitness-club/,bs,manual-discovery; vercel-alias,Reference redirect
+/bs/contact,301,/bs/kontakt/,bs,manual-discovery; published-backup; vercel-reference,Relevant replacement
+/bs/covid-19-travel-info-and-safety-at-hotel-central-sarajevo-2,410,,bs,manual-discovery; published-backup,Outdated COVID-19 information
+/bs/day-spa,keep,/bs/day-spa/,bs,manual-discovery; vercel-alias,Reference redirect
+/bs/dayspa,301,/bs/day-spa/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/facilities,301,/bs/pocetna/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/facilities/fitness-west-wood-club,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/facilities/restaurant-central,301,/bs/o-nama/central-cafe/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/facilities/sastanci-dogadaji-slavlja,301,/bs/konferencije/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/faq,301,/bs/o-nama/cesta-pitanja/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/home-2,301,/bs/pocetna/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/location,301,/bs/lokacija/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/meetings-events,301,/bs/konferencije/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/nasa-lokacija,301,/bs/lokacija/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/news/hotel-central-podrzava-29-sff,410,,bs,manual-discovery; published-backup,Old news post; the new site has no news section
+/bs/news/jazz-fest-sarajevo-2,410,,bs,manual-discovery; published-backup,Old news post; the new site has no news section
+/bs/news/the-international-theater-festival-mess,410,,bs,manual-discovery; published-backup,Old news post; the new site has no news section
+/bs/privacy-policy,301,/bs/politika-privatnosti/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/restaurant,301,/bs/o-nama/central-cafe/,bs,manual-discovery; vercel-alias,Reference redirect
+/bs/rooms,301,/bs/sobe/,bs,manual-discovery; published-backup; vercel-reference,Relevant replacement
+/bs/rooms/business-room-double-twin-single-use,301,/bs/sobe/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/rooms/family-room,301,/bs/sobe/obiteljska-soba/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/rooms/jednokrevetna-soba,301,/bs/sobe/jednokrevetna-soba/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/rooms/junior-suite,301,/bs/sobe/junior-suite/,bs,manual-discovery; published-backup; vercel-reference,Relevant replacement
+/bs/rooms/obiteljska-soba,301,/bs/sobe/obiteljska-soba/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/rooms/predsjednicki-apartman,301,/bs/sobe/predsjednicki-apartman/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/rooms/presidential-suite,301,/bs/sobe/predsjednicki-apartman/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/rooms/single-room,301,/bs/sobe/jednokrevetna-soba/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/rooms/standard-twin-double,301,/bs/sobe/standardna-dvokrevetna-soba/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/rooms/standardna-dvokrevetna-soba,301,/bs/sobe/standardna-dvokrevetna-soba/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/rooms/superior-double-room,301,/bs/sobe/superior-dvokrevetna-soba/,bs,manual-discovery; vercel-reference,Reference path alias
+/bs/rooms/superior-dvokrevetna-soba,301,/bs/sobe/superior-dvokrevetna-soba/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/spa,301,/bs/central-fitness-club/,bs,manual-discovery; vercel-alias,Reference redirect
+/bs/specials,301,/bs/sobe/,bs,manual-discovery; published-backup,Offers page; the rooms page is where rates are booked
+/bs/westwood-club-spa,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/westwood-club-spa/classes,301,/bs/central-fitness-club/raspored/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/westwood-club-spa/gym,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/westwood-club-spa/membership,301,/bs/central-fitness-club/clanarine/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/westwood-club-spa/pool-spa,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/westwood-club-spa/results,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
+/bs/westwood-club-spa/staff,301,/bs/central-fitness-club/,bs,manual-discovery; published-backup,Relevant replacement
+/category/news,410,,en,live-sitemap; manual-discovery; repository-audit,News archive; the new site has no news section
+/club-spa,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/club-spa/classes,301,/centralfitnessclub/timetable/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/club-spa/gym,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/club-spa/membership,301,/centralfitnessclub/membership/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/club-spa/pool-spa,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/club-spa/results,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/club-spa/staff,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/contact,keep,/contact/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/covid-19-travel-info-and-safety-at-hotel-central-sarajevo,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Outdated COVID-19 information
+/dflip_category/katalog,410,,en,live-sitemap; manual-discovery; repository-audit,Plugin archive with no replacement
+/element_category/elements,410,,en,live-sitemap; manual-discovery; repository-audit,Theme demo archive
+/en,301,/,en,manual-discovery; vercel-reference,Reference path alias
+/en/about,301,/about/,en,manual-discovery; vercel-reference,Reference path alias
+/en/about/cafe,301,/about/cafe/,en,manual-discovery; vercel-reference,Reference path alias
+/en/cafe,301,/about/cafe/,en,manual-discovery; vercel-alias,Reference redirect
+/en/centralfitnessclub,301,/centralfitnessclub/,en,manual-discovery; vercel-reference,Reference path alias
+/en/centralfitnessclub/membership,301,/centralfitnessclub/membership/,en,manual-discovery; vercel-reference,Reference path alias
+/en/centralfitnessclub/timetable,301,/centralfitnessclub/timetable/,en,manual-discovery; vercel-reference,Reference path alias
+/en/club-spa,301,/centralfitnessclub/,en,manual-discovery; vercel-alias,Reference redirect
+/en/contact,301,/contact/,en,manual-discovery; vercel-reference,Reference path alias
+/en/day-spa,301,/dayspa/,en,manual-discovery; vercel-alias,Reference redirect
+/en/dayspa,301,/dayspa/,en,manual-discovery; vercel-reference,Reference path alias
+/en/faq,301,/about/faq/,en,manual-discovery; vercel-reference,Reference path alias
+/en/location,301,/location/,en,manual-discovery; vercel-reference,Reference path alias
+/en/meetings-events,301,/conference/,en,manual-discovery; vercel-reference,Reference path alias
+/en/privacy-policy,301,/privacy-policy/,en,manual-discovery; vercel-reference,Reference path alias
+/en/restaurant,301,/about/cafe/,en,manual-discovery; vercel-alias,Reference redirect
+/en/rooms,301,/rooms/,en,manual-discovery; vercel-reference,Reference path alias
+/en/rooms/family-room,301,/rooms/family-room/,en,manual-discovery; vercel-reference,Reference path alias
+/en/rooms/junior-suite,301,/rooms/junior-suite/,en,manual-discovery; vercel-reference,Reference path alias
+/en/rooms/presidential-suite,301,/rooms/presidential-suite/,en,manual-discovery; vercel-reference,Reference path alias
+/en/rooms/single-room,301,/rooms/single-room/,en,manual-discovery; vercel-reference,Reference path alias
+/en/rooms/standard-twin-double,301,/rooms/standard-twin-double/,en,manual-discovery; vercel-reference,Reference path alias
+/en/rooms/superior-double-room,301,/rooms/superior-double-room/,en,manual-discovery; vercel-reference,Reference path alias
+/en/spa,301,/centralfitnessclub/,en,manual-discovery; vercel-alias,Reference redirect
+/facilities,301,/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/facilities/fitness-club,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/facilities/meetings-and-events,301,/conference/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/facilities/restaurant-central,301,/about/cafe/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/facilities/wellness-day-spa,301,/dayspa/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/faq,301,/about/faq/,en,manual-discovery,Relevant replacement
+/galerija-slika,301,/rooms/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/home,301,/,en,manual-discovery; published-backup,Relevant replacement
+/news/hotel-central-supports-29th-sff,410,,en,live-sitemap; manual-discovery; published-backup,Old news post; the new site has no news section
+/news/jazz-fest-sarajevo,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Old news post; the new site has no news section
+/news/the-international-theater-festival-mess-2,410,,en,manual-discovery; published-backup; repository-audit,Old news post; the new site has no news section
+/our-location,301,/location/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/our-location-2,301,/location/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/portfolio-items/donec-pulvinar-molestie,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/duis-malesuada-viverra-risus,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/excepteur-sint-occaecat,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/maecenas-nisl-urna,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/neque-porro-quisquam,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/nullam-non-augue-eget,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/proin-eget-mi-tortor,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/sed-consequat-efficitur,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/sed-ut-perspiciatis,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/suspendisse-lectus-lectus,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/ut-consequat-augue-odio,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio-items/vestibulum-et-dolor-congue,410,,en,live-sitemap; manual-discovery; published-backup; repository-audit,Avada demo item with no approved equivalent
+/portfolio_category/pool-and-beach,301,/centralfitnessclub/,en,live-sitemap; manual-discovery; repository-audit,The pool is part of the Fitness Club
+/portfolio_category/restaurants,301,/about/cafe/,en,live-sitemap; manual-discovery; repository-audit,Replaced by the Central Café page
+/portfolio_category/rooms,301,/rooms/,en,live-sitemap; manual-discovery; repository-audit,Replaced by the rooms page
+/portfolio_category/spa,301,/dayspa/,en,live-sitemap; manual-discovery; repository-audit,Replaced by the Day Spa page
+/rooms,keep,/rooms/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/rooms/business-room-double-twin-single-use,301,/rooms/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/rooms/deluxe-superior-double-twin,301,/rooms/superior-double-room/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/rooms/family-room-2-double-twin-with-connecting-door,301,/rooms/family-room/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/rooms/junior-suite,keep,/rooms/junior-suite/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/rooms/presidental-suite,301,/rooms/presidential-suite/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/rooms/single-room,keep,/rooms/single-room/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/rooms/standard-twin-double,keep,/rooms/standard-twin-double/,en,live-sitemap; manual-discovery; published-backup; repository-audit,Relevant replacement
+/uncategorized/hotel-central-supports-29th-sff,410,,en,manual-discovery; repository-audit,Old news post; the new site has no news section
+/uncategorized/the-international-theater-festival-mess-2,410,,en,live-sitemap; manual-discovery,Old news post; the new site has no news section

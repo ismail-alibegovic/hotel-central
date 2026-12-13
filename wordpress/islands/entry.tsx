@@ -4,7 +4,7 @@
  *   <div class="hc-island" data-island="Name"><script type="application/json">props</script>…server HTML…</div>
  * (an Elementor HTML widget, or the theme's header), and is started here.
  */
-import { createRoot } from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import type { ComponentType } from "react";
 import { Header } from "@/components/Header";
 import { DaySpaHeader } from "@/components/dayspa/DaySpaHeader";
@@ -45,11 +45,14 @@ function fixLinks(root: HTMLElement) {
   });
 }
 
-function mount(el: HTMLElement) {
+const active = new Map<HTMLElement, { root: Root; links: MutationObserver }>();
+
+function mount(el: HTMLElement, preview: boolean) {
   if (el.dataset.mounted) return;
   const C = islands[el.dataset.island ?? ""];
   const json = el.querySelector(":scope > script[type='application/json']");
   if (!C || !json) return;
+  if (preview && !el.closest('[data-widget_type^="hc_"]')) return;
   let props: Record<string, unknown>;
   try {
     props = JSON.parse(json.textContent ?? "{}");
@@ -59,15 +62,36 @@ function mount(el: HTMLElement) {
   el.dataset.mounted = "1";
   const P = C as unknown as ComponentType<Record<string, unknown>>;
   // React draws the same markup as the server HTML it replaces.
-  createRoot(el).render(<P {...props} />);
-  new MutationObserver(() => fixLinks(el)).observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["href"] });
+  const root = createRoot(el);
+  root.render(<P {...props} preview={preview} />);
+  const links = new MutationObserver(() => fixLinks(el));
+  links.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["href"] });
+  active.set(el, { root, links });
 }
 
 function start() {
   // The language switch goes to this page's translation (Polylang), also for pages added in WordPress.
   if (hc().alt) altStore.set(hc().alt as never);
-  if (document.body.classList.contains("elementor-editor-active")) return; // the editor shows the server HTML
-  document.querySelectorAll<HTMLElement>(".hc-island").forEach(mount);
+  const preview = hc().preview === true;
+  document.querySelectorAll<HTMLElement>(".hc-island").forEach((el) => mount(el, preview));
+  if (!preview) return;
+
+  // Elementor replaces the widget node when rendering updated control values.
+  new MutationObserver((records) => {
+    for (const [el, instance] of active) {
+      if (el.isConnected) continue;
+      instance.links.disconnect();
+      instance.root.unmount();
+      active.delete(el);
+    }
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (!(node instanceof HTMLElement)) continue;
+        if (node.matches(".hc-island")) mount(node, true);
+        else node.querySelectorAll<HTMLElement>(".hc-island").forEach((el) => mount(el, true));
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
 else start();

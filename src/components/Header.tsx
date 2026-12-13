@@ -12,7 +12,9 @@ import { href, type Locale } from "@/lib/i18n";
 import type { ContactLinks } from "@/cms/hotelInfoMerge";
 import { FullscreenMenu } from "./FullscreenMenu";
 
-export function Header({ locale, dict, contact }: { locale: Locale; dict: Dictionary; contact: ContactLinks }) {
+export function Header({
+  locale, dict, contact, bookingUrl = booking.bookingUrl,
+}: { locale: Locale; dict: Dictionary; contact: ContactLinks; bookingUrl?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -114,7 +116,7 @@ export function Header({ locale, dict, contact }: { locale: Locale; dict: Dictio
             {/* CH-003: over the hero the booking link is plain text with no box; once the page scrolls it turns into the solid gold pill */}
             <span className="flex items-center">
               <a
-                href={booking.bookingUrl}
+                href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex h-[26px] items-center whitespace-nowrap rounded-full px-3 font-sans text-[8.5px] uppercase leading-none tracking-[0.12em] text-white transition-[background-color,color] duration-500 md:h-[38px] md:px-6 md:text-[10.5px] md:tracking-[0.16em] ${

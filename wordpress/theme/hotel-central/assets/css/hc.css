@@ -55,6 +55,11 @@ body:not(.elementor-editor-active) .hc-img > .elementor-widget-container {
 }
 
 /* ── Reveal animations (same timings as the Next.js site's motion) ── */
+/* Once shown, a part is fully opaque even if it has its own opacity class: motion leaves `opacity: 1` on it. */
+.hc-anim .hc-a-fade.hc-in,
+.hc-anim .hc-a-o.hc-in {
+  opacity: 1;
+}
 .hc-anim .hc-a-fade:not(.hc-in) {
   opacity: 0;
   transform: translateY(var(--hc-y, 14px));

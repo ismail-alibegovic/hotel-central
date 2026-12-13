@@ -18,14 +18,27 @@ const lab = "label mb-1 block opacity-70";
  * The enquiry form on the Meetings & Events page. It collects the details a proposal needs (type, date, guests,
  * set-up, extras) and sends them through the same delivery route as the contact form, as a structured message.
  */
-export function EventEnquiry({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const f = clientCopy.eventForm[locale];
+type EventCopy = (typeof clientCopy.eventForm)[Locale];
+
+export function EventEnquiry({
+  locale,
+  dict,
+  eventCopy,
+  preview = false,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  eventCopy?: Partial<EventCopy> & { submit?: string };
+  preview?: boolean;
+}) {
+  const f = { ...clientCopy.eventForm[locale], ...eventCopy };
   const c = dict.contact;
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (preview) return;
     const form = e.currentTarget;
     const fd = new FormData(form);
     const g = (k: string) => String(fd.get(k) ?? "").trim();
@@ -170,7 +183,7 @@ export function EventEnquiry({ locale, dict }: { locale: Locale; dict: Dictionar
           </div>
           <div className="flex flex-col items-start gap-5 sm:col-span-2">
             <button type="submit" disabled={status === "sending"} className="pill pill-dark disabled:opacity-50">
-              <span>{status === "sending" ? c.sending : f.title.join(" ")}</span>
+              <span>{status === "sending" ? c.sending : (eventCopy?.submit ?? f.title.join(" "))}</span>
               <Arrow />
             </button>
             <div aria-live="polite" className="body-copy max-w-[52ch]">

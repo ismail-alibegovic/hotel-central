@@ -65,3 +65,14 @@
     watched.get(t).push(el);
   });
 })();
+
+/* A sideways-scrolling photo strip with nothing clickable in it must still be reachable from the keyboard. */
+(function () {
+  if (document.body.classList.contains("elementor-editor-active")) return;
+  document.querySelectorAll("main .overflow-x-auto").forEach(function (el) {
+    if (el.hasAttribute("tabindex") || el.querySelector("a[href], button, input, select, textarea")) return;
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "group");
+    el.setAttribute("aria-label", document.documentElement.lang.indexOf("bs") === 0 ? "Galerija fotografija" : "Photo gallery");
+  });
+})();
