@@ -3,11 +3,13 @@
 # Runs in throwaway local containers; it never connects to the production server.
 #
 # usage: build.sh <release zip> <output dir> <admin email> <enquiry test recipient>
+# Set HC_ADMIN_USER to choose the administrator name; do not commit it.
 set -euo pipefail
 
 zip_in="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 mkdir -p "$2"; out="$(cd "$2" && pwd)"
 admin_email="$3"; test_recipient="$4"
+admin_user="${HC_ADMIN_USER:-hc-admin}"
 url=https://www.hotelcentral.ba
 src="${HC_PLUGIN_SOURCE:-hc-candidate-wp}"   # container holding wp-cli, Elementor, Polylang, Hello Elementor
 net=hc-cutover; web=hc-cutover-web; db=hc-cutover-db
@@ -45,7 +47,7 @@ wp() { docker exec "$web" $php_cli /build/wp-cli.phar --allow-root --path=/build
 until docker exec "$db" healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1; do sleep 2; done
 wp config create --dbname=wp --dbuser=wp --dbpass="$db_pass" --dbhost="$db" --dbprefix="$prefix" >/dev/null
 printf '%s\n' "$admin_pass" | docker exec -i "$web" $php_cli /build/wp-cli.phar --allow-root --path=/build/site \
-  core install --url="$url" --title='Hotel Central' --admin_user=hc-webadmin --admin_email="$admin_email" \
+  core install --url="$url" --title='Hotel Central' --admin_user="$admin_user" --admin_email="$admin_email" \
   --skip-email --prompt=admin_password >/dev/null
 # wp-cli guesses the address from the local folder name, so set it explicitly before the import.
 wp option update home "$url"
@@ -60,7 +62,7 @@ wp plugin install /build/in/hotel-central-setup.zip --activate --force
 docker exec "$web" sh -c 'cat > /build/import.php <<"PHP"
 <?php define( "WP_ADMIN", true );
 PHP'
-wp --require=/build/import.php --user=hc-webadmin eval "hc_site_import('/build/in/media/');"
+wp --require=/build/import.php --user="$admin_user" eval "hc_site_import('/build/in/media/');"
 wp rewrite structure '/%postname%/'
 wp post list --post_type=page --post_status=publish --format=count
 
@@ -134,6 +136,6 @@ docker cp "$(dirname "$0")/uploads.htaccess" "$web:/build/site/wp-content/upload
 docker exec "$web" sh -c 'cd /build/site && find . -type d -exec chmod 755 {} + && find . -type f -exec chmod 644 {} + && chmod 600 wp-config.php
 php -r '"'"'$z=new ZipArchive;$z->open("/build/web.zip",ZipArchive::CREATE);foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator(".",FilesystemIterator::SKIP_DOTS)) as $f){$n=substr($f->getPathname(),2);$z->addFile($f->getPathname(),$n);$z->setExternalAttributesName($n,ZipArchive::OPSYS_UNIX,fileperms($f->getPathname())<<16);}$z->close();'"'"
 docker cp "$web:/build/web.zip" "$out/web-root.zip"
-( umask 077; printf 'admin user: hc-webadmin\nadmin password (change at first login): %s\n' "$admin_pass" > "$out/ADMIN-LOGIN.txt" )
+( umask 077; printf 'admin user: %s\nadmin password (change at first login): %s\n' "$admin_user" "$admin_pass" > "$out/ADMIN-LOGIN.txt" )
 ( cd "$out" && shasum -a 256 web-root.zip database.sql database.sql.gz > SHA256SUMS.txt && chmod 600 web-root.zip database.sql database.sql.gz )
 ls -l "$out"
