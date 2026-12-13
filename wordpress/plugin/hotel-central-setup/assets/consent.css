@@ -1,0 +1,10 @@
+.hc-consent { position: fixed; z-index: 100000; left: 1rem; right: 1rem; bottom: 1rem; max-width: 32rem; padding: 1.25rem; background: #fff; color: #1c2420; border: 1px solid #c9d2cc; border-radius: 8px; box-shadow: 0 8px 30px rgb(0 0 0 / 18%); font-size: .9rem; line-height: 1.5; }
+.hc-consent[hidden], .hc-consent-open[hidden] { display: none; }
+.hc-consent p { margin: 0 0 .75rem; }
+.hc-consent__title { font-weight: 600; }
+.hc-consent a { color: inherit; text-decoration: underline; }
+.hc-consent__buttons { display: flex; gap: .75rem; }
+/* Both choices look the same on purpose: refusing is as easy as accepting. */
+.hc-consent__buttons button { flex: 1; min-height: 44px; padding: .5rem 1rem; background: #124023; color: #fff; border: 1px solid #124023; border-radius: 4px; cursor: pointer; font: inherit; }
+.hc-consent-open { position: fixed; z-index: 99999; left: .75rem; bottom: .75rem; min-height: 32px; padding: .25rem .75rem; background: #fff; color: #1c2420; border: 1px solid #c9d2cc; border-radius: 999px; font-size: .75rem; cursor: pointer; }
+.hc-consent button:focus-visible, .hc-consent-open:focus-visible { outline: 2px solid #c08a2d; outline-offset: 2px; }
