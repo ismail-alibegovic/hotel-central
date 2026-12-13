@@ -127,9 +127,12 @@ add_action(
 	static function ( $manager ): void {
 		require_once __DIR__ . '/island-widget.php';
 		require_once __DIR__ . '/cafe-hours-widget.php';
+		require_once __DIR__ . '/cafe-menu-widget.php';
+		wp_register_style( 'hc-cafe-menu', plugins_url( 'assets/cafe-menu.css', HC_SETUP_DIR . '/hotel-central-setup.php' ), array(), '2.2.0' );
 		foreach ( array( HC_Booking_Widget::class, HC_Carousel_Widget::class, HC_Prices_Widget::class, HC_Event_Widget::class ) as $widget ) {
 			$manager->register( new $widget() );
 		}
 		$manager->register( new HC_Cafe_Hours_Widget() );
+		$manager->register( new HC_Cafe_Menu_Widget() );
 	}
 );

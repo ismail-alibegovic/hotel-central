@@ -1,0 +1,7 @@
+/* Uses the page's own type and colour; only the layout of the list is set here. */
+.hc-cafe-menu { display: grid; gap: 2.5rem; box-sizing: border-box; width: 100%; max-width: 49rem; margin-inline: auto; padding: 3rem 1.5rem; }
+.hc-cafe-menu__category { margin: 0 0 1rem; font-size: 1.5rem; }
+.hc-cafe-menu__list { list-style: none; margin: 0; padding: 0; }
+.hc-cafe-menu__item { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; padding: .75rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.hc-cafe-menu__price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hc-cafe-menu__text { grid-column: 1 / -1; opacity: .75; font-size: .9rem; }
