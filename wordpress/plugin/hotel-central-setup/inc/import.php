@@ -136,6 +136,14 @@ function hc_site_import( string $media_base = '' ): array {
 		}
 	}
 
+	// The approved site's icon (public/icon.svg as a 512px PNG; WordPress does not take SVG). An icon already chosen stays.
+	if ( ! get_option( 'site_icon' ) ) {
+		$icon = hc_import_photo( HC_SETUP_DIR . '/assets/site-icon.png', 'brand/site-icon.png', 'Hotel Central' );
+		if ( $icon ) {
+			update_option( 'site_icon', $icon );
+		}
+	}
+
 	// 5. Pages: create all first (links need permalinks), then fill in their Elementor content.
 	$ids = array(); // [key][lang] => post id
 	foreach ( $site['pages'] as $p ) {

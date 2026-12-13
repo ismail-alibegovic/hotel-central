@@ -21,6 +21,32 @@ RedirectMatch 302 "^/wp-content/uploads/2016/05/wellness-day-spa-bos\.pdf$" "htt
 RedirectMatch 302 "^/wp-content/uploads/2019/07/iris-katalog\.pdf$" "https://www.hotelcentral.ba/dayspa/"
 RedirectMatch 302 "^/wp-content/uploads/2019/07/HC-BISTRO-MENI-ISPAVKA\.pdf$" "https://www.hotelcentral.ba/about/cafe/"
 
+# BEGIN performance
+# Compression for text. Browser caching only for files served straight from disk: pages, wp-admin,
+# the REST API, forms and everything else produced by PHP get no caching headers.
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+<IfModule mod_headers.c>
+# Revalidate by Last-Modified; Apache's ETags stop matching once a response is compressed.
+FileETag None
+<FilesMatch "\.(jpe?g|png|gif|webp|avif|svg|ico)$">
+Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+<FilesMatch "\.woff2?$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+# WordPress and Elementor change ?ver= when they regenerate a file, so only those are kept longer.
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "public, max-age=3600"
+Header set Cache-Control "public, max-age=604800" "expr=%{QUERY_STRING} =~ /(^|&)ver=/"
+</FilesMatch>
+<FilesMatch "\.(jpe?g|png|gif|webp|avif|svg|ico|woff2?|css|js)$">
+Header unset Cache-Control "expr=%{REQUEST_URI} =~ m#^/wp-admin/#"
+</FilesMatch>
+</IfModule>
+# END performance
+
 # BEGIN WordPress
 <IfModule mod_rewrite.c>
 RewriteEngine On
