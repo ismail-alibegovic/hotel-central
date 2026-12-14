@@ -59,6 +59,10 @@ body:not(.elementor-editor-active) .hc-img > .elementor-widget-container {
 .elementor-editor-active .hc-c > .elementor-text-editor {
   display: contents;
 }
+/* A text being typed on the canvas needs its box back, or it can't take the cursor. */
+.elementor-editor-active .elementor-element.hc-c .elementor-inline-editing {
+  display: block;
+}
 /* Elementor's clearfix would otherwise take a cell of the grid the content sits in. */
 .elementor-editor-active .hc-c .elementor-clearfix::after,
 .elementor-editor-active .hc-c.elementor-clearfix::after {
