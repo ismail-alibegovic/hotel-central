@@ -45,6 +45,7 @@ abstract class HC_Island_Widget extends Widget_Base {
 			$this->add_control( 'hc_booking_url', array( 'label' => 'Booking engine URL (optional override)', 'type' => Controls::URL, 'options' => array( 'url' ) ) );
 		}
 		$this->end_controls_section();
+		$this->style_controls();
 
 		if ( 'RoomCarousel' === static::COMPONENT ) {
 			$this->room_controls();
@@ -52,6 +53,14 @@ abstract class HC_Island_Widget extends Widget_Base {
 		if ( 'PriceList' === static::COMPONENT ) {
 			$this->price_controls();
 		}
+	}
+
+	/** Colour and font of the whole part; spacing and background are in Elementor's own Advanced tab. */
+	private function style_controls(): void {
+		$this->start_controls_section( 'hc_style', array( 'label' => 'Boje i font', 'tab' => Controls::TAB_STYLE ) );
+		$this->add_control( 'hc_color', array( 'label' => 'Boja teksta', 'type' => Controls::COLOR, 'selectors' => array( '{{WRAPPER}} .hc-island > *' => 'color: {{VALUE}};' ) ) );
+		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), array( 'name' => 'hc_typography', 'selector' => '{{WRAPPER}} .hc-island > *' ) );
+		$this->end_controls_section();
 	}
 
 	private function room_controls(): void {
@@ -86,6 +95,7 @@ abstract class HC_Island_Widget extends Widget_Base {
 		foreach ( hc_island_prices() as $key => $label ) {
 			$prefix = 'hc_' . $key . '_';
 			$this->start_controls_section( $prefix . 'section', array( 'label' => $label ) );
+			$this->add_control( $prefix . 'hide', array( 'label' => 'Hide this category', 'type' => Controls::SWITCHER, 'default' => '' ) );
 			$this->add_control( $prefix . 'name', array( 'label' => 'Category name', 'type' => Controls::TEXT ) );
 			$this->add_control( $prefix . 'summary', array( 'label' => 'Summary', 'type' => Controls::TEXTAREA ) );
 			$this->add_control( $prefix . 'image', array( 'label' => 'Category photo', 'type' => Controls::MEDIA ) );
@@ -95,6 +105,41 @@ abstract class HC_Island_Widget extends Widget_Base {
 			);
 			$this->end_controls_section();
 		}
+		$extra = new Repeater();
+		$extra->add_control( 'name', array( 'label' => 'Category name', 'type' => Controls::TEXT ) );
+		$extra->add_control( 'summary', array( 'label' => 'Summary', 'type' => Controls::TEXTAREA ) );
+		$extra->add_control( 'image', array( 'label' => 'Category photo', 'type' => Controls::MEDIA ) );
+		$extra->add_control( 'treatments', array( 'label' => 'Treatments, one per line: name | duration | price | note', 'type' => Controls::TEXTAREA, 'rows' => 8 ) );
+		$this->start_controls_section( 'hc_more_section', array( 'label' => 'New categories' ) );
+		$this->add_control( 'hc_more', array( 'label' => 'Categories', 'type' => Controls::REPEATER, 'fields' => $extra->get_controls(), 'title_field' => '{{{ name }}}' ) );
+		$this->end_controls_section();
+	}
+
+	/** Categories added by the administrator, after the ones from the design. */
+	private function more_prices( array $rows ): array {
+		$result = array();
+		foreach ( $rows as $row ) {
+			$items = array();
+			foreach ( $this->lines( (string) ( $row['treatments'] ?? '' ) ) as $line ) {
+				$parts = array_map( 'sanitize_text_field', array_pad( explode( '|', $line, 4 ), 4, '' ) );
+				$item  = array_filter( array_combine( array( 'name', 'duration', 'price', 'note' ), array_map( 'trim', $parts ) ), 'strlen' );
+				if ( isset( $item['name'], $item['price'] ) ) {
+					$items[] = $item;
+				}
+			}
+			$name = sanitize_text_field( $row['name'] ?? '' );
+			if ( '' === $name || ! $items ) {
+				continue;
+			}
+			$result[] = array(
+				'id'      => 'more-' . sanitize_key( $row['_id'] ?? '' ),
+				'name'    => $name,
+				'summary' => sanitize_textarea_field( $row['summary'] ?? '' ),
+				'image'   => $this->media_url( (array) ( $row['image'] ?? array() ) ),
+				'items'   => $items,
+			);
+		}
+		return $result;
 	}
 
 	private function text_fields(): array {
@@ -153,6 +198,9 @@ abstract class HC_Island_Widget extends Widget_Base {
 		foreach ( $original as $category ) {
 			$key = $category['id'];
 			$prefix = 'hc_' . $key . '_';
+			if ( 'yes' === ( $settings[ $prefix . 'hide' ] ?? '' ) ) {
+				continue;
+			}
 			$items = array();
 			foreach ( $settings[ $prefix . 'items' ] ?? array() as $row ) {
 				$item = array();
@@ -216,7 +264,7 @@ abstract class HC_Island_Widget extends Widget_Base {
 				}
 				break;
 			case 'PriceList':
-				$props['categories'] = $this->prices( $props['categories'], $settings );
+				$props['categories'] = array_merge( $this->prices( $props['categories'], $settings ), $this->more_prices( (array) ( $settings['hc_more'] ?? array() ) ) );
 				$props['labels'] = $text + $props['labels'];
 				break;
 			case 'EventEnquiry':

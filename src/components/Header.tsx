@@ -13,8 +13,8 @@ import type { ContactLinks } from "@/cms/hotelInfoMerge";
 import { FullscreenMenu } from "./FullscreenMenu";
 
 export function Header({
-  locale, dict, contact, bookingUrl = booking.bookingUrl,
-}: { locale: Locale; dict: Dictionary; contact: ContactLinks; bookingUrl?: string }) {
+  locale, dict, contact, bookingUrl = booking.bookingUrl, roomsUrl, menuIcon,
+}: { locale: Locale; dict: Dictionary; contact: ContactLinks; bookingUrl?: string; roomsUrl?: string; menuIcon?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -67,6 +67,10 @@ export function Header({
               aria-controls="site-menu"
               className="label group -ml-2 flex min-h-[44px] items-center gap-[14px] py-3 pl-2 pr-3"
             >
+              {menuIcon && !open ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={menuIcon} alt="" className="h-[18px] w-[18px] object-contain" />
+              ) : (
               <span aria-hidden className="relative block h-[9px] w-[18px]">
                 <span
                   className={`absolute left-0 top-0 h-px bg-current transition-all duration-500 ${
@@ -79,12 +83,13 @@ export function Header({
                   }`}
                 />
               </span>
+              )}
               <span>{open ? dict.nav.close : dict.nav.menu}</span>
             </button>
           </div>
 
           {/* Centre: the full logo (building + "Hotel Central Club & Spa") at the top of the page; once scrolled, only the text part remains */}
-          <Link href={href(locale)} className={`relative flex items-center justify-center ${open ? "md:invisible" : ""}`} aria-label="Hotel Central Sarajevo — home">
+          <Link href={href(locale)} data-hc="logo" className={`relative flex items-center justify-center ${open ? "md:invisible" : ""}`} aria-label="Hotel Central Sarajevo — home">
             <Image
               src="/brand/hotel-central-logo-white.png"
               alt=""
@@ -108,13 +113,14 @@ export function Header({
           {/* Right: rooms + book */}
           <div className={`flex items-stretch justify-end ${open ? "md:invisible" : ""}`}>
             <Link
-              href={href(locale, "/rooms")}
+              href={roomsUrl ?? href(locale, "/rooms")}
+              data-hc="rooms"
               className="label hidden items-center px-6 opacity-90 transition-opacity hover:opacity-100 md:flex"
             >
               <span className="link-line">{dict.nav.rooms}</span>
             </Link>
             {/* CH-003: over the hero the booking link is plain text with no box; once the page scrolls it turns into the solid gold pill */}
-            <span className="flex items-center">
+            <span data-hc="book" className="flex items-center">
               <a
                 href={bookingUrl}
                 target="_blank"

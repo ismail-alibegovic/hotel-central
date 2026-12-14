@@ -15,6 +15,7 @@ import { EventEnquiry } from "@/components/EventEnquiry";
 import { PriceList } from "@/components/dayspa/PriceList";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { altStore } from "@/lib/altLocales";
+import { booking } from "@/content/hotel";
 import { hc, wpHref } from "./shims/hc";
 
 const islands: Record<string, ComponentType<never>> = {
@@ -69,12 +70,35 @@ function mount(el: HTMLElement, preview: boolean) {
   active.set(el, { root, links });
 }
 
+// In the editor, sections are drawn by Elementor in the browser: mark the new ones as the server does (style-controls.php).
+function markNewSections() {
+  document.querySelectorAll<HTMLElement>(".e-con").forEach((el) => {
+    const isNew =
+      [...el.classList].every((c) => /^(e-|elementor-|ui-|animated|hc-new$)/.test(c)) &&
+      !el.querySelector(":scope > .hc-c, :scope > .hc-img, :scope > .e-con-inner > .hc-c, :scope > .e-con-inner > .hc-img");
+    if (el.classList.contains("hc-new") !== isNew) el.classList.toggle("hc-new", isNew);
+  });
+}
+
+// The booking address set in WordPress is also the one the interactive parts link to.
+function applyBookingAddress(url: string) {
+  const sameSite = new URL(url).host === new URL(booking.bookingUrl).host;
+  Object.assign(booking, {
+    bookingUrl: url,
+    roomUrl: (roomTypeId: string) => (sameSite ? `${url}${url.includes("?") ? "&" : "?"}roomtype=${roomTypeId}` : url),
+  });
+}
+
 function start() {
+  const address = hc().booking;
+  if (address && address !== booking.bookingUrl && URL.canParse(address)) applyBookingAddress(address);
   // The language switch goes to this page's translation (Polylang), also for pages added in WordPress.
   if (hc().alt) altStore.set(hc().alt as never);
   const preview = hc().preview === true;
   document.querySelectorAll<HTMLElement>(".hc-island").forEach((el) => mount(el, preview));
   if (!preview) return;
+  markNewSections();
+  new MutationObserver(markNewSections).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
 
   // Elementor replaces the widget node when rendering updated control values.
   new MutationObserver(() => {

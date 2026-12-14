@@ -33,6 +33,13 @@ function hc_seo_save( int $page, array $input ) {
 	}
 	update_post_meta( $page, 'hc_seo_title', wp_slash( sanitize_text_field( $input['title'] ?? '' ) ) );
 	update_post_meta( $page, 'hc_description', wp_slash( sanitize_text_field( $input['description'] ?? '' ) ) );
+	if ( isset( $input['image'] ) && ( ! absint( $input['image'] ) || wp_attachment_is_image( absint( $input['image'] ) ) ) ) {
+		update_post_meta( $page, 'hc_og_image', absint( $input['image'] ) );
+	}
+	// Taking a page out of Google is the administrator's decision.
+	if ( isset( $input['noindex'] ) && current_user_can( 'manage_options' ) ) {
+		update_post_meta( $page, 'hc_noindex', $input['noindex'] ? '1' : '' );
+	}
 	$is_copy = (bool) hc_review_original( $page );
 	$shown   = array_flip( hc_page_image_ids( $page ) );
 	foreach ( array( 'alts' => array( '_wp_attachment_image_alt', '_hc_alt_changes' ), 'alts_bs' => array( 'hc_alt_bs', '_hc_alt_bs_changes' ) ) as $group => list( $field, $held ) ) {
@@ -98,6 +105,16 @@ function hc_seo_screen(): void {
 	echo '<input type="hidden" name="action" value="hc_seo"><input type="hidden" name="post" value="' . (int) $id . '"><table class="form-table">';
 	printf( '<tr><th><label for="hc-title">Naslov za Google i karticu preglednika</label></th><td><input id="hc-title" name="title" class="large-text" value="%s"><p class="description">Preporuka: do 60 znakova. Prazno polje koristi naziv stranice.</p></td></tr>', esc_attr( get_post_meta( $id, 'hc_seo_title', true ) ) );
 	printf( '<tr><th><label for="hc-description">Meta opis</label></th><td><textarea id="hc-description" name="description" class="large-text" rows="3">%s</textarea><p class="description">Preporuka: do 155 znakova.</p></td></tr>', esc_textarea( get_post_meta( $id, 'hc_description', true ) ) );
+	$image = (int) get_post_meta( $id, 'hc_og_image', true );
+	wp_enqueue_media();
+	printf( '<tr><th>Slika za dijeljenje</th><td><input type="hidden" id="hc-image" name="image" value="%d"><span id="hc-image-preview">%s</span><p><button type="button" class="button" id="hc-image-pick">Izaberi fotografiju</button> <button type="button" class="button-link" id="hc-image-clear">Ukloni</button></p><p class="description">Prikazuje se kad se link stranice podijeli (Facebook, Viber, WhatsApp). Preporuka: 1200 × 630.</p></td></tr>', $image, $image ? wp_get_attachment_image( $image, 'medium' ) : '' );
+	if ( current_user_can( 'manage_options' ) ) {
+		printf( '<tr><th>Tražilice</th><td><input type="hidden" name="noindex" value="0"><label><input type="checkbox" name="noindex" value="1"%s> Ne prikazuj ovu stranicu na Googleu</label></td></tr>', checked( (bool) get_post_meta( $id, 'hc_noindex', true ), true, false ) );
+	}
+	wp_add_inline_script(
+		'media-editor',
+		'jQuery(function($){var f;$("#hc-image-pick").on("click",function(){f=f||wp.media({title:"Slika za dijeljenje",library:{type:"image"},multiple:false}).on("select",function(){var a=f.state().get("selection").first().toJSON();$("#hc-image").val(a.id);$("#hc-image-preview").html($("<img>",{src:(a.sizes&&a.sizes.medium||a).url,alt:""}));});f.open();});$("#hc-image-clear").on("click",function(){$("#hc-image").val(0);$("#hc-image-preview").empty();});});'
+	);
 	echo '</table><h2>Alt tekstovi fotografija na ovoj stranici</h2><p>Kratko opišite šta je na slici: engleski za engleske stranice, bosanski za bosanske. Isti tekst vrijedi svuda gdje se ta fotografija koristi.</p><table class="widefat striped"><tbody>';
 	foreach ( hc_page_image_ids( $id ) as $photo ) {
 		printf(
@@ -119,11 +136,33 @@ add_action(
 	static function (): void {
 		$id = absint( $_POST['post'] ?? 0 );
 		check_admin_referer( "hc_seo_$id" );
-		$result = hc_seo_save( $id, wp_unslash( array( 'title' => $_POST['title'] ?? '', 'description' => $_POST['description'] ?? '', 'alts' => (array) ( $_POST['alts'] ?? array() ), 'alts_bs' => (array) ( $_POST['alts_bs'] ?? array() ) ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitised in hc_seo_save.
+		$result = hc_seo_save( $id, wp_unslash( array_intersect_key( $_POST, array_flip( array( 'image', 'noindex' ) ) ) + array( 'title' => $_POST['title'] ?? '', 'description' => $_POST['description'] ?? '', 'alts' => (array) ( $_POST['alts'] ?? array() ), 'alts_bs' => (array) ( $_POST['alts_bs'] ?? array() ) ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitised in hc_seo_save.
 		if ( is_wp_error( $result ) ) {
 			wp_die( esc_html( $result->get_error_message() ), 'Hotel Central', array( 'response' => 403, 'back_link' => true ) );
 		}
 		wp_safe_redirect( admin_url( "edit.php?post_type=page&page=hc-seo&post=$id&saved=1" ) );
 		exit;
 	}
+);
+
+// Pages the administrator keeps out of search engines: the robots tag and the sitemap.
+add_filter(
+	'wp_robots',
+	static function ( array $robots ): array {
+		if ( is_page() && get_post_meta( get_queried_object_id(), 'hc_noindex', true ) ) {
+			$robots['noindex'] = true;
+		}
+		return $robots;
+	}
+);
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	static function ( array $args, string $type ): array {
+		if ( 'page' === $type ) {
+			$args['meta_query'] = array( 'relation' => 'OR', array( 'key' => 'hc_noindex', 'compare' => 'NOT EXISTS' ), array( 'key' => 'hc_noindex', 'value' => '1', 'compare' => '!=' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery -- a few dozen pages.
+		}
+		return $args;
+	},
+	10,
+	2
 );
