@@ -45,7 +45,7 @@ async function openEditor(pageId) {
 }
 
 async function openWidget(widget) {
-  await widget.scrollIntoViewIfNeeded();
+  // A text widget has no box of its own in the editor (its content sits in the page's layout), so nothing to scroll to.
   const pencil = widget.locator(":scope > .elementor-element-overlay .elementor-editor-element-edit");
   await pencil.evaluate((element) => element.click());
 }
