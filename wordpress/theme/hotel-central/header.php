@@ -19,5 +19,5 @@ $hc_chrome = hc_chrome();
 <?php if ( ! empty( $hc_chrome['wrap'] ) ) : ?>
 <div class="<?php echo esc_attr( $hc_chrome['wrap'] ); ?>">
 <?php endif; ?>
-<?php echo hc_render_header( $hc_chrome ); // phpcs:ignore WordPress.Security.EscapeOutput -- the import's own markup (with its skip link) and JSON. ?>
+<?php echo hc_footer_template() ? '' : hc_render_header( $hc_chrome ); // phpcs:ignore WordPress.Security.EscapeOutput -- the import's own markup (with its skip link) and JSON. ?>
 <main id="content">

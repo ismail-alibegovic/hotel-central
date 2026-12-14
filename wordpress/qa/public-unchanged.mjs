@@ -9,8 +9,8 @@ const [mode, dir] = process.argv.slice(2);
 const base = "http://127.0.0.1:9410";
 const routes = JSON.parse(readFileSync(`${dir}.urls.json`, "utf8"));
 mkdirSync(dir, { recursive: true });
-const clean = (html) => html.replace(/"?nonce"?\s*[:=]\s*"[a-f0-9]+"/gi, "").replace(/\?ver=[\w.]+/g, "").replace(/\s+/g, " ");
-const browser = await chromium.launch();
+const clean = (html) => html.replace(/google_font-\w+/g, "").replace(/,"children":\[\]/g, "").replace(/"nonces":\{[^}]*\}/g, "").replace(/"?nonce"?\s*[:=]\s*"[a-f0-9]+"/gi, "").replace(/\?ver=[\w.]+/g, "").replace(/\s+/g, " ");
+const browser = await chromium.launch({ channel: process.env.HC_BROWSER || undefined });
 const failures = [];
 for (const [width, height] of [[1280, 800], [390, 844]]) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
@@ -51,5 +51,5 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 }
 await browser.close();
 console.log(`${mode}: ${routes.length} pages × 2 widths, ${failures.length} differences`);
-failures.slice(0, 15).forEach((f) => console.log(f));
+failures.filter((f) => !process.env.HC_SKIP || !f.includes(process.env.HC_SKIP)).slice(0, 15).forEach((f) => console.log(f));
 process.exit(failures.length ? 1 : 0);

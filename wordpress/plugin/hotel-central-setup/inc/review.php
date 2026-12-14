@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 const HC_EDITOR_ROLE   = 'hc_editor';
 const HC_ROLE_VERSION  = '1';
 /** What a copy takes from the live page and gives back when it is published. */
-const HC_REVIEW_META = array( '_elementor_data', '_elementor_page_settings', '_elementor_edit_mode', '_elementor_template_type', '_elementor_version', '_wp_page_template', '_thumbnail_id', 'hc_brand', 'hc_next_path', 'hc_description', 'hc_seo_title', 'hc_og_image' );
+const HC_REVIEW_META = array( '_elementor_data', '_elementor_page_settings', '_elementor_edit_mode', '_elementor_template_type', '_elementor_version', '_wp_page_template', '_thumbnail_id', 'hc_brand', 'hc_layout', 'hc_next_path', 'hc_description', 'hc_seo_title', 'hc_og_image', 'hc_noindex' );
 
 /** The plugin is updated by replacing its files, so the role is set up on the first request rather than on activation. */
 add_action(
@@ -77,7 +77,7 @@ function hc_protect_markup( $node, array $known ) {
 		return $node;
 	}
 	// A link written as a bare address is not markup, so the HTML filter does not see it.
-	return hc_is_script_address( $node ) ? '' : wp_kses_post( $node );
+	return hc_is_script_address( $node ) ? '' : hc_kses( $node );
 }
 
 /** A value a browser would run when used as a link, however it is disguised with entities, tabs or line breaks. */

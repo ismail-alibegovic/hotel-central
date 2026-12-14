@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HC_THEME_VERSION', '2.2.2' );
+define( 'HC_THEME_VERSION', '2.3.0' );
 
 add_action(
 	'after_setup_theme',
@@ -34,8 +34,27 @@ add_action(
 	}
 );
 
+/** Brand and language of the footer template being opened by itself (in Elementor's editor or its preview). */
+function hc_footer_template(): ?array {
+	if ( ! is_singular( 'elementor_library' ) ) {
+		return null;
+	}
+	$id = get_queried_object_id();
+	foreach ( (array) get_option( 'hc_footer_templates', array() ) as $brand => $languages ) {
+		$lang = array_search( $id, array_map( 'intval', (array) $languages ), true );
+		if ( false !== $lang ) {
+			return array( (string) $brand, (string) $lang );
+		}
+	}
+	return null;
+}
+
 /** The page's brand: its own field, or its parent's, or "hotel". */
 function hc_brand(): string {
+	$footer = hc_footer_template();
+	if ( $footer ) {
+		return $footer[0];
+	}
 	if ( ! is_singular() ) {
 		return 'hotel';
 	}
@@ -51,6 +70,10 @@ function hc_brand(): string {
 }
 
 function hc_current_lang(): string {
+	$footer = did_action( 'wp' ) ? hc_footer_template() : null;
+	if ( $footer ) {
+		return $footer[1];
+	}
 	$l = function_exists( 'pll_current_language' ) ? pll_current_language() : '';
 	return in_array( $l, array( 'en', 'bs' ), true ) ? $l : 'en';
 }
@@ -131,7 +154,7 @@ function hc_media_urls(): array {
 			$out[ $path ] = $url;
 		}
 	}
-	return $out;
+	return $out + ( function_exists( 'hc_header_media' ) ? hc_header_media() : array() );
 }
 
 /** This page in each language (Polylang), for the language switch; null where it has no translation. */
@@ -145,6 +168,8 @@ function hc_alternates(): ?array {
 	}
 	return $out ?: null;
 }
+
+require_once __DIR__ . '/inc/style-controls.php';
 
 // The font variables of the Next.js site sit on <html>, exactly as there.
 add_filter(
@@ -201,10 +226,14 @@ add_action(
 			wp_enqueue_script( 'hc-reveal', $dir . '/js/reveal.js', array(), HC_THEME_VERSION, array( 'in_footer' => true ) );
 		}
 		wp_enqueue_script( 'hc-islands', $dir . '/js/islands.js', array(), HC_THEME_VERSION, array( 'in_footer' => true ) );
+		// Only when the booking address was changed in WordPress; otherwise the interactive parts keep their own.
+		$imported = (array) get_option( 'hc_settings_imported', array() );
+		$booking  = hc_opt( 'booking_url' );
+		$changed  = $booking && ( $imported['booking_url'] ?? '' ) !== $booking ? array( 'booking' => $booking ) : array();
 		wp_add_inline_script(
 			'hc-islands',
 			'window.HC=' . wp_json_encode(
-				array(
+				$changed + array(
 					'lang'     => hc_current_lang(),
 					'nextPath' => hc_next_path(),
 					'routes'   => hc_routes(),
@@ -236,8 +265,6 @@ add_filter(
 	3
 );
 
-// Elementor loads no Google fonts of its own (the site's fonts come with next.css).
-add_filter( 'elementor/frontend/print_google_fonts', '__return_false' );
 // Curly quotes would change the text the Next.js site shows.
 add_filter( 'run_wptexturize', '__return_false' );
 
@@ -338,6 +365,7 @@ function hc_menu_items( string $location, bool $with_locale = false ): array {
 	}
 	$lang = hc_current_lang();
 	$out  = array();
+	$top  = array();
 	foreach ( $items as $item ) {
 		$href = '';
 		if ( 'post_type' === $item->type ) {
@@ -352,11 +380,20 @@ function hc_menu_items( string $location, bool $with_locale = false ): array {
 		} else {
 			$href = $item->url;
 		}
-		$out[] = array(
+		$entry = array(
 			'href'  => $href,
 			'label' => html_entity_decode( wp_strip_all_tags( $item->title ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
 			'page'  => 'post_type' === $item->type,
 		);
+		// An indented entry (Appearance → Menus) is listed under the entry above it; the menu has two levels.
+		$parent = (int) $item->menu_item_parent;
+		if ( $parent && isset( $top[ $parent ] ) ) {
+			$out[ $top[ $parent ] ]['children'][] = $entry;
+			$top[ (int) $item->ID ]               = $top[ $parent ];
+		} else {
+			$top[ (int) $item->ID ] = count( $out );
+			$out[]                  = $entry + array( 'children' => array() );
+		}
 	}
 	return $out;
 }
@@ -415,12 +452,16 @@ function hc_render_header( array $chrome ): string {
 			}
 			break;
 	}
+	$html = (string) ( $chrome['skip'] ?? '' ) . (string) ( $chrome['header_html'] ?? '' );
+	if ( function_exists( 'hc_header_apply' ) ) {
+		hc_header_apply( hc_brand(), hc_current_lang(), $props, $html );
+	}
 	$props = wp_json_encode( $props, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 	return sprintf(
 		'<div class="hc-island" data-island="%s"><script type="application/json">%s</script>%s</div>',
 		esc_attr( $chrome['header']['name'] ),
 		$props,
-		hc_fix_urls( (string) ( $chrome['skip'] ?? '' ) . (string) ( $chrome['header_html'] ?? '' ) )
+		hc_fix_urls( $html )
 	);
 }
 

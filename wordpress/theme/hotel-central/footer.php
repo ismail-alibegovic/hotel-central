@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $hc_chrome = hc_chrome();
 ?>
 </main>
-<?php echo hc_render_footer(); // phpcs:ignore WordPress.Security.EscapeOutput -- Elementor's output. ?>
+<?php echo hc_footer_template() ? '' : hc_render_footer(); // phpcs:ignore WordPress.Security.EscapeOutput -- Elementor's output. ?>
 <?php if ( ! empty( $hc_chrome['wrap'] ) ) : ?>
 </div>
 <?php endif; ?>

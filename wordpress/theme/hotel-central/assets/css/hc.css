@@ -7,15 +7,12 @@
  */
 
 @layer hc-reset {
+  /* Only the design's own elements. A section or widget added in WordPress keeps Elementor's layout. */
   .elementor,
-  .elementor-element,
-  .e-con,
-  .e-con-inner,
-  .elementor-widget,
-  .elementor-widget-container,
-  .elementor-widget-text-editor,
-  .elementor-widget-html,
-  .elementor-widget-image {
+  .e-con:not(.hc-new),
+  .e-con:not(.hc-new) > .e-con-inner,
+  .elementor-widget:is(.hc-c, .hc-img),
+  .elementor-widget:is(.hc-c, .hc-img) > .elementor-widget-container {
     all: revert;
   }
   /* In the editor Elementor draws its handles from each element. */
@@ -228,3 +225,77 @@ footer a.link-line:not([class~="py-[7px]"])::after { bottom: 1px; }
 @media (width >= 64rem) {
   .elementor-element-c0ed3c2 [class~="md:pl-[4vw]"] { padding-left: 2vw; }
 }
+
+/* Submenus of the Day Spa and Fitness Club headers (an indented entry in Appearance → Menus). */
+.hc-drop {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.hc-drop-list {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% 0;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 24px;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.18);
+}
+.hc-drop:hover > .hc-drop-list,
+.hc-drop:focus-within > .hc-drop-list {
+  display: flex;
+}
+
+/* ── Sections and widgets added in WordPress: readable defaults in the page's own fonts; the Style tab overrides them. ── */
+.elementor-widget:not(.hc-c, .hc-img) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  line-height: 1.15;
+}
+.brand-spa .elementor-widget:not(.hc-c, .hc-img) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--ds-display), serif;
+}
+.brand-club .elementor-widget:not(.hc-c, .hc-img) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--cfc-display), sans-serif;
+}
+.elementor-widget:not(.hc-c, .hc-img) h1 { font-size: clamp(36px, 5vw, 64px); }
+.elementor-widget:not(.hc-c, .hc-img) h2 { font-size: clamp(30px, 3.6vw, 46px); }
+.elementor-widget:not(.hc-c, .hc-img) h3 { font-size: clamp(24px, 2.4vw, 32px); }
+.elementor-widget:not(.hc-c, .hc-img) :is(h4, h5, h6) { font-size: 20px; }
+.elementor-widget-text-editor:not(.hc-c) :is(p, ul, ol) { margin-block: 0 1em; }
+.elementor-widget-text-editor:not(.hc-c) ul { list-style: disc; padding-inline-start: 1.25em; }
+.elementor-widget-text-editor:not(.hc-c) ol { list-style: decimal; padding-inline-start: 1.25em; }
+.elementor-widget-text-editor:not(.hc-c) a { text-decoration: underline; }
+.elementor-widget-button .elementor-button {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background-color: var(--olive);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.brand-spa .elementor-widget-button .elementor-button { background-color: var(--ds-wine); }
+.brand-club .elementor-widget-button .elementor-button { background-color: var(--cfc-green); }
+
+/* A page made in WordPress has no photo at its top: the header gets a background and the content starts below it. */
+.hc-plain #content { padding-top: var(--header-h); }
+.hc-plain.brand-spa #content { padding-top: 96px; }
+.hc-plain.brand-club #content { padding-top: 80px; }
+.hc-plain header.bg-transparent { background-color: var(--deep); }
+.hc-plain.brand-spa header[class*="bg-gradient"] { background: var(--ds-wine); }
+.hc-plain.brand-club header[class*="bg-gradient"] { background: var(--cfc-night); }
+
+/* A new section keeps clear of the screen's edges. */
+.elementor > .e-con.hc-new > .e-con-inner,
+.elementor > .e-con.hc-new.e-con-full {
+  padding-inline: var(--gutter);
+  padding-block: clamp(32px, 5vw, 72px);
+}
+
+/* The price list as plain HTML, after it has been edited and before the script draws it. */
+.hc-prices h3 { margin: 28px 0 6px; font-family: var(--ds-display), serif; font-size: 24px; }
+.hc-prices li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--ds-line); }

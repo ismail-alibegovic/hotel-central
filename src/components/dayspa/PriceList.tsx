@@ -71,7 +71,7 @@ export function PriceList({ categories, labels }: { categories: PriceCategory[];
               exit={{ opacity: 0 }}
               transition={reduce ? { duration: 0 } : { duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Image src={current.image} alt="" fill sizes="(min-width: 1024px) 320px, 0px" className="object-cover" />
+              {current.image && <Image src={current.image} alt="" fill sizes="(min-width: 1024px) 320px, 0px" className="object-cover" />}
             </motion.div>
           </AnimatePresence>
         </div>

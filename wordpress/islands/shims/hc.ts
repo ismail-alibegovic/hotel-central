@@ -9,6 +9,8 @@ export type HC = {
   variants?: Record<string, number>;
   restUrl: string;
   preview?: boolean;
+  /** Room booking address from Appearance → Customize. */
+  booking?: string;
   alt?: Record<string, string | null> | null;
 };
 export const hc = (): HC =>

@@ -28,6 +28,8 @@ function directParent(href: string): string | undefined {
 
 /** Top-level entries in menu order, each with the entries listed under it (in menu order). */
 export function nestNav<T extends Item>(items: T[]): NavNode<T>[] {
+  // A menu that already says what belongs under what (WordPress → Menus) is shown as it is.
+  if (items.some((i) => "children" in i)) return items.map((i) => ({ ...i, children: (i as { children?: T[] }).children ?? [] }));
   const present = new Set(items.map((i) => i.href));
   // The section an entry is listed under: it must be in the menu, must not be the entry itself and must not itself be
   // listed under another section (the menu has two levels at most; anything deeper stays top-level).

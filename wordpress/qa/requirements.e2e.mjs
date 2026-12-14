@@ -41,7 +41,7 @@ async function axe(page, selector) {
   return page.evaluate(async (s) => (await window.axe.run(s)).violations.map((v) => v.id), selector);
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.HC_BROWSER ? { channel: process.env.HC_BROWSER } : {});
 async function session(user, viewport = { width: 1280, height: 850 }) {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
