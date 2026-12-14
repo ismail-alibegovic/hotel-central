@@ -15,7 +15,11 @@ for (const locale of ["en", "bs"] as const) {
     expect(hrefs).toEqual(["", "/about", "/rooms", "/centralfitnessclub", "/dayspa", "/meetings-events", "/location", "/contact"].map((p) => `/${locale}${p}`));
     const toggleSub = menu.locator("button[aria-expanded]").first();
     await expect(toggleSub).toHaveAttribute("aria-expanded", "false");
+    // a mouse opens the submenu on hover; the click that follows must keep it open, not toggle it shut
+    await toggleSub.hover();
+    await expect(toggleSub).toHaveAttribute("aria-expanded", "true");
     await toggleSub.click();
+    await expect(toggleSub).toHaveAttribute("aria-expanded", "true");
     await expect(menu.locator(`nav a[href="/${locale}/about/cafe"]`)).toBeVisible();
     await expect(menu.locator(`nav a[href="/${locale}/faq"]`)).toBeVisible();
     await page.keyboard.press("Escape"); // the first Escape closes the submenu only, the menu stays open
