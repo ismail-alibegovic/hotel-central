@@ -142,6 +142,28 @@ abstract class HC_Island_Widget extends Widget_Base {
 		return $result;
 	}
 
+	/** The words and prices of a price list, without its photos. */
+	private function price_text( array $props ): array {
+		$out = array( $props['labels'] ?? array() );
+		foreach ( $props['categories'] as $category ) {
+			$out[] = array( $category['name'], $category['summary'] ?? '', $category['items'] );
+		}
+		return $out;
+	}
+
+	/** A plain list of the current prices, shown until the interactive one takes its place. */
+	private function price_fallback( array $categories ): string {
+		$out = '<div class="hc-prices">';
+		foreach ( $categories as $category ) {
+			$out .= '<section><h3>' . esc_html( $category['name'] ) . '</h3><p>' . esc_html( $category['summary'] ?? '' ) . '</p><ul>';
+			foreach ( $category['items'] as $item ) {
+				$out .= '<li><span>' . esc_html( implode( ' · ', array_filter( array( $item['name'], $item['duration'] ?? '', $item['note'] ?? '' ), 'strlen' ) ) ) . '</span> <span>' . esc_html( $item['price'] ) . ' KM</span></li>';
+			}
+			$out .= '</ul></section>';
+		}
+		return $out . '</div>';
+	}
+
 	private function text_fields(): array {
 		$raw = $this->get_data( 'settings' );
 		$values = array();
@@ -246,6 +268,7 @@ abstract class HC_Island_Widget extends Widget_Base {
 		}
 		$lang = 'bs' === ( $settings['hc_locale'] ?? '' ) ? 'bs' : 'en';
 		$text = $this->text_fields();
+		$fallback = (string) ( $settings['hc_fallback'] ?? '' );
 		switch ( static::COMPONENT ) {
 			case 'BookingBar':
 				$props['dict']['booking'] = $text + $props['dict']['booking'];
@@ -264,8 +287,13 @@ abstract class HC_Island_Widget extends Widget_Base {
 				}
 				break;
 			case 'PriceList':
+				$imported = $props;
 				$props['categories'] = array_merge( $this->prices( $props['categories'], $settings ), $this->more_prices( (array) ( $settings['hc_more'] ?? array() ) ) );
 				$props['labels'] = $text + $props['labels'];
+				// What search engines and visitors without JavaScript read must be the current list, not the imported one.
+				if ( $this->price_text( $props ) != $this->price_text( $imported ) ) { // phpcs:ignore Universal.Operators.StrictComparisons -- key order does not matter.
+					$fallback = $this->price_fallback( $props['categories'] );
+				}
 				break;
 			case 'EventEnquiry':
 				$props = $this->event_props( $props, $text );
@@ -275,7 +303,7 @@ abstract class HC_Island_Widget extends Widget_Base {
 		if ( false === $encoded ) {
 			return;
 		}
-		printf( '<div class="hc-island" data-island="%s"><script type="application/json">%s</script>%s</div>', esc_attr( static::COMPONENT ), $encoded, wp_kses_post( $settings['hc_fallback'] ?? '' ) );
+		printf( '<div class="hc-island" data-island="%s"><script type="application/json">%s</script>%s</div>', esc_attr( static::COMPONENT ), $encoded, wp_kses_post( $fallback ) );
 	}
 }
 

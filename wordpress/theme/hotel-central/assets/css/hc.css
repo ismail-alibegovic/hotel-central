@@ -295,3 +295,7 @@ footer a.link-line:not([class~="py-[7px]"])::after { bottom: 1px; }
   padding-inline: var(--gutter);
   padding-block: clamp(32px, 5vw, 72px);
 }
+
+/* The price list as plain HTML, after it has been edited and before the script draws it. */
+.hc-prices h3 { margin: 28px 0 6px; font-family: var(--ds-display), serif; font-size: 24px; }
+.hc-prices li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--ds-line); }
