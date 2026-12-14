@@ -125,8 +125,10 @@ function NavGroup({
           aria-expanded={open}
           aria-controls={listId}
           aria-label={`${item.label}: ${dict.nav.submenu}`}
-          onClick={() => {
-            if (open) {
+          onClick={(e) => {
+            // a mouse has already opened it by hovering, so its click pins it; only a second click closes.
+            // Keyboard and programmatic clicks (detail 0) close whatever is open.
+            if (mode === "pinned" || (open && e.detail === 0)) {
               ignoreHover.current = true;
               setMode("closed");
             } else {

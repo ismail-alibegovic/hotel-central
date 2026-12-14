@@ -77,21 +77,16 @@ function start() {
   if (!preview) return;
 
   // Elementor replaces the widget node when rendering updated control values.
-  new MutationObserver((records) => {
+  new MutationObserver(() => {
     for (const [el, instance] of active) {
       if (el.isConnected) continue;
       instance.links.disconnect();
       instance.root.unmount();
       active.delete(el);
     }
-    for (const record of records) {
-      for (const node of record.addedNodes) {
-        if (!(node instanceof HTMLElement)) continue;
-        if (node.matches(".hc-island")) mount(node, true);
-        else node.querySelectorAll<HTMLElement>(".hc-island").forEach((el) => mount(el, true));
-      }
-    }
-  }).observe(document.body, { childList: true, subtree: true });
+    // A widget gets its type attribute only after its content, so look again at everything not started yet.
+    document.querySelectorAll<HTMLElement>(".hc-island").forEach((el) => mount(el, true));
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-widget_type"] });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
 else start();

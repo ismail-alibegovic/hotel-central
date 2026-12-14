@@ -49,6 +49,46 @@ body:not(.elementor-editor-active) .hc-img > .elementor-widget-container {
   object-fit: cover;
 }
 
+/*
+ * The editor shows the same layout as the site: the wrappers disappear there too. Clicking the content still selects
+ * its widget (the click reaches it), so only Elementor's hover frame, which needs a box, is replaced by an outline.
+ */
+.elementor-editor-active .elementor-element.hc-c,
+.elementor-editor-active .hc-c > .elementor-widget-container,
+.elementor-editor-active .hc-c > .elementor-widget-container > .elementor-text-editor,
+.elementor-editor-active .hc-c > .elementor-text-editor {
+  display: contents;
+}
+/* Elementor's clearfix would otherwise take a cell of the grid the content sits in. */
+.elementor-editor-active .hc-c .elementor-clearfix::after,
+.elementor-editor-active .hc-c.elementor-clearfix::after {
+  content: none;
+}
+.elementor-editor-active .hc-c > .elementor-element-overlay,
+.elementor-editor-active .hc-c > .elementor-widget-empty-icon,
+.elementor-editor-active .hc-c > .ui-resizable-handle {
+  display: none;
+}
+.elementor-editor-active .hc-c:hover > :not(.elementor-element-overlay),
+.elementor-editor-active .hc-c.elementor-element-editable > :not(.elementor-element-overlay) {
+  outline: 2px dashed #d5389d;
+  outline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Shading laid over a photo must not catch the click meant for the photo. */
+.elementor-editor-active .hc-c [class~="absolute"]:empty {
+  pointer-events: none;
+}
+
+/* A title block laid over a hero photo: its empty space lets the click through to the photo. */
+.elementor-editor-active .e-con:has(> .hc-img) > .e-con:not(:has(img)) {
+  pointer-events: none;
+}
+.elementor-editor-active .e-con:has(> .hc-img) > .e-con:not(:has(img)) > :not(.elementor-element-overlay) {
+  pointer-events: auto;
+}
+
 /* Islands: React's container adds no box. */
 .hc-island {
   display: contents;

@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HC_THEME_VERSION', '2.2.0' );
+define( 'HC_THEME_VERSION', '2.2.1' );
 
 add_action(
 	'after_setup_theme',
@@ -164,13 +164,24 @@ add_filter(
 	}
 );
 
+/**
+ * True while the page is drawn inside Elementor's editor (only for people who may edit it).
+ * The browser cannot tell this early enough: Elementor adds the "elementor-editor-active" class after the page's
+ * scripts have run, so the reveal animations have to be left out here, on the server.
+ */
+function hc_in_editor(): bool {
+	return class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->preview->is_preview_mode();
+}
+
 // Layer order first, before any stylesheet: Elementor's CSS sits below the site's Tailwind layers.
 add_action(
 	'wp_head',
 	function () {
 		echo "<style id=\"hc-layers\">@layer elementor, hc-reset, theme, base, components, utilities;</style>\n";
 		// Reveal animations start hidden only when JavaScript runs (reveal.js shows them).
-		echo "<script>document.documentElement.classList.add('hc-anim')</script>\n";
+		if ( ! hc_in_editor() ) {
+			echo "<script>document.documentElement.classList.add('hc-anim')</script>\n";
+		}
 	},
 	0
 );
@@ -186,7 +197,9 @@ add_action(
 		wp_enqueue_style( 'hc-next', $dir . '/css/next.css', array(), HC_THEME_VERSION );
 		wp_enqueue_style( 'hc-generated', $dir . '/css/generated.css', array( 'hc-next' ), HC_THEME_VERSION );
 		wp_enqueue_style( 'hc', $dir . '/css/hc.css', array( 'hc-generated' ), HC_THEME_VERSION );
-		wp_enqueue_script( 'hc-reveal', $dir . '/js/reveal.js', array(), HC_THEME_VERSION, array( 'in_footer' => true ) );
+		if ( ! hc_in_editor() ) {
+			wp_enqueue_script( 'hc-reveal', $dir . '/js/reveal.js', array(), HC_THEME_VERSION, array( 'in_footer' => true ) );
+		}
 		wp_enqueue_script( 'hc-islands', $dir . '/js/islands.js', array(), HC_THEME_VERSION, array( 'in_footer' => true ) );
 		wp_add_inline_script(
 			'hc-islands',
@@ -199,7 +212,7 @@ add_action(
 					'variants' => function_exists( 'hc_variant_map' ) ? hc_variant_map() : array(),
 					'brandUrl' => $dir . '/brand/',
 					'restUrl'  => esc_url_raw( rest_url() ),
-					'preview'  => class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->preview->is_preview_mode(),
+					'preview'  => hc_in_editor(),
 					'alt'      => hc_alternates(),
 				),
 				JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
