@@ -56,8 +56,10 @@ function hc_style_selectors( array $selectors, bool $is_widget ): array {
 				$inside = implode( ', ', array_map( static fn( $part ) => trim( $part ) . ' *', explode( ',', $selector ) ) );
 				$add( $inside, "$real: inherit !important;" );
 			}
-			if ( preg_match( HC_BOX_PROPERTIES, $real ) && str_contains( $selector, '{{WRAPPER}}' ) ) {
-				$add( '{{WRAPPER}}.hc-c, {{WRAPPER}}.hc-img', 'display: block !important;' );
+			// The rule carries the person's value in an unused variable: Elementor leaves a rule out while its value is
+			// empty, but the editor writes a rule with no value in it for every widget, which boxed them all.
+			if ( preg_match( HC_BOX_PROPERTIES, $real ) && str_contains( $selector, '{{WRAPPER}}' ) && str_contains( $value, '{{' ) ) {
+				$add( '{{WRAPPER}}.hc-c, {{WRAPPER}}.hc-img', "--hc-box: $value; display: block !important;" );
 			}
 		}
 	}
