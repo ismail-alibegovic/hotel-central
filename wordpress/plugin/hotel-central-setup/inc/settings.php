@@ -18,6 +18,8 @@ function hc_setting_fields(): array {
 		'club_phone'      => array( 'Central Fitness Club phone', false ),
 		'address'         => array( 'Address (one line)', false ),
 		'geo'             => array( 'Map coordinates for search engines (latitude, longitude)', false ),
+		'stars'           => array( 'Official star category for search engines (1–5, only once confirmed)', false ),
+		'confirm_hours'   => array( 'Send opening and check-in hours to search engines (write yes, only once confirmed)', false ),
 		'booking_url'     => array( 'Room booking address (eZee)', false ),
 		'spa_booking_url' => array( 'Spa booking address (Lime Booking)', false ),
 		'club_booking_url' => array( 'Club class booking address (Lime Booking)', false ),

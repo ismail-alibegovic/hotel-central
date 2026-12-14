@@ -275,3 +275,17 @@ footer a.link-line:not([class~="py-[7px]"])::after { bottom: 1px; }
   footer a.link-line[class~="py-[7px]"] { line-height: 24px; }
   footer a.link-line[class~="py-[7px]"]::after { bottom: 1px; }
 }
+
+/* E-mail addresses are never split in the middle. */
+@media (width < 64rem) {
+  :is(a.ds-link, a.cfc-link)[href^="mailto:"] { white-space: nowrap; }
+}
+/* Narrow phones: the footer column with the address takes the full width, so the e-mail has room. */
+@media (width < 23.5rem) {
+  [class~="grid-cols-2"] > :has(a[href^="mailto:"]) { grid-column: 1 / -1; }
+  h1[class~="text-[clamp(52px,min(13vw,19svh),190px)]"] { font-size: 15.5vw; }
+}
+/* Long room names ("dvokrevetna") keep the page margin on phones. */
+@media (width <= 27rem) {
+  h2[class~="text-[length:var(--fs-m)]"][class~="md:text-[5.4vw]"] { font-size: min(var(--fs-m), 10.4vw); }
+}

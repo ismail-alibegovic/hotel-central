@@ -15,6 +15,8 @@ const HC_SEO_BACKUP = 'hc_seo_backup';
 function hc_seo_plan(): array {
 	$recommended = (array) json_decode( (string) file_get_contents( HC_SETUP_DIR . '/data/seo-recommended.json' ), true );
 	$plan        = array();
+	// A field that was applied once is the staff's from then on, whatever they set it to.
+	$applied     = (array) get_option( HC_SEO_BACKUP, array() );
 	$pages       = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'meta_key' => 'hc_key', 'numberposts' => -1, 'lang' => '' ) );
 	foreach ( $pages as $page ) {
 		$lang = function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $page->ID ) : 'en';
@@ -26,13 +28,14 @@ function hc_seo_plan(): array {
 		$waiting = (bool) get_posts( array( 'post_type' => 'page', 'post_status' => array( 'draft', 'pending' ), 'meta_key' => '_hc_review_of', 'meta_value' => $page->ID, 'fields' => 'ids', 'numberposts' => 1, 'lang' => '' ) );
 		foreach ( array( 'hc_seo_title' => 'title', 'hc_description' => 'description' ) as $field => $name ) {
 			$now    = (string) get_post_meta( $page->ID, $field, true );
-			$state  = $now === $new[ $name ] ? 'done' : ( $now !== $new[ "old_$name" ] ? 'edited' : ( $waiting ? 'waiting' : 'apply' ) );
+			$edited = isset( $applied[ $page->ID ][ $field ] ) || $now !== $new[ "old_$name" ];
+			$state  = $now === $new[ $name ] ? 'done' : ( $edited ? 'edited' : ( $waiting ? 'waiting' : 'apply' ) );
 			$plan[] = array( 'id' => $page->ID, 'field' => $field, 'now' => $now, 'new' => $new[ $name ], 'state' => $state );
 		}
 	}
 	foreach ( get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'post_mime_type' => 'image', 'numberposts' => -1, 'lang' => '' ) ) as $photo ) {
 		$english = hc_alt_defaults()[ hc_alt_key( (string) get_attached_file( $photo->ID ) ) ]['en'] ?? '';
-		if ( $english && '' === (string) get_post_meta( $photo->ID, '_wp_attachment_image_alt', true ) ) {
+		if ( $english && ! isset( $applied[ $photo->ID ]['_wp_attachment_image_alt'] ) && '' === (string) get_post_meta( $photo->ID, '_wp_attachment_image_alt', true ) ) {
 			$plan[] = array( 'id' => $photo->ID, 'field' => '_wp_attachment_image_alt', 'now' => '', 'new' => $english, 'state' => 'apply' );
 		}
 	}
@@ -58,15 +61,23 @@ function hc_seo_apply(): int {
 /** Puts back what hc_seo_apply() replaced, except where someone has changed the value since. */
 function hc_seo_rollback(): int {
 	$restored = 0;
+	$kept     = array();
 	foreach ( (array) get_option( HC_SEO_BACKUP, array() ) as $id => $fields ) {
 		foreach ( (array) $fields as $field => $value ) {
 			if ( (string) get_post_meta( (int) $id, $field, true ) === $value['new'] ) {
 				update_post_meta( (int) $id, $field, wp_slash( $value['old'] ) );
 				++$restored;
+			} else {
+				// Changed since by staff: stays remembered, so applying again cannot replace it.
+				$kept[ $id ][ $field ] = $value;
 			}
 		}
 	}
-	delete_option( HC_SEO_BACKUP );
+	if ( $kept ) {
+		update_option( HC_SEO_BACKUP, $kept, false );
+	} else {
+		delete_option( HC_SEO_BACKUP );
+	}
 	return $restored;
 }
 

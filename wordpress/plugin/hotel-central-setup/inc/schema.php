@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Hours are stated only after the hotel has confirmed them (Customize → Hotel Central). */
+function hc_schema_hours_confirmed(): bool {
+	return in_array( strtolower( hc_setting( 'confirm_hours' ) ), array( 'yes', 'da' ), true );
+}
+
 /** "Monday – Friday: 06:00 – 22:00" lines → OpeningHoursSpecification; a line it cannot read is left out. */
 function hc_schema_hours( string $text ): array {
 	$days = array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' );
@@ -31,6 +36,10 @@ function hc_schema_hours( string $text ): array {
 		$out[] = array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => $set, 'opens' => str_pad( $m[3], 5, '0', STR_PAD_LEFT ), 'closes' => str_pad( $m[4], 5, '0', STR_PAD_LEFT ) );
 	}
 	return $out;
+}
+
+function hc_schema_confirmed_hours( string $key ): array {
+	return hc_schema_hours_confirmed() ? hc_schema_hours( hc_setting( $key, 'en' ) ) : array();
 }
 
 /** "Ćumurija 8, 71000 Sarajevo" → PostalAddress. An address written differently is kept whole as the street. */
@@ -116,12 +125,12 @@ function hc_schema_graph( int $id ): array {
 		'geo'             => $geo,
 		'image'           => $og( 'home' ),
 		'logo'            => (string) get_site_icon_url( 512 ),
-		'starRating'      => array( '@type' => 'Rating', 'ratingValue' => '4' ),
+		'starRating'      => preg_match( '/^[1-5]$/', hc_setting( 'stars' ) ) ? array( '@type' => 'Rating', 'ratingValue' => hc_setting( 'stars' ) ) : array(),
 		'sameAs'          => hc_schema_url_list( hc_setting( 'facebook' ), hc_setting( 'instagram_hotel' ) ),
 		'amenityFeature'  => $amenities,
 		'potentialAction' => hc_schema_reserve( hc_setting( 'booking_url' ) ),
 	);
-	if ( preg_match_all( '/\b([01]?\d|2[0-3]):[0-5]\d\b/', hc_setting( 'hours_checkin', 'en' ), $times ) && 2 === count( $times[0] ) ) {
+	if ( hc_schema_hours_confirmed() && preg_match_all( '/\b([01]?\d|2[0-3]):[0-5]\d\b/', hc_setting( 'hours_checkin', 'en' ), $times ) && 2 === count( $times[0] ) ) {
 		$hotel['checkinTime']  = $times[0][0];
 		$hotel['checkoutTime'] = $times[0][1];
 	}
@@ -157,11 +166,11 @@ function hc_schema_graph( int $id ): array {
 	$venue  = array( 'address' => $address, 'geo' => $geo, 'parentOrganization' => array( '@id' => hc_schema_id( 'hotel' ) ) );
 	$entity = array();
 	if ( 'dayspa' === $key ) {
-		$entity = array( '@type' => 'DaySpa', '@id' => hc_schema_id( 'dayspa' ), 'name' => 'Central Day Spa', 'url' => $link( 'dayspa' ), 'image' => $og( 'dayspa' ), 'telephone' => hc_setting( 'spa_phone' ), 'email' => hc_setting( 'spa_email' ), 'openingHoursSpecification' => hc_schema_hours( hc_setting( 'hours_spa', 'en' ) ), 'sameAs' => hc_schema_url_list( hc_setting( 'instagram_spa' ) ), 'potentialAction' => hc_schema_reserve( hc_setting( 'spa_booking_url' ) ) ) + $venue;
+		$entity = array( '@type' => 'DaySpa', '@id' => hc_schema_id( 'dayspa' ), 'name' => 'Central Day Spa', 'url' => $link( 'dayspa' ), 'image' => $og( 'dayspa' ), 'telephone' => hc_setting( 'spa_phone' ), 'email' => hc_setting( 'spa_email' ), 'openingHoursSpecification' => hc_schema_confirmed_hours( 'hours_spa' ), 'sameAs' => hc_schema_url_list( hc_setting( 'instagram_spa' ) ), 'potentialAction' => hc_schema_reserve( hc_setting( 'spa_booking_url' ) ) ) + $venue;
 	} elseif ( str_starts_with( $key, 'club' ) ) {
-		$entity = array( '@type' => array( 'HealthClub', 'SportsActivityLocation' ), '@id' => hc_schema_id( 'fitness-club' ), 'name' => 'Central Fitness Club', 'url' => $link( 'club' ), 'image' => $og( 'club' ), 'telephone' => hc_setting( 'club_phone' ), 'openingHoursSpecification' => hc_schema_hours( hc_setting( 'hours_club', 'en' ) ), 'sameAs' => hc_schema_url_list( hc_setting( 'instagram_club' ) ), 'potentialAction' => hc_schema_reserve( hc_setting( 'club_booking_url' ) ) ) + $venue;
+		$entity = array( '@type' => array( 'HealthClub', 'SportsActivityLocation' ), '@id' => hc_schema_id( 'fitness-club' ), 'name' => 'Central Fitness Club', 'url' => $link( 'club' ), 'image' => $og( 'club' ), 'telephone' => hc_setting( 'club_phone' ), 'openingHoursSpecification' => hc_schema_confirmed_hours( 'hours_club' ), 'sameAs' => hc_schema_url_list( hc_setting( 'instagram_club' ) ), 'potentialAction' => hc_schema_reserve( hc_setting( 'club_booking_url' ) ) ) + $venue;
 	} elseif ( 'cafe' === $key ) {
-		$entity = array( '@type' => 'CafeOrCoffeeShop', '@id' => hc_schema_id( 'cafe' ), 'name' => 'Central Café', 'url' => $link( 'cafe' ), 'image' => $og( 'cafe' ), 'telephone' => hc_setting( 'phone' ), 'openingHoursSpecification' => hc_schema_hours( hc_setting( 'hours_cafe', 'en' ) ) ) + $venue;
+		$entity = array( '@type' => 'CafeOrCoffeeShop', '@id' => hc_schema_id( 'cafe' ), 'name' => 'Central Café', 'url' => $link( 'cafe' ), 'image' => $og( 'cafe' ), 'telephone' => hc_setting( 'phone' ), 'openingHoursSpecification' => hc_schema_confirmed_hours( 'hours_cafe' ) ) + $venue;
 	} elseif ( str_starts_with( $key, 'room-' ) ) {
 		$size   = hc_schema_room_size( $id );
 		$entity = array(

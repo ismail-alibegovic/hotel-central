@@ -204,10 +204,29 @@ section( 'prepared SEO texts', function () use ( $map ) {
 	update_post_meta( $staff, 'hc_seo_title', wp_slash( (string) $before[ $staff ][0] ) );
 	check( 'they can be put back', hc_seo_rollback() === $changed );
 	check( 'putting back gives exactly the old values', $meta() === $before );
+
+	// What staff change after the texts were applied stays, even when it looks like the imported value again.
+	foreach ( hc_alt_library() as $photo ) {
+		if ( hc_alt_defaults()[ hc_alt_key( (string) get_attached_file( $photo ) ) ]['en'] ?? '' ) {
+			break;
+		}
+	}
+	$kept_alt = (string) get_post_meta( $photo, '_wp_attachment_image_alt', true );
+	update_post_meta( $photo, '_wp_attachment_image_alt', '' );
+	hc_seo_apply();
+	$home = (int) $map['home']['en'];
+	update_post_meta( $home, 'hc_seo_title', wp_slash( (string) $before[ $home ][0] ) );
+	update_post_meta( $photo, '_wp_attachment_image_alt', '' );
+	hc_seo_apply();
+	check( 'a title staff put back to the old one is kept', get_post_meta( $home, 'hc_seo_title', true ) === $before[ $home ][0] );
+	check( 'a photo description staff emptied stays empty', '' === get_post_meta( $photo, '_wp_attachment_image_alt', true ) );
+	hc_seo_rollback();
+	update_post_meta( $photo, '_wp_attachment_image_alt', wp_slash( $kept_alt ) );
 	foreach ( $found as $id => list( $title, $description ) ) {
 		update_post_meta( $id, 'hc_seo_title', wp_slash( $title ) );
 		update_post_meta( $id, 'hc_description', wp_slash( $description ) );
 	}
+	delete_option( HC_SEO_BACKUP );
 	if ( false !== $kept_backup ) {
 		update_option( HC_SEO_BACKUP, $kept_backup, false );
 	}
@@ -239,6 +258,16 @@ section( 'photo descriptions', function () {
 section( 'structured data', function () use ( $map ) {
 	$hours = hc_schema_hours( "Monday – Friday: 06:00 – 22:00\nSaturday – Sunday: 8:00 – 22:00\nPublic holidays: ask us" );
 	check( 'opening hours are read, other lines left out', 2 === count( $hours ) && 5 === count( $hours[0]['dayOfWeek'] ) && '08:00' === $hours[1]['opens'] );
+	// Star category and hours are published only once the hotel has confirmed them.
+	$settings = get_option( 'hc_settings', array() );
+	$all      = static fn(): string => wp_json_encode( array_map( static fn( $l ) => hc_schema_graph( (int) $l['en'] ), array_values( $map ) ) );
+	update_option( 'hc_settings', array_merge( $settings, array( 'stars' => '', 'confirm_hours' => '' ) ) );
+	$json = $all();
+	check( 'unconfirmed: no star category and no hours', ! preg_match( '/starRating|openingHoursSpecification|checkinTime|checkoutTime/', $json ) );
+	update_option( 'hc_settings', array_merge( $settings, array( 'stars' => '4', 'confirm_hours' => 'yes' ) ) );
+	$json = $all();
+	check( 'confirmed: star category and hours are stated', (bool) preg_match( '/starRating/', $json ) && str_contains( $json, 'openingHoursSpecification' ) && str_contains( $json, 'checkinTime' ) );
+	update_option( 'hc_settings', $settings );
 	$expected = array( 'dayspa' => 'DaySpa', 'cafe' => 'CafeOrCoffeeShop', 'room-single-room' => 'HotelRoom' );
 	foreach ( $map as $key => $langs ) {
 		foreach ( $langs as $lang => $id ) {
