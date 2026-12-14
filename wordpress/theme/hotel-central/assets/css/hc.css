@@ -114,3 +114,73 @@ body.admin-bar header.fixed.top-0 { top: 32px; }
 @media screen and (max-width: 782px) {
   body.admin-bar header.fixed.top-0 { top: 46px; }
 }
+
+/*
+ * ── Headings and buttons that must stay inside their column ──
+ * Each rule only takes effect where the text would otherwise not fit. The same rules are in src/app/globals.css.
+ */
+/* FAQ group titles: the column stops growing with the page at 1100px, so the type must stop too. */
+[class~="md:col-span-4"][class~="md:text-[2.6vw]"] { font-size: min(34px, 9vw); }
+/* Room pages: the highlight under the size ("Two double beds") shares the row with the photo. */
+[class~="md:text-[4.6vw]"] > span > span > span { white-space: normal; text-wrap: balance; }
+/* Club buttons with a long label or phone number. */
+.cfc-btn { max-width: 100%; white-space: normal; text-align: center; }
+
+@media (width < 64rem) {
+  h1.cfc-display[class~="text-[64px]"],
+  h2.cfc-display[class~="text-[64px]"] { font-size: min(64px, 16vw); }
+  .cfc-display[class~="text-[56px]"] { font-size: min(56px, 14.5vw); }
+  .cfc-display[class~="text-[48px]"] { font-size: min(48px, 13vw); }
+}
+@media (width < 23.5rem) {
+  h1[class~="text-[clamp(44px,6vw,96px)]"] { font-size: 13vw; }
+}
+/* On phones a long subheading line wraps instead of leaving the screen. Main titles keep their line breaks. */
+@media (width <= 27rem) {
+  h2 .hc-a-line { white-space: normal; }
+}
+@media (width >= 64rem) {
+  [class~="md:col-span-4"][class~="md:text-[2.6vw]"] { font-size: min(2.6vw, 2.1rem); }
+  /* Club inner pages: the title has only its own half of the top section ("MEMBERSHIP" is one word). */
+  h1.cfc-display[class~="md:text-[clamp(88px,9vw,150px)]"] { font-size: min(7.1vw, 102px); }
+}
+
+/* Day Spa header on narrow phones: the way back to the hotel has to fit beside the wordmark. */
+@media (width < 27rem) {
+  header .ds-wrap.ds-max.grid { column-gap: 0.75rem; }
+  header .ds-wrap a[class~="lg:hidden"] { gap: 0.375rem; padding-inline: 0.625rem; letter-spacing: 0.08em; }
+}
+@media (width < 23.5rem) {
+  header .ds-wrap a[class~="lg:hidden"] > span.whitespace-nowrap { display: none; }
+  header .ds-wrap button[aria-controls="ds-menu"] { gap: 0.5rem; letter-spacing: 0.08em; }
+}
+
+/* Small grey text that was just under the 4.5:1 contrast minimum: the treatment numbers and the copyright lines. */
+[class~="opacity-60"][class~="lg:inline"] { opacity: 1; }
+footer [class~="text-white/45"] { color: rgb(255 255 255 / 0.55); }
+/* Footer links get the 24px touch height (WCAG 2.2); the underline stays just under the words. */
+footer a.link-line:not([class~="py-[7px]"]) { line-height: 24px; }
+footer a.link-line:not([class~="py-[7px]"])::after { bottom: 1px; }
+@media (width >= 64rem) {
+  footer a.link-line[class~="py-[7px]"] { line-height: 24px; }
+  footer a.link-line[class~="py-[7px]"]::after { bottom: 1px; }
+}
+
+/* E-mail addresses are never split in the middle. */
+@media (width < 64rem) {
+  :is(a.ds-link, a.cfc-link)[href^="mailto:"] { white-space: nowrap; }
+}
+/* Narrow phones: the footer column with the address takes the full width, so the e-mail has room. */
+@media (width < 23.5rem) {
+  [class~="grid-cols-2"] > :has(a[href^="mailto:"]),
+  [class~="grid-cols-2"] > .hc-c:has(a[href^="mailto:"]) :is(div, p) { grid-column: 1 / -1; }
+  h1[class~="text-[clamp(52px,min(13vw,19svh),190px)]"] { font-size: 15.5vw; }
+}
+/* Long room names ("dvokrevetna") keep the page margin on phones. */
+@media (width <= 27rem) {
+  h2[class~="text-[length:var(--fs-m)]"][class~="md:text-[5.4vw]"] { font-size: min(var(--fs-m), 10.4vw); }
+}
+/* Café, "Under the arched windows": a smaller indent keeps the second line inside the page margin. */
+@media (width >= 64rem) {
+  .elementor-element-c0ed3c2 [class~="md:pl-[4vw]"] { padding-left: 2vw; }
+}

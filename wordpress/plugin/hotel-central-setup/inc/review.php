@@ -243,9 +243,11 @@ function hc_review_publish( int $copy, bool $force = false ) {
 			delete_post_meta( $page, $key );
 		}
 	}
-	foreach ( (array) get_post_meta( $copy, '_hc_alt_changes', true ) as $photo => $alt ) {
-		if ( $photo && current_user_can( 'edit_post', $photo ) ) {
-			update_post_meta( $photo, '_wp_attachment_image_alt', wp_slash( $alt ) );
+	foreach ( array( '_hc_alt_changes' => '_wp_attachment_image_alt', '_hc_alt_bs_changes' => 'hc_alt_bs' ) as $pending => $field ) {
+		foreach ( (array) get_post_meta( $copy, $pending, true ) as $photo => $alt ) {
+			if ( $photo && current_user_can( 'edit_post', $photo ) ) {
+				update_post_meta( $photo, $field, wp_slash( $alt ) );
+			}
 		}
 	}
 	// The copy can be written by other routes than the Elementor save above.

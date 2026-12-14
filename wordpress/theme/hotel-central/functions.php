@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HC_THEME_VERSION', '2.1.0' );
+define( 'HC_THEME_VERSION', '2.2.0' );
 
 add_action(
 	'after_setup_theme',
@@ -255,6 +255,15 @@ function hc_srcset_attrs( string $url, string $key ): string {
 	// sizes goes first: the browser must know it before it reads the candidates.
 	return ( $entry['sizes'] ? ' sizes="' . esc_attr( $entry['sizes'] ) . '"' : '' ) . ' srcset="' . esc_attr( $set ) . '"';
 }
+
+/**
+ * A heading drawn line by line is one block <span> per line with nothing between them, so search engines and screen
+ * readers read "HotelCentral". A space between the blocks changes nothing on screen.
+ */
+function hc_space_lines( string $html ): string {
+	return str_replace( '</span></span><span class="block', '</span></span> <span class="block', $html );
+}
+add_filter( 'elementor/widget/render_content', 'hc_space_lines', 9 );
 
 /**
  * Image widgets: the classes set on the widget (Advanced → CSS Classes) go onto the photo itself, as on Next.js,
