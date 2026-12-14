@@ -106,7 +106,10 @@ function hc_clean_links( string $html, array $addresses ): string {
 function hc_link_addresses(): array {
 	$home = untrailingslashit( home_url() );
 	$out  = array();
-	foreach ( (array) get_option( 'hc_page_map', array() ) as $langs ) {
+	$map  = (array) get_option( 'hc_page_map', array() );
+	// The pages with their languages and addresses in a few queries instead of several for each page.
+	_prime_post_caches( array_merge( array(), ...array_values( array_map( static fn( $langs ) => array_map( 'intval', array_values( (array) $langs ) ), $map ) ) ) );
+	foreach ( $map as $langs ) {
 		foreach ( (array) $langs as $lang => $id ) {
 			$url = hc_page_link( (int) $id, (string) $lang );
 			$out[ untrailingslashit( substr( $url, strlen( $home ) ) ) ?: '/' ] = $url;

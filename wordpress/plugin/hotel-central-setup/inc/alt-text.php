@@ -43,7 +43,10 @@ function hc_alt_library(): array {
 	static $map = null;
 	if ( null === $map ) {
 		$map = array();
-		foreach ( get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'post_mime_type' => 'image', 'fields' => 'ids', 'numberposts' => -1, 'lang' => '' ) ) as $id ) {
+		$ids = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'post_mime_type' => 'image', 'fields' => 'ids', 'numberposts' => -1, 'lang' => '' ) );
+		// File names and descriptions in one query instead of one for each photo.
+		update_meta_cache( 'post', $ids );
+		foreach ( $ids as $id ) {
 			$file = (string) get_attached_file( $id );
 			$map[ preg_replace( '/\.[A-Za-z0-9]+$/', '', wp_basename( $file ) ) ] = (int) $id;
 		}

@@ -247,7 +247,7 @@ img { user-select: none; }
 }
 /* On phones a heading line that is wider than the screen wraps instead of being cut off. */
 @media (width <= 27rem) {
-  span.block.whitespace-nowrap { white-space: normal; }
+  h2 span.block.whitespace-nowrap { white-space: normal; }
 }
 @media (width >= 64rem) {
   [class~="md:col-span-4"][class~="md:text-[2.6vw]"] { font-size: min(2.6vw, 2.1rem); }

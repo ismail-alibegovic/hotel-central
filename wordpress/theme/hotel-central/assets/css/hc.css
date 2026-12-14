@@ -135,9 +135,9 @@ body.admin-bar header.fixed.top-0 { top: 32px; }
 @media (width < 23.5rem) {
   h1[class~="text-[clamp(44px,6vw,96px)]"] { font-size: 13vw; }
 }
-/* On phones a heading line that is wider than the screen wraps instead of being cut off. */
+/* On phones a long subheading line wraps instead of leaving the screen. Main titles keep their line breaks. */
 @media (width <= 27rem) {
-  .hc-a-line { white-space: normal; }
+  h2 .hc-a-line { white-space: normal; }
 }
 @media (width >= 64rem) {
   [class~="md:col-span-4"][class~="md:text-[2.6vw]"] { font-size: min(2.6vw, 2.1rem); }
