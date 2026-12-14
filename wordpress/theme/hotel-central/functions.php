@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HC_THEME_VERSION', '2.2.1' );
+define( 'HC_THEME_VERSION', '2.2.2' );
 
 add_action(
 	'after_setup_theme',
